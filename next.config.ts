@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
+/**
+ * Static export for ordinary Apache / cPanel hosting (no Node.js runtime).
+ * `npm run build` writes the deployable site to ./out
+ */
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

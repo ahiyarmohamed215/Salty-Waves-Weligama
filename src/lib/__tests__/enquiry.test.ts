@@ -1,0 +1,74 @@
+import { describe, expect, it } from "vitest";
+import { buildEmailParams, buildEnquiryMessage, generateReference } from "@/lib/enquiry";
+import { createEnquirySchema } from "@/lib/validation";
+import { whatsappLink } from "@/lib/whatsapp";
+import type { EnquiryData } from "@/types/booking";
+
+const sampleRental: EnquiryData = {
+  service: "rental",
+  boardId: "SW-SOFT-80",
+  quantity: 2,
+  period: "hourly",
+  duration: 2,
+  sessionId: "LS-BEGIN",
+  participants: 1,
+  date: "2026-12-15",
+  time: "08:00",
+  name: "Alex Taylor",
+  channel: "both",
+  whatsapp: "+44 7700 900123",
+  email: "alex@example.com",
+  notes: "Need a medium rash vest if available",
+  acceptTerms: true,
+};
+
+describe("enquiry formatting & validation", () => {
+  it("generates a reference in SW-YYMMDD-XXXX format using unambiguous chars", () => {
+    const ref = generateReference(new Date("2026-12-15T03:30:00Z"));
+    expect(ref).toMatch(/^SW-261215-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}$/);
+  });
+
+  it("formats message matching SRS Section 06B and round-trips through WhatsApp URL encoding", () => {
+    const ref = "SW-261215-K7Q2";
+    const msg = buildEnquiryMessage(sampleRental, ref);
+    expect(msg).toContain("SALTY WAVES — RENTAL ENQUIRY");
+    expect(msg).toContain(`Reference: ${ref}`);
+    expect(msg).toContain("Quantity: 2");
+    expect(msg).toContain("Estimated total: LKR 4,000");
+    expect(msg).toContain("Sri Lanka time");
+    expect(msg).toContain("Awaiting confirmation");
+
+    const url = new URL(whatsappLink(msg));
+    expect(url.hostname).toBe("wa.me");
+    expect(url.searchParams.get("text")).toBe(msg);
+
+    const emailParams = buildEmailParams(sampleRental, ref);
+    expect(emailParams.reference).toBe(ref);
+    expect(emailParams.full_message).toBe(msg);
+  });
+
+  it("formats beach surf session enquiries", () => {
+    const msg = buildEnquiryMessage(
+      { ...sampleRental, service: "lesson", sessionId: "LS-BEGIN", participants: 2, notes: "" },
+      "SW-261215-ABCD",
+    );
+    expect(msg).toContain("SALTY WAVES — SURF SESSION ENQUIRY");
+    expect(msg).toContain("Session: First Wave Session | Participants: 2");
+    expect(msg).toContain("Estimated total: LKR 12,000");
+    expect(msg).toContain("Special requests: None");
+  });
+
+  it("rejects past date, hourly return past closing, and missing terms", () => {
+    const schema = createEnquirySchema(() => new Date("2026-12-15T04:00:00Z")); // 09:30 Colombo
+    expect(schema.safeParse(sampleRental).success).toBe(false); // 08:00 is past
+
+    const lateHourly = { ...sampleRental, date: "2026-12-16", time: "17:00", duration: 2 };
+    expect(schema.safeParse(lateHourly).success).toBe(false); // ends 19:00 > 18:00
+
+    const noTerms = { ...sampleRental, date: "2026-12-16", acceptTerms: false };
+    expect(schema.safeParse(noTerms).success).toBe(false);
+
+    const valid = { ...sampleRental, date: "2026-12-16", time: "10:00" };
+    expect(schema.safeParse(valid).success).toBe(true);
+  });
+});

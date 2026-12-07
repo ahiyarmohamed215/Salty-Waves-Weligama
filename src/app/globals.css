@@ -1,26 +1,480 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ocean: #123c40;
+  --color-ocean-950: #0a2427;
+  --color-ocean-900: #0e3034;
+  --color-teal: #237f83;
+  --color-teal-400: #3fa6aa;
+  --color-teal-200: #a9dbdc;
+  --color-sand: #f5efdf;
+  --color-sand-200: #ebe1c6;
+  --color-sand-50: #fbf8f0;
+  --color-sunset: #ee7845;
+  --color-sunset-600: #d9602c;
+  --color-ink: #10292c;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-4xl: 2rem;
+  --shadow-soft: 0 10px 40px -12px rgb(18 60 64 / 0.25);
+  --shadow-lift: 0 30px 60px -20px rgb(18 60 64 / 0.45);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-sand-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sunset);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: var(--color-sunset);
+    color: white;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Global site-wide motion pause toggle (WCAG 2.2.2 Pause, Stop, Hide) */
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Accessible visually-hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native dialog: stop page scroll under modal (progressive enhancement) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(10 36 39 / 0.82);
+  backdrop-filter: blur(8px);
+}
+
+/* Decorative warm tropical film grain overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Text with golden-hour sunset gradient */
+.text-gradient-sunset {
+  background: linear-gradient(100deg, #ffbe94 0%, var(--color-sunset) 42%, #ffd782 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle shimmering ocean-caustic background overlay for ocean heroes & CTAs */
+.ocean-caustics {
+  background:
+    radial-gradient(60% 45% at 18% 18%, rgb(63 166 170 / 0.34), transparent 70%),
+    radial-gradient(50% 42% at 85% 22%, rgb(238 120 69 / 0.3), transparent 70%),
+    radial-gradient(45% 40% at 55% 88%, rgb(169 219 220 / 0.16), transparent 65%);
+  @media (prefers-reduced-motion: no-preference) {
+    animation: caustic-drift 14s ease-in-out infinite alternate;
+  }
+}
+@keyframes caustic-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.07) translate3d(1.5%, -1%, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.03) translate3d(-1.5%, 1.5%, 0);
+    opacity: 0.85;
+  }
+}
+
+/* =========================================================
+   LIVING SEA-WAVE DIVIDERS & COASTAL AMBIENT ANIMATIONS
+   ========================================================= */
+.wave-drift {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wave-drift 18s linear infinite;
+  }
+}
+.wave-drift-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wave-drift 26s linear infinite;
+  }
+}
+.wave-drift-reverse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wave-drift-rev 21s linear infinite;
+  }
+}
+.wave-bob {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wave-bob 6s ease-in-out infinite;
+  }
+}
+@keyframes wave-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes wave-drift-rev {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes wave-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 4px;
+  }
+}
+
+/* Swaying tropical coconut palm silhouette (southern sea breeze) */
+.palm-sway {
+  transform-origin: bottom right;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: palm-sway 8.5s ease-in-out infinite;
+  }
+}
+.palm-sway-left {
+  transform-origin: bottom left;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: palm-sway 10s ease-in-out infinite reverse;
+  }
+}
+@keyframes palm-sway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(3.4deg);
+  }
+}
+
+/* Gentle sunlit sea-spray sparkle float */
+.spray-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spray-float 9s ease-in-out infinite;
+  }
+}
+@keyframes spray-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(10px, -18px, 0) scale(1.25);
+    opacity: 0.7;
+  }
+}
+
+/* Gentle float for decorative 3D-ish elements */
+.float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: float-y 7s ease-in-out infinite;
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -14px;
+    rotate: 1.5deg;
+  }
+}
+
+/* Marquee */
+.marquee {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee 38s linear infinite;
+  }
+}
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+
+/* Scroll-driven reveal (progressive enhancement; content visible by default) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+    scale: 0.985;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+/* Scroll-driven thin ocean-wave progress ribbon at top of screen */
+@supports (animation-timeline: scroll()) {
+  .scroll-wave-bar {
+    transform-origin: left center;
+    transform: scaleX(0);
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* =========================================================
+   LIQUID SEA-WAVE BUTTONS (.btn-wave)
+   Two counter-rolling SVG sinusoidal wave crests live inside
+   ::before and ::after at z-index: -1 inside isolation: isolate
+   so every button's text & icons stay crisp above the water.
+   ========================================================= */
+@layer components {
+  .btn-wave {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.3s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.btn-wave::before,
+.btn-wave::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 240%;
+  height: 155%;
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 50% 100%;
+  background-position: 0 0;
+  transition: translate 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  will-change: transform, translate;
+}
+
+/* Back foam crest (drifts right) */
+.btn-wave::before {
+  translate: 0 74%;
+  opacity: 0.8;
+  background-image: var(
+    --wave-back,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(255,255,255,0.24)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E")
+  );
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wave-drift-rev 4.8s linear infinite;
+  }
+}
+
+/* Front liquid wave (drifts left) */
+.btn-wave::after {
+  translate: 0 82%;
+  opacity: 0.96;
+  background-image: var(
+    --wave-front,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='%23C94D1B' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E")
+  );
+  @media (prefers-reduced-motion: no-preference) {
+    animation: wave-drift 3.4s linear infinite;
+  }
+}
+
+.btn-wave:hover,
+.btn-wave:focus-visible {
+  transform: translateY(-2px);
+}
+.btn-wave:hover::before,
+.btn-wave:focus-visible::before {
+  translate: 0 6%;
+}
+.btn-wave:hover::after,
+.btn-wave:focus-visible::after {
+  translate: 0 14%;
+}
+.btn-wave:active {
+  transform: translateY(0) scale(0.97);
+}
+.btn-wave:active::after {
+  translate: 0 4%;
+}
+
+/* Colour variants for sea-wave layers */
+.btn-wave-primary {
+  --wave-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(255,226,184,0.34)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E");
+  --wave-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='%23C94D1B' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E");
+}
+.btn-wave-secondary {
+  --wave-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(169,219,220,0.3)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E");
+  --wave-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='%23237F83' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E");
+}
+.btn-wave-light {
+  --wave-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(35,127,131,0.16)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E");
+  --wave-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='%23F0E6CC' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E");
+}
+.btn-wave-outline {
+  --wave-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(169,219,220,0.28)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E");
+  --wave-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(35,127,131,0.72)' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E");
+}
+.btn-wave-ghost {
+  --wave-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(35,127,131,0.14)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E");
+  --wave-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(245,239,223,0.9)' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E");
+}
+.btn-wave-whatsapp {
+  --wave-back: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(255,255,255,0.28)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E");
+  --wave-front: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='%23169C49' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E");
+}
+
+/* Soft expanding water-ripple ring for floating action buttons (Book / WhatsApp) */
+@layer components {
+  .ripple-ring {
+    position: relative;
+  }
+}
+.ripple-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: water-ripple 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  }
+}
+@keyframes water-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  75%,
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+/* Mobile bottom app-bar safe area padding */
+.safe-bottom {
+  padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+}
+
+/* 3D perspective tilt card base */
+.tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  will-change: transform;
+}
+.tilt-pop {
+  transform: translateZ(40px);
+}
+
+/* Form input styles — shown invalid only after interaction (aria-invalid set by RHF) */
+.field-input {
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1.5px solid rgb(18 60 64 / 0.18);
+  background: white;
+  padding: 0.8rem 1rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-input:hover {
+  border-color: rgb(18 60 64 / 0.35);
+}
+.field-input:focus-visible {
+  outline: none;
+  border-color: var(--color-teal);
+  box-shadow: 0 0 0 4px rgb(35 127 131 / 0.18);
+}
+.field-input[aria-invalid="true"] {
+  border-color: #c2410c;
+  background: #fff7f2;
+}
+
+/* Hide scrollbar for horizontal chip rows */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
