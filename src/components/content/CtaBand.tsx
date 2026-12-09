@@ -22,7 +22,7 @@ export function CtaBand({
   return (
     <section aria-labelledby={`cta-${location}`} className="py-16 sm:py-24">
       <Container>
-        <div className="reveal grain relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#090B0D_0%,#13181C_50%,#213136_85%,#3A261D_120%)] px-6 py-14 text-white shadow-lift sm:rounded-[2.5rem] sm:px-12 sm:py-20">
+        <div className="reveal reveal-scale grain relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#090B0D_0%,#13181C_50%,#213136_85%,#3A261D_120%)] px-6 py-14 text-white shadow-lift sm:rounded-[2.5rem] sm:px-12 sm:py-20">
           <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute -inset-10 -z-10 opacity-75" />
           <PalmDecor side="right" className="absolute -right-8 bottom-0 -z-10 h-56 w-52 text-white/[0.06] sm:h-72 sm:w-64" />
           <svg

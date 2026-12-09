@@ -10,20 +10,36 @@ import { periodConfig } from "@/data/pricing";
 export function BoardCard({ board, period = "hourly", headingLevel = "h3" }: { board: Board; period?: RentalPeriod; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <TiltCard max={8} className="h-full rounded-[2rem]">
-      <article className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-ocean/5 transition-shadow hover:shadow-lift">
-        <div className="relative flex h-64 items-end justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#ffffff,#f4f0e8_62%,#e5ddd0)] pt-6 [transform-style:preserve-3d]">
-          <span className="absolute left-4 top-4 rounded-full bg-ocean px-3 py-1 text-xs font-bold text-white">
+    <TiltCard max={8} className="reveal card-hover h-full rounded-[2rem]">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-ocean/6 transition-[box-shadow,border-color] duration-300 hover:shadow-lift hover:ring-ocean/15">
+        <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#ffffff,#f4f0e8_62%,#e5ddd0)] [transform-style:preserve-3d]">
+          <span className="absolute left-4 top-4 z-10 rounded-full bg-ocean/85 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
             {categoryLabels[board.category]}
           </span>
-          <span className="absolute right-4 top-4 rounded-full bg-white/80 px-3 py-1 text-xs font-bold text-ocean backdrop-blur">
+          <span className="absolute right-4 top-4 z-10 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-ocean shadow-sm backdrop-blur-sm">
             {board.lengthLabel}
           </span>
-          <BoardArt
-            category={board.category}
-            art={board.art}
-            className="tilt-pop h-56 w-auto -rotate-[18deg] drop-shadow-[0_20px_25px_rgb(9_11_13/0.26)] transition-transform duration-500 group-hover:-rotate-[10deg] group-hover:scale-105"
-          />
+          {board.image ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={board.image}
+                alt={`${board.name} (${board.lengthLabel}) ${categoryLabels[board.category].toLowerCase()} preview on Weligama Beach`}
+                loading="lazy"
+                className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(9_11_13/0.22)_0%,transparent_28%,transparent_76%,rgb(9_11_13/0.2)_100%)]"
+              />
+            </>
+          ) : (
+            <BoardArt
+              category={board.category}
+              art={board.art}
+              className="tilt-pop h-[78%] w-auto -rotate-[14deg] drop-shadow-[0_20px_25px_rgb(9_11_13/0.26)] transition-transform duration-500 group-hover:-rotate-[8deg] group-hover:scale-105"
+            />
+          )}
         </div>
         <div className="flex flex-1 flex-col p-6">
           <H className="text-2xl font-bold text-ocean">
@@ -45,10 +61,12 @@ export function BoardCard({ board, period = "hourly", headingLevel = "h3" }: { b
           <div className="mt-auto flex items-end justify-between pt-6">
             <p>
               <span className="block text-xs font-semibold uppercase tracking-wider text-ink/50">{periodConfig[period].label}</span>
-              <span className="font-display text-2xl font-bold text-ocean">{formatLKR(board.rates[period])}</span>
+              <span key={period} className="price-pop font-display text-2xl font-bold text-ocean">
+                {formatLKR(board.rates[period])}
+              </span>
               <span className="text-sm text-ink/50"> / {periodConfig[period].unit}</span>
             </p>
-            <span aria-hidden="true" className="btn-wave btn-wave-primary inline-flex h-11 w-11 items-center justify-center rounded-full bg-sunset text-white transition-transform group-hover:rotate-45">
+            <span aria-hidden="true" className="btn-wave btn-wave-primary inline-flex h-11 w-11 items-center justify-center rounded-full bg-sunset text-white transition-transform duration-300 group-hover:scale-105 group-hover:rotate-45">
               <ArrowUpRight className="h-5 w-5" />
             </span>
           </div>

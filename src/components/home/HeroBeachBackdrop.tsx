@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Art-directed responsive photorealistic beach hero backdrop using native `<picture>`:
- * - Desktop (`min-width: 768px`): wide 16:9 Weligama Bay shot with the Salty Waves surfboard
- *   on the right third so left-aligned hero typography leaves the board and logo unobstructed.
- * - Mobile (`< 768px`): tall 9:16 portrait shot with the Salty Waves surfboard centered on
- *   the glistening wet shoreline beneath a moody twilight upper sky for crisp readability.
- * Adds subtle GPU-composited mouse parallax & scroll depth on fine pointers (respects reduced motion).
+ * Art-directed responsive photorealistic beach hero backdrop using separate mobile/desktop
+ * wrappers instead of `<picture><source media>` so React client-side navigation back to `/`
+ * never hits the dynamic `<source>` media-evaluation race (wrong orientation or blank frame).
+ * - Mobile (`< 1024px`): tall 9:16 portrait shot with the Salty Waves surfboard centered.
+ * - Desktop (`>= 1024px`): wide 16:9 shot with the surfboard framed on the right third.
+ * Adds subtle GPU-composited pointer parallax & scroll depth on fine pointers.
  */
 export function HeroBeachBackdrop() {
   const layerRef = useRef<HTMLDivElement>(null);
@@ -52,7 +52,9 @@ export function HeroBeachBackdrop() {
     const onScroll = () => {
       const ratio = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1);
       scrollY = ratio * 38;
-      schedule();
+      if (tx !== 0 || ty !== 0 || scrollY !== 0) {
+        schedule();
+      }
     };
 
     onScroll();
@@ -60,6 +62,7 @@ export function HeroBeachBackdrop() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
+      el.style.transform = "";
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);
     };
@@ -71,16 +74,35 @@ export function HeroBeachBackdrop() {
         ref={layerRef}
         className="hero-kenburns absolute inset-0 will-change-transform lg:scale-[1.03]"
       >
-        <picture>
-          <source media="(min-width: 1024px)" srcSet="/images/home/hero-desktop.webp" type="image/webp" />
+        {/* Mobile portrait backdrop (< 1024px): centered Salty Waves surfboard */}
+        <span className="block h-full w-full bg-[url('/images/home/hero-mobile.webp')] bg-cover bg-[50%_54%] lg:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/home/hero-mobile.webp"
             alt="Cream and terracotta Salty Waves Weligama surfboard standing in golden wet sand with rolling turquoise waves and Taprobane Island at twilight"
+            width={756}
+            height={1344}
+            loading="eager"
             fetchPriority="high"
-            decoding="sync"
-            className="h-full w-full object-cover object-[50%_54%] lg:object-[64%_55%]"
+            decoding="async"
+            className="block h-full w-full object-cover object-[50%_54%]"
           />
-        </picture>
+        </span>
+
+        {/* Desktop landscape backdrop (>= 1024px): surfboard on the right third */}
+        <span className="hidden h-full w-full bg-[url('/images/home/hero-desktop.webp')] bg-cover bg-[64%_55%] lg:block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/home/hero-desktop.webp"
+            alt="Cream and terracotta Salty Waves Weligama surfboard standing in golden wet sand on the right third of Weligama Bay at sunset"
+            width={1344}
+            height={756}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="block h-full w-full object-cover object-[64%_55%]"
+          />
+        </span>
       </div>
 
       {/* Subtle warm coastal sea-spray sparkle motes */}

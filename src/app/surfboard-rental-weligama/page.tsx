@@ -21,7 +21,7 @@ export default function BoardsCataloguePage() {
       <PageHero
         eyebrow="The fleet"
         title="Surfboard rentals in Weligama"
-        intro="Filter by board type, skill level or length. Every board opens an interactive 3D preview and links directly into our quick enquiry form."
+        intro="Filter by board type, skill level or length. Every board opens a closer photo or interactive 3D preview and links directly into our quick enquiry form."
         crumbs={[{ name: "Boards", path: "/surfboard-rental-weligama/" }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
@@ -62,7 +62,7 @@ export default function BoardsCataloguePage() {
 
           {/* Helpful cross-links */}
           <div className="mt-16 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl bg-sand p-7 ring-1 ring-ocean/8">
+            <div className="reveal card-hover rounded-3xl bg-sand p-7 ring-1 ring-ocean/8 hover:shadow-lift">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">First time surfing?</p>
               <h2 className="mt-2 text-2xl font-bold text-ocean">Book a beach surf session</h2>
               <p className="mt-2 text-ink/75">
@@ -73,7 +73,7 @@ export default function BoardsCataloguePage() {
                 Explore beach surf sessions <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
-            <div className="rounded-3xl bg-white p-7 shadow-soft ring-1 ring-ocean/8">
+            <div className="reveal card-hover rounded-3xl bg-white p-7 shadow-soft ring-1 ring-ocean/8 hover:shadow-lift">
               <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-teal">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> Compare rates
               </p>

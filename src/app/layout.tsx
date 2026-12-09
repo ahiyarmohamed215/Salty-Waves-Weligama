@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/seo/Analytics";
+import { MotionOrchestrator } from "@/components/layout/MotionOrchestrator";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { business } from "@/data/business";
 
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <FloatingActions />
+        <MotionOrchestrator />
         <Analytics />
       </body>
     </html>

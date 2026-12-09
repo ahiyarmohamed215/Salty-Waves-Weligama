@@ -393,7 +393,7 @@ export function BookingWizard() {
         >
           {/* ================= STEP 1: BOARD & RENTAL ================= */}
           {step === 1 && (
-            <section aria-labelledby={`${baseId}-s1`}>
+            <section aria-labelledby={`${baseId}-s1`} className="step-enter">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 1 of 4</p>
                 <PlaceholderBadge label="Example rates — owner to confirm" />
@@ -486,8 +486,19 @@ export function BookingWizard() {
                               onChange={() => setValue("boardId", b.id, { shouldValidate: true, shouldTouch: true })}
                               className="visually-hidden"
                             />
-                            <div className="flex h-20 w-14 shrink-0 items-center justify-center rounded-xl bg-sand">
-                              <BoardArt category={b.category} art={b.art} className="h-16 w-auto" />
+                            <div className="flex h-20 w-[60px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-sand ring-1 ring-ocean/8">
+                              {b.image ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={b.image}
+                                  alt=""
+                                  aria-hidden="true"
+                                  loading="lazy"
+                                  className="h-full w-full object-cover object-center"
+                                />
+                              ) : (
+                                <BoardArt category={b.category} art={b.art} className="h-16 w-auto" />
+                              )}
                             </div>
                             <div className="min-w-0 flex-1">
                               <span className="block truncate font-display text-base font-bold text-ocean">{b.name}</span>
@@ -730,7 +741,7 @@ export function BookingWizard() {
 
           {/* ================= STEP 2: SCHEDULE ================= */}
           {step === 2 && (
-            <section aria-labelledby={`${baseId}-s2`}>
+            <section aria-labelledby={`${baseId}-s2`} className="step-enter">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 2 of 4</p>
               <h2
                 id={`${baseId}-s2`}
@@ -816,7 +827,7 @@ export function BookingWizard() {
 
           {/* ================= STEP 3: CUSTOMER DETAILS ================= */}
           {step === 3 && (
-            <section aria-labelledby={`${baseId}-s3`}>
+            <section aria-labelledby={`${baseId}-s3`} className="step-enter">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 3 of 4</p>
               <h2
                 id={`${baseId}-s3`}
@@ -1016,7 +1027,7 @@ export function BookingWizard() {
 
           {/* ================= STEP 4: REVIEW & SEND ================= */}
           {step === 4 && (
-            <section aria-labelledby={`${baseId}-s4`}>
+            <section aria-labelledby={`${baseId}-s4`} className="step-enter">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 4 of 4</p>
                 <span className="rounded-full bg-ocean px-3.5 py-1 font-mono text-xs font-bold text-white">

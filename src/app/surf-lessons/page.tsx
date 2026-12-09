@@ -76,7 +76,7 @@ export default function SurfLessonsPage() {
       {/* Owner approval transparency note honoring SRS Section 01/02 */}
       <section className="pt-12">
         <Container>
-          <div className="flex items-start gap-3.5 rounded-3xl border border-dashed border-sunset/50 bg-sunset/8 p-5 text-sm text-ink/85 sm:p-6">
+          <div className="reveal flex items-start gap-3.5 rounded-3xl border border-dashed border-sunset/50 bg-sunset/8 p-5 text-sm text-ink/85 sm:p-6">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-sunset-600" aria-hidden="true" />
             <div>
               <p className="font-bold text-ocean">Note before publishing (SRS requirement)</p>

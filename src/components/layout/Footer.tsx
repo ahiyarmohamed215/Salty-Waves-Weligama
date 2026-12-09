@@ -26,7 +26,7 @@ export function Footer() {
 
       <Container className="relative pb-36 pt-24 sm:pt-28 lg:pb-12">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_2fr]">
-          <div>
+          <div className="reveal">
             <Logo light size="lg" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">{business.description}</p>
             <div className="mt-6 flex gap-3">
@@ -47,7 +47,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-8 sm:gap-10 md:grid-cols-4">
             {Object.entries(footerNav).map(([heading, links]) => (
-              <nav key={heading} aria-label={heading}>
+              <nav key={heading} aria-label={heading} className="reveal">
                 <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">{heading}</h2>
                 <ul className="space-y-2.5 text-sm sm:text-base">
                   {links.map((l) => (
@@ -60,7 +60,7 @@ export function Footer() {
                 </ul>
               </nav>
             ))}
-            <div className="col-span-2 md:col-span-1">
+            <div className="reveal col-span-2 md:col-span-1">
               <h2 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">Visit</h2>
               <ul className="space-y-3 text-sm text-white/70">
                 <li className="flex gap-2.5">
@@ -92,7 +92,7 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="pointer-events-none mt-12 select-none text-center font-display text-[17vw] font-bold leading-none tracking-tighter text-white/[0.045] sm:mt-16 lg:text-[13rem]"
+          className="reveal reveal-scale pointer-events-none mt-12 select-none text-center font-display text-[17vw] font-bold leading-none tracking-tighter text-white/[0.045] sm:mt-16 lg:text-[13rem]"
         >
           SALTY WAVES
         </p>

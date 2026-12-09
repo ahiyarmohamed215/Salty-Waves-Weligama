@@ -1,7 +1,6 @@
 import { ArrowRight, Compass, Home, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
-import { BoardArt } from "@/components/boards/BoardArt";
 import { PalmDecor } from "@/components/ui/PalmDecor";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 
@@ -13,11 +12,15 @@ export default function NotFound() {
       <div aria-hidden="true" className="absolute -right-24 top-20 h-96 w-96 rounded-full bg-teal/40 blur-3xl" />
       <div aria-hidden="true" className="absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-sunset/30 blur-3xl" />
       <Container className="relative text-center">
-        <div className="float-slow mx-auto mb-6 h-36 w-14 rotate-[22deg]">
-          <BoardArt
-            category="softboard"
-            art={{ deck: "#EDE7DC", rail: "#C96A3F", stripe: "#111417" }}
-            className="h-full w-full drop-shadow-[0_20px_25px_rgb(0_0_0/0.35)]"
+        <div className="float-slow mx-auto mb-6 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full bg-white p-1.5 shadow-[0_20px_40px_rgb(9_11_13/0.45)] ring-1 ring-white/85 sm:h-28 sm:w-28">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo/logo-badge.png"
+            alt=""
+            aria-hidden="true"
+            width={112}
+            height={112}
+            className="h-full w-full rounded-full object-contain"
           />
         </div>
         <p className="font-mono text-sm font-bold uppercase tracking-[0.3em] text-teal-200">Error 404</p>

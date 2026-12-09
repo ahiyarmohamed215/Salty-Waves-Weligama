@@ -23,7 +23,6 @@ import { Logo } from "./Logo";
 import { mainNav } from "./nav";
 import { buttonClass } from "@/components/ui/Button";
 import { OceanPulse } from "@/components/ui/OceanPulse";
-import { SocialIcon } from "@/components/ui/SocialIcon";
 import { PalmDecor } from "@/components/ui/PalmDecor";
 import { cn } from "@/lib/utils";
 import { whatsappLink, defaultWhatsappMessage } from "@/lib/whatsapp";
@@ -52,7 +51,10 @@ export function Header() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled((prev) => (prev ? y > 16 : y > 40));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -97,15 +99,18 @@ export function Header() {
     };
   }, []);
 
-  const transparent = isHome && !scrolled;
-
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[padding,background-color] duration-300",
-        scrolled ? "px-2.5 pt-2 sm:px-5 lg:pt-3" : "px-0 pt-0",
-      )}
-    >
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-2.5 pt-2 sm:px-5 sm:pt-3">
+      {/* Soft top scrim when docked at top — cross-fades cleanly instead of muddying dark-to-light fill */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none fixed inset-x-0 top-0 -z-20 h-24 bg-gradient-to-b to-transparent transition-opacity duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+          isHome ? "from-ocean-950/45 via-ocean-950/15" : "from-ocean-950/70 via-ocean-950/28",
+          scrolled ? "opacity-0" : "opacity-100",
+        )}
+      />
+
       {/* Scroll-driven shimmering coastal progress ribbon */}
       <div
         aria-hidden="true"
@@ -114,21 +119,28 @@ export function Header() {
 
       <a
         href="#main"
-        className="visually-hidden left-4 top-3 z-[70] rounded-full bg-ocean px-4 py-2 text-sm font-bold text-white shadow-lift focus:fixed"
+        className="visually-hidden pointer-events-auto left-4 top-3 z-[70] rounded-full bg-ocean px-4 py-2 text-sm font-bold text-white shadow-lift focus:fixed"
       >
         Skip to content
       </a>
 
       <div
         className={cn(
-          "mx-auto flex max-w-7xl items-center justify-between gap-3 transition-[background-color,box-shadow,border-color,border-radius,padding] duration-300",
+          "pointer-events-auto relative isolate mx-auto flex w-full items-center justify-between gap-3 transition-[max-width,padding,border-radius,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
           scrolled
-            ? "rounded-full border border-ocean/10 bg-sand-50/92 px-3.5 py-2 shadow-[0_14px_38px_-14px_rgb(9_11_13/0.26)] backdrop-blur-2xl sm:px-5"
-            : transparent
-              ? "px-4 py-3.5 sm:px-8 sm:py-5"
-              : "border-b border-white/10 bg-ocean-950/70 px-4 py-3 backdrop-blur-xl sm:px-8",
+            ? "max-w-[74rem] translate-y-0.5 rounded-[36px] px-3.5 py-2 sm:px-5 lg:translate-y-1"
+            : "max-w-[82rem] translate-y-0 rounded-[16px] px-1.5 py-2 sm:px-3 sm:py-2.5",
         )}
       >
+        {/* Dedicated frosted capsule surface — opacity/scale avoids backdrop-filter flicker and corner snaps */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-ocean/10 bg-sand-50/92 shadow-[0_16px_40px_-14px_rgb(9_11_13/0.24)] backdrop-blur-2xl transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            scrolled ? "scale-100 opacity-100" : "scale-[0.985] opacity-0",
+          )}
+        />
+
         <Link href="/" aria-label={`${business.name} — home`} className="shrink-0">
           <Logo light={!scrolled} />
         </Link>
@@ -137,10 +149,10 @@ export function Header() {
         <nav
           aria-label="Main"
           className={cn(
-            "hidden items-center rounded-full border p-1 transition-colors lg:flex",
+            "hidden items-center rounded-full border p-1 backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:flex",
             scrolled
               ? "border-ocean/10 bg-white/85 shadow-inner"
-              : "border-white/20 bg-ocean-950/42 shadow-[0_8px_28px_-10px_rgb(9_11_13/0.5)] backdrop-blur-xl",
+              : "border-white/20 bg-ocean-950/42 shadow-[0_8px_28px_-10px_rgb(9_11_13/0.5)]",
           )}
         >
           <ul className="flex items-center gap-0.5">
@@ -152,7 +164,7 @@ export function Header() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "btn-wave relative inline-flex items-center rounded-full px-3.5 py-2 text-[0.86rem] font-semibold transition-colors xl:px-4",
+                      "btn-wave relative inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[0.86rem] font-semibold transition-[color,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none xl:px-4",
                       !scrolled
                         ? active
                           ? "btn-wave-light bg-white text-ocean shadow-sm"
@@ -175,20 +187,6 @@ export function Header() {
           {/* Compact live Sri Lanka status pill on tablet widths only */}
           <span className="hidden md:inline-flex lg:hidden">
             <OceanPulse compact light={!scrolled} />
-          </span>
-
-          {/* Quick WhatsApp circular icon button (wide desktop) */}
-          <span className="hidden xl:inline-flex">
-            <a
-              href={whatsappLink(defaultWhatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { location: "header" })}
-              aria-label="Message Salty Waves on WhatsApp"
-              className="btn-wave btn-wave-whatsapp inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#22C35E] text-white shadow-sm"
-            >
-              <SocialIcon name="whatsapp" className="h-5 w-5" />
-            </a>
           </span>
 
           {/* Primary Wave CTA button (desktop) */}
@@ -220,9 +218,9 @@ export function Header() {
         ref={dialogRef}
         aria-label="Navigation menu"
         {...({ closedby: "any" } as Record<string, string>)}
-        className="m-0 mt-auto h-[min(90dvh,46rem)] max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[2rem] bg-ocean p-0 text-white shadow-lift open:flex open:flex-col sm:ml-auto sm:mt-0 sm:h-dvh sm:max-h-dvh sm:w-[26rem] sm:rounded-l-[2rem] sm:rounded-tr-none"
+        className="pointer-events-auto m-0 mt-auto h-[min(90dvh,46rem)] max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[2rem] bg-ocean p-0 text-white shadow-lift open:flex open:flex-col sm:ml-auto sm:mt-0 sm:h-dvh sm:max-h-dvh sm:w-[26rem] sm:rounded-l-[2rem] sm:rounded-tr-none"
       >
-        <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute inset-0 opacity-60" />
+        <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute inset-0 opacity-25" />
         <PalmDecor side="right" className="pointer-events-none absolute -right-10 bottom-20 h-60 w-52 text-white/[0.06]" />
 
         {/* App sheet drag handle pill (mobile) */}

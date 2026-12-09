@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowRight, ChevronDown, ShieldCheck, Wallet, MessageCircle, Waves } from "lucide-react";
 import { HeroBeachBackdrop } from "@/components/home/HeroBeachBackdrop";
 import { ButtonLink } from "@/components/ui/Button";
@@ -44,9 +45,15 @@ export function HomeHero() {
           - Desktop (lg+): balanced left column leaving the right-side surfboard completely uncovered */}
       <Container className="flex flex-1 flex-col justify-between pb-[5.75rem] pt-[4.9rem] sm:pt-24 lg:flex-initial lg:justify-center lg:pb-24 lg:pt-28">
         <div className="mx-auto max-w-md text-center lg:mx-0 lg:max-w-xl lg:text-left">
-          <div className="mb-3.5 flex flex-wrap items-center justify-center gap-2 sm:mb-5 lg:justify-start">
+          <div
+            style={{ "--d": "40ms" } as CSSProperties}
+            className="hero-rise mb-3.5 flex flex-wrap items-center justify-center gap-2 sm:mb-5 lg:justify-start"
+          >
             <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ocean-950/45 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/95 backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-xs">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-sunset shadow-[0_0_12px_#C96A3F]" aria-hidden="true" />
+              <span aria-hidden="true" className="relative inline-flex h-2 w-2 shrink-0">
+                <span className="live-pulse-ring absolute inset-0 rounded-full bg-sunset" />
+                <span className="relative h-2 w-2 rounded-full bg-sunset shadow-[0_0_12px_#C96A3F]" />
+              </span>
               Weligama Bay · Sri Lanka
             </p>
             <span className="hidden lg:inline-flex">
@@ -55,18 +62,24 @@ export function HomeHero() {
           </div>
 
           <h1 className="text-[2.6rem] font-bold leading-[0.94] tracking-tight [text-shadow:0_4px_26px_rgb(9_11_13/0.58)] min-[400px]:text-[3rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
-            Good waves.
-            <br />
-            <span className="text-gradient-sunset">Great boards.</span>
+            <span style={{ "--d": "110ms" } as CSSProperties} className="hero-rise block">
+              Good waves.
+            </span>
+            <span style={{ "--d": "195ms" } as CSSProperties} className="hero-rise text-gradient-sunset block">
+              Great boards.
+            </span>
           </h1>
 
-          <p className="mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(9_11_13/0.58)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg">
+          <p
+            style={{ "--d": "280ms" } as CSSProperties}
+            className="hero-rise mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(9_11_13/0.58)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg"
+          >
             Surfboard rentals and beginner-friendly beach surf sessions, right on Beach Road in Weligama.
           </p>
 
           {/* Desktop CTAs & trust strip stay docked directly beneath the intro text */}
           <div className="hidden lg:block">
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div style={{ "--d": "360ms" } as CSSProperties} className="hero-rise mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/booking/" size="lg">
                 Rent a Board <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </ButtonLink>
@@ -74,7 +87,10 @@ export function HomeHero() {
                 Explore Boards
               </ButtonLink>
             </div>
-            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/90 [text-shadow:0_1px_10px_rgb(9_11_13/0.65)]">
+            <ul
+              style={{ "--d": "440ms" } as CSSProperties}
+              className="hero-rise mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/90 [text-shadow:0_1px_10px_rgb(9_11_13/0.65)]"
+            >
               {trust.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2">
                   <Icon className="h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
@@ -87,12 +103,15 @@ export function HomeHero() {
 
         {/* Mobile bottom actions sit beneath the centered surfboard logo */}
         <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2.5 lg:hidden">
-          <p className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-ocean-950/55 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
+          <p
+            style={{ "--d": "240ms" } as CSSProperties}
+            className="hero-rise inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-ocean-950/55 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md"
+          >
             <span>Rentals from</span>
             <strong className="font-display text-sm font-bold text-amber-200">{formatLKR(minRate("hourly"))}/hr</strong>
             <span className="text-white/75">· leash included</span>
           </p>
-          <div className="grid w-full grid-cols-2 gap-2.5 pr-14 sm:pr-0">
+          <div style={{ "--d": "330ms" } as CSSProperties} className="hero-rise grid w-full grid-cols-2 gap-2.5 pr-14 sm:pr-0">
             <ButtonLink href="/booking/" size="md" className="w-full px-3.5 text-sm">
               Rent a Board <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </ButtonLink>
@@ -104,7 +123,10 @@ export function HomeHero() {
       </Container>
 
       {/* Floating glass price card tucked to the far bottom-right on wide desktop (clear of surfboard) */}
-      <div className="float-slow absolute bottom-20 right-6 hidden rounded-3xl border border-white/25 bg-ocean-950/50 p-4 shadow-lift backdrop-blur-xl xl:block xl:right-8 xl:p-5">
+      <div
+        style={{ "--d": "460ms" } as CSSProperties}
+        className="hero-pop absolute bottom-20 right-6 hidden rounded-3xl border border-white/25 bg-ocean-950/50 p-4 shadow-lift backdrop-blur-xl xl:block xl:right-8 xl:p-5"
+      >
         <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-teal-200">Rentals from</p>
         <p className="mt-0.5 font-display text-3xl font-bold xl:text-4xl">{formatLKR(minRate("hourly"))}</p>
         <p className="text-xs text-white/80">per board · per hour</p>
@@ -112,7 +134,8 @@ export function HomeHero() {
 
       <a
         href="#services"
-        className="absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 [text-shadow:0_2px_10px_rgb(9_11_13/0.65)] hover:text-white lg:flex"
+        style={{ "--d": "540ms" } as CSSProperties}
+        className="hero-rise absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 [text-shadow:0_2px_10px_rgb(9_11_13/0.65)] hover:text-white lg:flex"
       >
         Scroll
         <ChevronDown className="float-slow h-5 w-5" aria-hidden="true" />

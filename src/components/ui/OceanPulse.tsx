@@ -34,13 +34,20 @@ export function OceanPulse({ compact = false, light = false, className }: { comp
           className,
         )}
       >
-        <span
-          aria-hidden="true"
-          className={cn(
-            "h-2 w-2 rounded-full",
-            clock?.open ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-amber-400",
-          )}
-        />
+        <span aria-hidden="true" className="relative inline-flex h-2 w-2 shrink-0">
+          <span
+            className={cn(
+              "live-pulse-ring absolute inset-0 rounded-full",
+              clock?.open ? "bg-emerald-400" : "bg-amber-400",
+            )}
+          />
+          <span
+            className={cn(
+              "relative h-2 w-2 rounded-full",
+              clock?.open ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-amber-400",
+            )}
+          />
+        </span>
         <span>
           {clock
             ? `${clock.open ? "Open now" : `Opens ${business.hours.open}`} · ${clock.time} LK`
@@ -61,13 +68,20 @@ export function OceanPulse({ compact = false, light = false, className }: { comp
       )}
     >
       <span className="inline-flex items-center gap-2">
-        <span
-          aria-hidden="true"
-          className={cn(
-            "h-2 w-2 rounded-full",
-            clock?.open ? "bg-emerald-400 shadow-[0_0_10px_#34d399]" : "bg-sunset",
-          )}
-        />
+        <span aria-hidden="true" className="relative inline-flex h-2 w-2 shrink-0">
+          <span
+            className={cn(
+              "live-pulse-ring absolute inset-0 rounded-full",
+              clock?.open ? "bg-emerald-400" : "bg-sunset",
+            )}
+          />
+          <span
+            className={cn(
+              "relative h-2 w-2 rounded-full",
+              clock?.open ? "bg-emerald-400 shadow-[0_0_10px_#34d399]" : "bg-sunset",
+            )}
+          />
+        </span>
         <span>{clock ? (clock.open ? "Open on the beach" : `Opens ${business.hours.open} AM`) : business.hours.display}</span>
       </span>
       <span aria-hidden="true" className="hidden opacity-30 sm:inline">|</span>

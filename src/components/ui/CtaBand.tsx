@@ -1,7 +1,6 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
-import { BoardArt } from "@/components/boards/BoardArt";
 import { PalmDecor } from "@/components/ui/PalmDecor";
 import { defaultWhatsappMessage, whatsappLink } from "@/lib/whatsapp";
 
@@ -21,16 +20,10 @@ export function CtaBand({
   return (
     <section className="relative overflow-hidden py-16 sm:py-24">
       <Container>
-        <div className="reveal grain relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#090B0D_0%,#13181C_50%,#213136_85%,#3A261D_120%)] px-6 py-14 text-center text-white shadow-lift sm:rounded-[2.5rem] sm:px-14 sm:py-20">
+        <div className="reveal reveal-scale grain relative isolate overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#090B0D_0%,#13181C_50%,#213136_85%,#3A261D_120%)] px-6 py-14 text-center text-white shadow-lift sm:rounded-[2.5rem] sm:px-14 sm:py-20">
           <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute -inset-10 -z-10 opacity-75" />
           <PalmDecor side="right" className="absolute -right-8 bottom-0 -z-10 h-56 w-52 text-white/[0.06] sm:h-72 sm:w-64" />
-          <div aria-hidden="true" className="float-slow absolute -left-8 -top-12 -z-10 hidden h-56 w-20 -rotate-[24deg] opacity-25 sm:block">
-            <BoardArt
-              category="softboard"
-              art={{ deck: "#EDE7DC", rail: "#ffffff", stripe: "#C96A3F" }}
-              className="h-full w-full"
-            />
-          </div>
+          <PalmDecor side="left" className="pointer-events-none absolute -left-10 -top-6 -z-10 hidden h-56 w-52 text-white/[0.05] sm:block sm:h-64 sm:w-60" />
 
           <h2 className="relative mx-auto max-w-3xl text-3xl font-bold leading-[1.04] sm:text-5xl lg:text-6xl">
             {title}

@@ -75,7 +75,7 @@ export function CatalogueClient() {
   return (
     <div>
       {/* Filter bar */}
-      <div className="rounded-3xl bg-white p-5 shadow-soft ring-1 ring-ocean/8 sm:p-6">
+      <div className="reveal rounded-3xl bg-white p-5 shadow-soft ring-1 ring-ocean/8 sm:p-6">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-2 text-sm font-bold text-ocean">
             <SlidersHorizontal className="h-4 w-4 text-teal" aria-hidden="true" />
@@ -219,13 +219,13 @@ export function CatalogueClient() {
 
       {/* Grid */}
       {filtered.length > 0 ? (
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div key={`${category}-${skill}-${size}-${sort}`} className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((board) => (
             <BoardCard key={board.id} board={board} period={period} headingLevel="h2" />
           ))}
 
           {/* Help me choose card */}
-          <article className="flex h-full flex-col justify-between rounded-[2rem] border-2 border-dashed border-teal/35 bg-gradient-to-br from-sand via-sand-50 to-white p-7">
+          <article className="reveal card-hover flex h-full flex-col justify-between rounded-[2rem] border-2 border-dashed border-teal/35 bg-gradient-to-br from-sand via-sand-50 to-white p-7 hover:border-teal/65 hover:shadow-lift">
             <div>
               <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal/15 text-teal">
                 <Compass className="h-6 w-6" aria-hidden="true" />
@@ -250,7 +250,7 @@ export function CatalogueClient() {
           </article>
         </div>
       ) : (
-        <div className="mt-10 rounded-3xl bg-white p-12 text-center shadow-soft ring-1 ring-ocean/8">
+        <div className="step-enter mt-10 rounded-3xl bg-white p-12 text-center shadow-soft ring-1 ring-ocean/8">
           <h2 className="text-2xl font-bold text-ocean">No boards match those filters</h2>
           <p className="mx-auto mt-2 max-w-md text-ink/70">
             Try clearing a filter, or send a &ldquo;Help me choose&rdquo; enquiry and we&apos;ll check what&apos;s ready on the rack.

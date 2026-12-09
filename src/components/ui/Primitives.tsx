@@ -6,7 +6,15 @@ export function Container({ children, className }: { children: ReactNode; classN
   return <div className={cn("mx-auto w-full max-w-7xl px-4 sm:px-8", className)}>{children}</div>;
 }
 
-export function Eyebrow({ children, light }: { children: ReactNode; light?: boolean }) {
+export function Eyebrow({
+  children,
+  light,
+  hero,
+}: {
+  children: ReactNode;
+  light?: boolean;
+  hero?: boolean;
+}) {
   return (
     <p
       className={cn(
@@ -14,7 +22,10 @@ export function Eyebrow({ children, light }: { children: ReactNode; light?: bool
         light ? "text-teal-200" : "text-teal",
       )}
     >
-      <span aria-hidden="true" className={cn("h-px w-8", light ? "bg-teal-200" : "bg-teal")} />
+      <span
+        aria-hidden="true"
+        className={cn("h-px w-8", hero ? "hero-line-draw" : "eyebrow-line", light ? "bg-teal-200" : "bg-teal")}
+      />
       {children}
     </p>
   );
@@ -38,7 +49,7 @@ export function SectionHeading({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className={cn("max-w-3xl", center && "mx-auto text-center", className)}>
+    <div className={cn("reveal reveal-heading max-w-3xl", center && "mx-auto text-center", className)}>
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
       <As
         className={cn(

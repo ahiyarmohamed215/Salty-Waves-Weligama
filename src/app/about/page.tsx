@@ -78,7 +78,7 @@ export default function AboutPage() {
               eyebrow="Who we are"
               title="Simple surfboard hire, made for every level"
             />
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
+            <div className="reveal mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
               <p>
                 {business.name} focuses on what most visiting surfers in Weligama actually need: a good board at a fair
                 LKR rate, a quick WhatsApp message to check what&apos;s ready, and friendly advice when choosing the
@@ -104,7 +104,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="reveal reveal-right relative">
             <div className="overflow-hidden rounded-[2rem] shadow-lift">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img

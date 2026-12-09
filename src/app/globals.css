@@ -265,26 +265,189 @@ dialog::backdrop {
   }
 }
 
-/* Scroll-driven reveal (progressive enhancement; content visible by default) */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 24%;
-    }
+/* =========================================================
+   COHESIVE MOTION SYSTEM ("Weligama Swell")
+   Uses GPU-composited opacity + individual translate/scale
+   so scroll reveals compose cleanly with TiltCard transform.
+   Content stays visible by default when JS or motion is off.
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal[data-reveal="hidden"] {
+    opacity: 0;
+    translate: 0 30px;
+    scale: 0.98;
+    will-change: opacity, translate, scale;
+  }
+  .reveal.reveal-left[data-reveal="hidden"] {
+    translate: -28px 0;
+    scale: 0.99;
+  }
+  .reveal.reveal-right[data-reveal="hidden"] {
+    translate: 28px 0;
+    scale: 0.99;
+  }
+  .reveal.reveal-scale[data-reveal="hidden"] {
+    translate: 0 20px;
+    scale: 0.945;
+  }
+  .reveal.reveal-heading[data-reveal="hidden"] {
+    translate: 0 22px;
+    scale: 1;
+  }
+  .reveal[data-reveal="visible"] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      translate 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      scale 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 0.25s ease-out 0ms,
+      box-shadow 0.35s ease 0ms,
+      border-color 0.3s ease 0ms;
+  }
+  .reveal[data-reveal="visible"].card-hover:hover {
+    transition-delay: 0ms;
+    transition-duration: 0.32s;
+  }
+
+  /* Eyebrow hairline glides open as each section heading arrives */
+  .reveal-heading .eyebrow-line {
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--reveal-delay, 0ms) + 120ms);
+  }
+  .reveal-heading.text-center .eyebrow-line {
+    transform-origin: center;
+  }
+  .reveal-heading[data-reveal="visible"] .eyebrow-line,
+  .reveal-heading:not([data-reveal]) .eyebrow-line {
+    transform: scaleX(1);
+  }
+
+  /* Staggered above-the-fold hero entrances (immediate on load & route swap) */
+  .hero-rise {
+    animation: hero-rise 0.76s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+  }
+  .hero-pop {
+    animation: hero-pop 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both;
+  }
+  .hero-line-draw {
+    transform-origin: left center;
+    animation: line-draw 0.72s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  /* Crisp panel & dynamic value feedback (booking steps, rate toggles, accordions) */
+  .step-enter {
+    animation: step-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .price-pop {
+    display: inline-block;
+    animation: price-pop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  details[open] > :not(summary) {
+    animation: details-open 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .lightbox-dialog[open] {
+    animation: dialog-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Subtle ambient live ping for the Sri Lanka open/closed clock indicator */
+  .live-pulse-ring {
+    animation: live-ping 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* Tactile hover lift decoupled from TiltCard 3D perspective transform */
+  .card-hover {
+    transition:
+      translate 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.36s ease,
+      border-color 0.3s ease;
+  }
+  .card-hover:hover {
+    translate: 0 -5px;
   }
 }
-@keyframes reveal-up {
+
+@keyframes hero-rise {
   from {
     opacity: 0;
-    translate: 0 32px;
-    scale: 0.985;
+    translate: 0 26px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.955;
   }
   to {
     opacity: 1;
     translate: 0 0;
     scale: 1;
+  }
+}
+@keyframes line-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes price-pop {
+  from {
+    opacity: 0.35;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes details-open {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes live-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  75%,
+  100% {
+    transform: scale(2.45);
+    opacity: 0;
   }
 }
 
@@ -447,10 +610,12 @@ dialog::backdrop {
   padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
 }
 
-/* 3D perspective tilt card base */
-.tilt {
+/* 3D perspective tilt card base (kept in :where so .reveal delay/easing stays intact) */
+:where(.tilt) {
   transform-style: preserve-3d;
   transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+.tilt:hover {
   will-change: transform;
 }
 .tilt-pop {

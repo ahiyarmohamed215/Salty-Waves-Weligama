@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
-import { Container, Eyebrow, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
+import { Container, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { BoardArt } from "@/components/boards/BoardArt";
@@ -231,15 +231,38 @@ export default function HomePage() {
                 >
                   <Link
                     href={`/surfboard-rental-weligama/?type=${cat}`}
-                    className="relative flex h-full flex-col items-center rounded-[1.5rem] border border-white/12 bg-white/[0.07] p-4 pb-5 text-center backdrop-blur-md transition-colors hover:bg-white/[0.14] [transform-style:preserve-3d] sm:rounded-[1.75rem] sm:p-5 sm:pb-6"
+                    className="group relative flex h-full flex-col items-center rounded-[1.5rem] border border-white/12 bg-white/[0.07] p-3.5 pb-5 text-center backdrop-blur-md transition-colors hover:bg-white/[0.14] [transform-style:preserve-3d] sm:rounded-[1.75rem] sm:p-4 sm:pb-6"
                   >
-                    <div className="relative h-40 w-full [transform-style:preserve-3d] sm:h-52">
-                      <div aria-hidden="true" className="absolute inset-x-6 bottom-1 h-4 rounded-[50%] bg-black/30 blur-md" />
-                      <BoardArt
-                        category={cat}
-                        art={sample.art}
-                        className="tilt-pop float-slow mx-auto h-full w-auto drop-shadow-[0_25px_25px_rgb(0_0_0/0.35)]"
-                      />
+                    <div
+                      className={cn(
+                        "relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[1.1rem] bg-white/[0.04] ring-1 ring-white/12 [transform-style:preserve-3d] sm:rounded-[1.25rem]",
+                        isOddLast && "mx-auto max-w-[200px] lg:max-w-none",
+                      )}
+                    >
+                      {sample.image ? (
+                        <>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={sample.image}
+                            alt={`${categoryLabels[cat]} surfboard rental preview — ${sample.name} on Weligama Beach`}
+                            loading="lazy"
+                            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ocean/35 via-transparent to-transparent"
+                          />
+                        </>
+                      ) : (
+                        <>
+                          <div aria-hidden="true" className="absolute inset-x-6 bottom-3 h-4 rounded-[50%] bg-black/35 blur-md" />
+                          <BoardArt
+                            category={cat}
+                            art={sample.art}
+                            className="tilt-pop float-slow mx-auto h-[84%] w-auto drop-shadow-[0_25px_25px_rgb(0_0_0/0.35)]"
+                          />
+                        </>
+                      )}
                     </div>
                     <h3 className="mt-4 text-lg font-bold sm:mt-5 sm:text-xl" style={{ animationDelay: `${i * -1.2}s` }}>
                       {categoryLabels[cat]}
@@ -364,8 +387,8 @@ export default function HomePage() {
       {/* Surf sessions */}
       <section className="py-16 sm:py-24 lg:py-28">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="relative [perspective:1400px]">
-            <div className="relative overflow-hidden rounded-[2rem] shadow-lift sm:rounded-[2.5rem] lg:[transform:rotateY(7deg)_rotateX(3deg)]">
+          <div className="reveal reveal-left relative [perspective:1400px]">
+            <div className="relative overflow-hidden rounded-[2rem] shadow-lift transition-transform duration-700 hover:[transform:rotateY(2deg)_rotateX(1deg)] sm:rounded-[2.5rem] lg:[transform:rotateY(7deg)_rotateX(3deg)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/home/lesson-beach.webp"
@@ -394,7 +417,7 @@ export default function HomePage() {
             />
             <ul className="mt-7 space-y-3 sm:mt-8">
               {lessons.slice(0, 3).map((l) => (
-                <li key={l.id}>
+                <li key={l.id} className="reveal">
                   <Link
                     href={`/booking/?service=lesson&session=${l.slug}`}
                     className="btn-wave btn-wave-light group flex items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ocean/8 hover:shadow-lift sm:p-5"
@@ -435,7 +458,7 @@ export default function HomePage() {
             <SectionHeading light eyebrow="Why Salty Waves" title="Made for travellers who just want to surf" />
             <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
               {why.map((w) => (
-                <div key={w.title} className="reveal rounded-3xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-sm sm:p-6">
+                <div key={w.title} className="reveal card-hover rounded-3xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-sm hover:border-white/25 hover:bg-white/[0.09] sm:p-6">
                   <w.icon className="h-6 w-6 text-sunset sm:h-7 sm:w-7" aria-hidden="true" />
                   <h3 className="mt-3.5 text-lg font-bold sm:mt-4">{w.title}</h3>
                   <p className="mt-1.5 text-sm text-white/70">{w.text}</p>
@@ -471,7 +494,7 @@ export default function HomePage() {
             ].map((img) => (
               <figure
                 key={img.src}
-                className={`absolute overflow-hidden rounded-[1.5rem] border-2 border-white/15 shadow-[0_30px_70px_-20px_rgb(0_0_0/0.65)] transition-transform duration-700 hover:z-10 hover:[transform:none] sm:rounded-[2rem] sm:border-4 ${img.cls}`}
+                className={`reveal reveal-scale absolute overflow-hidden rounded-[1.5rem] border-2 border-white/15 shadow-[0_30px_70px_-20px_rgb(0_0_0/0.65)] transition-transform duration-700 hover:z-10 hover:[transform:none] sm:rounded-[2rem] sm:border-4 ${img.cls}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -512,7 +535,7 @@ export default function HomePage() {
             {reviews.map((r) => (
               <figure
                 key={r.name}
-                className="reveal relative flex flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ocean/5 sm:p-7"
+                className="reveal card-hover relative flex flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ocean/5 hover:shadow-lift sm:p-7"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex gap-0.5 text-sunset" role="img" aria-label={`${r.rating} out of 5 stars`}>
@@ -554,7 +577,7 @@ export default function HomePage() {
               {homeFaqs.map((f) => (
                 <details
                   key={f.q}
-                  className="group rounded-2xl bg-white shadow-soft ring-1 ring-ocean/5 open:ring-teal/30"
+                  className="reveal group rounded-2xl bg-white shadow-soft ring-1 ring-ocean/5 transition-shadow hover:shadow-lift open:ring-teal/30"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-4 font-display text-base font-bold text-ocean sm:p-5 sm:text-lg [&::-webkit-details-marker]:hidden">
                     {f.q}
@@ -572,9 +595,8 @@ export default function HomePage() {
             </Link>
           </div>
           <div>
-            <Eyebrow>Find us</Eyebrow>
-            <h2 className="text-3xl font-bold text-ocean sm:text-5xl">On the sand in Weligama</h2>
-            <div className="mt-7 overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-ocean/10 sm:mt-8">
+            <SectionHeading eyebrow="Find us" title="On the sand in Weligama" />
+            <div className="reveal reveal-right mt-7 overflow-hidden rounded-[2rem] shadow-lift ring-1 ring-ocean/10 sm:mt-8">
               <iframe
                 src={business.mapsEmbed}
                 title="Map showing Salty Waves on Weligama Beach"

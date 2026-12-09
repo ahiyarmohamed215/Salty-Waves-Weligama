@@ -85,7 +85,7 @@ export function GalleryClient() {
   return (
     <div>
       {/* Category filter + live photo count */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="reveal flex flex-wrap items-center justify-between gap-4">
         <div
           className="no-scrollbar flex max-w-full gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
           role="group"
@@ -120,11 +120,11 @@ export function GalleryClient() {
       </div>
 
       {/* Responsive masonry grid */}
-      <div className="mt-8 columns-1 gap-5 space-y-5 sm:columns-2 sm:gap-6 sm:space-y-6 lg:columns-3">
+      <div key={cat} className="mt-8 columns-1 gap-5 space-y-5 sm:columns-2 sm:gap-6 sm:space-y-6 lg:columns-3">
         {visible.map((item, idx) => (
           <figure
             key={item.id}
-            className="break-inside-avoid overflow-hidden rounded-[1.75rem] bg-white shadow-soft ring-1 ring-ocean/8 transition-shadow hover:shadow-lift sm:rounded-[2rem]"
+            className="reveal reveal-scale card-hover break-inside-avoid overflow-hidden rounded-[1.75rem] bg-white shadow-soft ring-1 ring-ocean/8 hover:shadow-lift sm:rounded-[2rem]"
           >
             <button
               type="button"
@@ -165,7 +165,7 @@ export function GalleryClient() {
         aria-labelledby={current ? "lightbox-caption" : undefined}
         aria-label={current ? undefined : "Photo lightbox"}
         {...({ closedby: "any" } as Record<string, string>)}
-        className="m-auto w-[min(64rem,94vw)] max-w-none overflow-hidden rounded-3xl bg-ocean-950 p-0 text-white shadow-lift"
+        className="lightbox-dialog m-auto w-[min(64rem,94vw)] max-w-none overflow-hidden rounded-3xl bg-ocean-950 p-0 text-white shadow-lift"
       >
         {current && (
           <div className="relative flex flex-col">

@@ -1,6 +1,4 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import { Container, Eyebrow } from "@/components/ui/Primitives";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WaveDivider } from "@/components/ui/WaveDivider";
@@ -57,38 +55,44 @@ export function PageHero({
       </div>
 
       <Container>
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/65 sm:text-sm">
-              {all.map((c, i) => (
-                <li key={c.path} className="flex items-center gap-1.5">
-                  {i > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
-                  {i === all.length - 1 ? (
-                    <span aria-current="page" className="max-w-[14rem] truncate text-white sm:max-w-none">
-                      {c.name}
-                    </span>
-                  ) : (
-                    <Link href={c.path} className="transition-colors hover:text-white">
-                      {c.name}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <span className="hidden sm:inline-flex">
-            <OceanPulse compact light />
-          </span>
+        <div style={{ "--d": "20ms" } as CSSProperties} className="hero-rise mb-5 hidden sm:flex sm:items-center">
+          <OceanPulse compact light />
         </div>
 
         <div className="grid items-end gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
           <div>
-            {eyebrow && <Eyebrow light>{eyebrow}</Eyebrow>}
-            <h1 className="text-4xl font-bold leading-[1.0] sm:text-5xl md:text-6xl lg:text-7xl">{title}</h1>
-            {intro && <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-6 sm:text-lg">{intro}</p>}
-            {children && <div className="mt-6 sm:mt-8">{children}</div>}
+            {eyebrow && (
+              <div style={{ "--d": "70ms" } as CSSProperties} className="hero-rise">
+                <Eyebrow light hero>
+                  {eyebrow}
+                </Eyebrow>
+              </div>
+            )}
+            <h1
+              style={{ "--d": "135ms" } as CSSProperties}
+              className="hero-rise text-4xl font-bold leading-[1.0] sm:text-5xl md:text-6xl lg:text-7xl"
+            >
+              {title}
+            </h1>
+            {intro && (
+              <p
+                style={{ "--d": "210ms" } as CSSProperties}
+                className="hero-rise mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-6 sm:text-lg"
+              >
+                {intro}
+              </p>
+            )}
+            {children && (
+              <div style={{ "--d": "280ms" } as CSSProperties} className="hero-rise mt-6 sm:mt-8">
+                {children}
+              </div>
+            )}
           </div>
-          {aside && <div className="min-w-0">{aside}</div>}
+          {aside && (
+            <div style={{ "--d": "220ms" } as CSSProperties} className="hero-pop min-w-0">
+              {aside}
+            </div>
+          )}
         </div>
       </Container>
 

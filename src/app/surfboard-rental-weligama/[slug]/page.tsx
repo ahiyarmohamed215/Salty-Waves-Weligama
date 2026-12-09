@@ -52,6 +52,7 @@ export default async function BoardDetailPage({ params }: { params: Promise<{ sl
     description: board.description,
     category: categoryLabels[board.category],
     brand: board.brand ? { "@type": "Brand", name: board.brand } : undefined,
+    image: board.image ? `${business.url}${board.image}` : undefined,
     url: `${business.url}/surfboard-rental-weligama/${board.slug}/`,
     offers: {
       "@type": "Offer",
@@ -90,18 +91,19 @@ export default async function BoardDetailPage({ params }: { params: Promise<{ sl
       <section className="py-16 sm:py-24">
         <Container>
           <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.15fr]">
-            {/* Left: Interactive 3D board viewer */}
-            <div className="lg:sticky lg:top-28">
+            {/* Left: Board photo preview with optional interactive 3D toggle */}
+            <div className="reveal reveal-scale lg:sticky lg:top-28">
               <BoardViewer3D board={board} />
               <p className="mt-3 text-center text-xs text-ink/55">
-                Interactive 3D preview · Real front/back/side board photos will replace this illustration once supplied
-                by the owner.
+                {board.image
+                  ? "Illustrative beach preview · Switch to 3D View to rotate the shape. Real owner photos of this board will replace it once supplied."
+                  : "Interactive 3D preview · Real front/back/side board photos will replace this illustration once supplied by the owner."}
               </p>
             </div>
 
             {/* Right: Specs, rates & enquiry CTA */}
             <div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="reveal flex flex-wrap items-center gap-2">
                 <span className="rounded-full bg-ocean px-3.5 py-1 text-xs font-bold text-white">
                   {categoryLabels[board.category]}
                 </span>
@@ -129,7 +131,7 @@ export default async function BoardDetailPage({ params }: { params: Promise<{ sl
               </ul>
 
               {/* Rental rates */}
-              <div className="mt-8">
+              <div className="reveal mt-8">
                 <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-teal">Rental rates (per board)</h2>
                 <div className="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
                   {periods.map((p) => (
@@ -168,7 +170,7 @@ export default async function BoardDetailPage({ params }: { params: Promise<{ sl
               </div>
 
               {/* Specs table */}
-              <div className="mt-10 overflow-hidden rounded-3xl bg-white shadow-soft ring-1 ring-ocean/8">
+              <div className="reveal mt-10 overflow-hidden rounded-3xl bg-white shadow-soft ring-1 ring-ocean/8">
                 <div className="flex items-center gap-2 border-b border-ocean/8 bg-sand-50 px-6 py-4">
                   <Ruler className="h-4 w-4 text-teal" aria-hidden="true" />
                   <h2 className="text-base font-bold text-ocean">Board specifications</h2>
@@ -193,7 +195,7 @@ export default async function BoardDetailPage({ params }: { params: Promise<{ sl
               </div>
 
               {/* Included equipment */}
-              <div className="mt-6 rounded-3xl bg-sand p-6 ring-1 ring-ocean/8">
+              <div className="reveal mt-6 rounded-3xl bg-sand p-6 ring-1 ring-ocean/8">
                 <h2 className="flex items-center gap-2 text-base font-bold text-ocean">
                   <ShieldCheck className="h-5 w-5 text-sunset" aria-hidden="true" /> Included with this board
                 </h2>
@@ -220,7 +222,7 @@ export default async function BoardDetailPage({ params }: { params: Promise<{ sl
 
           {/* Related boards */}
           <div className="mt-24">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="reveal reveal-heading flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Keep browsing</p>
                 <h2 className="mt-2 text-3xl font-bold text-ocean sm:text-4xl">Other boards in the rack</h2>
