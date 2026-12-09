@@ -1,5 +1,5 @@
 import { ArrowRight, ChevronDown, ShieldCheck, Wallet, MessageCircle, Waves } from "lucide-react";
-import { Hero3D } from "@/components/three/Hero3D";
+import { HeroBeachBackdrop } from "@/components/home/HeroBeachBackdrop";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Primitives";
 import { OceanPulse } from "@/components/ui/OceanPulse";
@@ -16,78 +16,103 @@ const trust = [
 
 export function HomeHero() {
   return (
-    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden pb-28 pt-24 text-white sm:pb-32 sm:pt-32 lg:pb-28">
-      <Hero3D poster="/images/home/hero-weligama.webp" posterAlt="Surfer riding a wave in Weligama Bay at sunset" />
-      {/* legibility gradient */}
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden text-white lg:justify-center">
+      <HeroBeachBackdrop />
+
+      {/* Mobile legibility scrims: darken only the top sky and bottom sand so the centered surfboard & logo stay crystal clear */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(105deg,rgb(10_36_39/0.9)_0%,rgb(10_36_39/0.62)_45%,rgb(10_36_39/0.12)_78%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-[5] h-[42%] bg-gradient-to-b from-ocean-950/75 via-ocean-950/35 to-transparent lg:hidden"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-52 bg-gradient-to-t from-ocean-950/80 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[38%] bg-gradient-to-t from-ocean-950/90 via-ocean-950/48 to-transparent lg:hidden"
       />
 
-      <Container>
-        <div className="max-w-2xl">
-          <div className="mb-5 flex flex-wrap items-center gap-2 sm:mb-6">
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ocean-950/40 px-3.5 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.18em] text-white/95 backdrop-blur-md sm:px-4 sm:text-xs">
+      {/* Desktop legibility scrim: soft directional ocean shadow on the left while leaving the surfboard & logo on the right sunlit */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-[5] hidden bg-[linear-gradient(96deg,rgb(10_36_39/0.86)_0%,rgb(10_36_39/0.58)_34%,rgb(10_36_39/0.14)_52%,rgb(10_36_39/0)_64%)] lg:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] hidden h-36 bg-gradient-to-t from-ocean-950/55 to-transparent lg:block"
+      />
+
+      {/* Responsive layout:
+          - Mobile (< lg): split top (headline in sky) & bottom (CTAs near shoreline) around the centered logo surfboard
+          - Desktop (lg+): balanced left column leaving the right-side surfboard completely uncovered */}
+      <Container className="flex flex-1 flex-col justify-between pb-[5.75rem] pt-[4.9rem] sm:pt-24 lg:flex-initial lg:justify-center lg:pb-24 lg:pt-28">
+        <div className="mx-auto max-w-md text-center lg:mx-0 lg:max-w-xl lg:text-left">
+          <div className="mb-3.5 flex flex-wrap items-center justify-center gap-2 sm:mb-5 lg:justify-start">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ocean-950/45 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/95 backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-xs">
               <span className="h-2 w-2 shrink-0 rounded-full bg-sunset shadow-[0_0_12px_#EE7845]" aria-hidden="true" />
               Weligama Bay · Sri Lanka
             </p>
-            <span className="hidden sm:inline-flex">
+            <span className="hidden lg:inline-flex">
               <OceanPulse compact light />
             </span>
           </div>
 
-          <h1 className="text-[2.95rem] font-bold leading-[0.94] tracking-tight [text-shadow:0_4px_30px_rgb(10_36_39/0.48)] sm:text-7xl lg:text-8xl">
+          <h1 className="text-[2.6rem] font-bold leading-[0.94] tracking-tight [text-shadow:0_4px_26px_rgb(10_36_39/0.55)] min-[400px]:text-[3rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
             Good waves.
             <br />
             <span className="text-gradient-sunset">Great boards.</span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/88 sm:mt-7 sm:text-xl">
-            Surfboard rentals and beginner-friendly beach surf sessions, right on the sand in Weligama. Pick your board,
-            send a quick enquiry, and paddle out into warm Indian Ocean swells.
+          <p className="mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(10_36_39/0.55)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg">
+            Surfboard rentals and beginner-friendly beach surf sessions, right on Beach Road in Weligama.
           </p>
 
-          {/* Compact mobile price chip */}
-          <p className="mt-4 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-ocean-950/40 px-4 py-1.5 text-xs font-semibold text-white backdrop-blur-md xl:hidden">
+          {/* Desktop CTAs & trust strip stay docked directly beneath the intro text */}
+          <div className="hidden lg:block">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/booking/" size="lg">
+                Rent a Board <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink href="/surfboard-rental-weligama/" variant="outline-light" size="lg">
+                Explore Boards
+              </ButtonLink>
+            </div>
+            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/90 [text-shadow:0_1px_10px_rgb(10_36_39/0.6)]">
+              {trust.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-2">
+                  <Icon className="h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Mobile bottom actions sit beneath the centered surfboard logo */}
+        <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2.5 lg:hidden">
+          <p className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-ocean-950/55 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md">
             <span>Rentals from</span>
             <strong className="font-display text-sm font-bold text-amber-200">{formatLKR(minRate("hourly"))}/hr</strong>
-            <span className="text-white/75">· per board</span>
+            <span className="text-white/75">· leash included</span>
           </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
-            <ButtonLink href="/booking/" size="lg" className="w-full sm:w-auto">
-              Rent a Board <ArrowRight className="h-5 w-5" aria-hidden="true" />
+          <div className="grid w-full grid-cols-2 gap-2.5 pr-14 sm:pr-0">
+            <ButtonLink href="/booking/" size="md" className="w-full px-3.5 text-sm">
+              Rent a Board <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/surfboard-rental-weligama/" variant="outline-light" size="lg" className="w-full sm:w-auto">
+            <ButtonLink href="/surfboard-rental-weligama/" variant="outline-light" size="md" className="w-full px-3 text-sm">
               Explore Boards
             </ButtonLink>
           </div>
-
-          <ul className="mt-8 grid max-w-xl grid-cols-2 gap-x-4 gap-y-2.5 text-xs text-white/88 sm:mt-10 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-3 sm:text-sm">
-            {trust.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2">
-                <Icon className="h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </Container>
 
-      {/* floating glass price card on wide desktop */}
-      <div className="float-slow absolute bottom-28 right-8 hidden rounded-3xl border border-white/25 bg-ocean-950/40 p-5 shadow-lift backdrop-blur-xl xl:block">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-200">Rentals from</p>
-        <p className="mt-1 font-display text-4xl font-bold">{formatLKR(minRate("hourly"))}</p>
-        <p className="text-sm text-white/75">per board · per hour</p>
+      {/* Floating glass price card tucked to the far bottom-right on wide desktop (clear of surfboard) */}
+      <div className="float-slow absolute bottom-20 right-6 hidden rounded-3xl border border-white/25 bg-ocean-950/50 p-4 shadow-lift backdrop-blur-xl xl:block xl:right-8 xl:p-5">
+        <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-teal-200">Rentals from</p>
+        <p className="mt-0.5 font-display text-3xl font-bold xl:text-4xl">{formatLKR(minRate("hourly"))}</p>
+        <p className="text-xs text-white/80">per board · per hour</p>
       </div>
 
       <a
         href="#services"
-        className="absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/75 hover:text-white lg:flex"
+        className="absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 [text-shadow:0_2px_10px_rgb(10_36_39/0.6)] hover:text-white lg:flex"
       >
         Scroll
         <ChevronDown className="float-slow h-5 w-5" aria-hidden="true" />
@@ -96,7 +121,7 @@ export function HomeHero() {
       {/* Living gentle shore wave transitioning smoothly into the sunset marquee */}
       <WaveDivider
         overlay="bottom"
-        heightClass="h-10 sm:h-14 lg:h-16"
+        heightClass="h-9 sm:h-12 lg:h-14"
         fillClass="text-sunset"
         midClass="text-amber-300/25"
         backClass="text-teal-200/20"

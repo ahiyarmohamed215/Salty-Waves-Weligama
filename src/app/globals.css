@@ -225,6 +225,21 @@ dialog::backdrop {
   }
 }
 
+/* Gentle subtle breathing zoom for mobile/touch photographic hero */
+.hero-kenburns {
+  @media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+    animation: hero-breathe 22s ease-in-out infinite alternate;
+  }
+}
+@keyframes hero-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
 /* Gentle float for decorative 3D-ish elements */
 .float-slow {
   @media (prefers-reduced-motion: no-preference) {
