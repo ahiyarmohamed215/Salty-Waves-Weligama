@@ -42,11 +42,11 @@ export function PageHero({
         {/* Swaying Sri Lanka coastal coconut palms */}
         <PalmDecor
           side="right"
-          className="absolute -right-8 top-6 h-56 w-52 text-ocean-950/35 sm:h-72 sm:w-64 lg:-right-2 lg:top-8 lg:h-80 lg:w-72"
+          className="absolute -right-8 top-6 h-56 w-52 text-white/[0.07] sm:h-72 sm:w-64 lg:-right-2 lg:top-8 lg:h-80 lg:w-72"
         />
         <PalmDecor
           side="left"
-          className="absolute -left-14 bottom-12 hidden h-52 w-48 text-ocean-950/25 md:block"
+          className="absolute -left-14 bottom-12 hidden h-52 w-48 text-white/[0.05] md:block"
         />
 
         {/* Subtle drifting sea-spray light motes */}

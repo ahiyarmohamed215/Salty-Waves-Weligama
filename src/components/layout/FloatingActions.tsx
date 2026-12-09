@@ -28,15 +28,15 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* Floating WhatsApp CTA with soft ocean ripple ring on outer wrapper */}
-      <span className="ripple-ring fixed bottom-[5.5rem] right-3.5 z-40 inline-flex rounded-full text-[#25D366] sm:right-4 lg:bottom-6 lg:right-6">
+      {/* Floating WhatsApp CTA with soft ripple ring */}
+      <span className="ripple-ring fixed bottom-[5.5rem] right-3.5 z-40 inline-flex rounded-full text-[#22C35E] sm:right-4 lg:bottom-6 lg:right-6">
         <a
           href={whatsappLink(defaultWhatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("whatsapp_click", { location: "floating" })}
           aria-label="Chat with Salty Waves on WhatsApp (opens in a new tab)"
-          className="btn-wave btn-wave-whatsapp inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgb(37_211_102/0.75)] sm:h-14 sm:w-14"
+          className="btn-wave btn-wave-whatsapp inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#22C35E] text-white shadow-[0_12px_28px_-8px_rgb(9_11_13/0.45)] sm:h-14 sm:w-14"
         >
           <SocialIcon name="whatsapp" className="h-6 w-6 sm:h-7 sm:w-7" />
         </a>
@@ -45,7 +45,7 @@ export function FloatingActions() {
       {/* Mobile app-style bottom tab navigation bar */}
       <nav
         aria-label="App navigation"
-        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-ocean/12 bg-sand-50/92 shadow-[0_-10px_35px_-12px_rgb(18_60_64/0.22)] backdrop-blur-2xl lg:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-ocean/10 bg-sand-50/94 shadow-[0_-10px_34px_-12px_rgb(9_11_13/0.2)] backdrop-blur-2xl lg:hidden"
       >
         {/* Subtle rolling wave rim along the top edge of the app bar */}
         <svg
@@ -79,7 +79,7 @@ export function FloatingActions() {
                 href="/booking/"
                 aria-current={isBooking ? "page" : undefined}
                 className={cn(
-                  "btn-wave btn-wave-primary inline-flex h-13 w-13 items-center justify-center rounded-full bg-sunset text-white shadow-[0_12px_28px_-6px_rgb(238_120_69/0.85)] ring-4 ring-sand-50",
+                  "btn-wave btn-wave-primary inline-flex h-13 w-13 items-center justify-center rounded-full bg-sunset text-white shadow-[0_12px_28px_-6px_rgb(166_79_40/0.78)] ring-4 ring-sand-50",
                   isBooking && "ring-sunset/25",
                 )}
                 aria-label="Rent a Board — open booking enquiry"
@@ -147,13 +147,13 @@ function TabLink({
       aria-current={active ? "page" : undefined}
       className={cn(
         "relative flex min-h-[3.1rem] w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1 text-[0.65rem] font-bold transition-colors active:scale-95",
-        active ? "text-teal" : "text-ocean/65 hover:text-ocean",
+        active ? "text-ocean" : "text-ocean/55 hover:text-ocean",
       )}
     >
       <span
         className={cn(
           "inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors",
-          active && "bg-teal/14 text-teal",
+          active && "bg-ocean text-white",
         )}
       >
         {children}
@@ -162,7 +162,7 @@ function TabLink({
       {active && (
         <span
           aria-hidden="true"
-          className="absolute -top-1.5 h-1 w-5 rounded-full bg-gradient-to-r from-teal to-sunset"
+          className="absolute -top-1.5 h-1 w-5 rounded-full bg-sunset"
         />
       )}
     </Link>

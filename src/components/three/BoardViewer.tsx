@@ -33,7 +33,7 @@ export default function BoardViewer({ category, art }: { category: BoardCategory
       <Float speed={animate ? 1.6 : 0} rotationIntensity={0.25} floatIntensity={0.5}>
         <BoardMesh category={category} art={art} />
       </Float>
-      <ContactShadows position={[0, -1.55, 0]} opacity={0.35} scale={4} blur={2.6} far={3} color="#123C40" />
+      <ContactShadows position={[0, -1.55, 0]} opacity={0.32} scale={4} blur={2.6} far={3} color="#090B0D" />
       <OrbitControls
         enablePan={false}
         enableZoom={false}

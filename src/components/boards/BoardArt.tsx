@@ -54,7 +54,7 @@ export function BoardArt({
         </clipPath>
       </defs>
       {/* shadow */}
-      <ellipse cx="60" cy="396" rx="40" ry="4" fill="#123C40" opacity="0.18" />
+      <ellipse cx="60" cy="396" rx="40" ry="4" fill="#090B0D" opacity="0.18" />
       <path d={d} fill={`url(#g-${id})`} stroke={art.rail} strokeWidth="5" />
       <g clipPath={`url(#c-${id})`}>
         {/* stringer / stripes */}
@@ -76,9 +76,9 @@ export function BoardArt({
         <path d={d} fill={`url(#s-${id})`} />
       </g>
       {/* traction pad */}
-      <rect x="40" y="330" width="40" height="34" rx="10" fill="#0A2427" opacity="0.18" />
+      <rect x="40" y="330" width="40" height="34" rx="10" fill="#111417" opacity="0.2" />
       {/* leash plug */}
-      <circle cx="60" cy="378" r="3" fill="#0A2427" opacity="0.4" />
+      <circle cx="60" cy="378" r="3" fill="#111417" opacity="0.45" />
     </svg>
   );
 }

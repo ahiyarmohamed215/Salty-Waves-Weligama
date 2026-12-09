@@ -10,15 +10,15 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "btn-wave-primary bg-sunset text-white shadow-[0_12px_30px_-10px_rgb(238_120_69/0.72)] hover:shadow-[0_18px_42px_-10px_rgb(201_77_27/0.85)]",
+    "btn-wave-primary bg-sunset text-white shadow-[0_12px_30px_-10px_rgb(166_79_40/0.68)] hover:shadow-[0_18px_40px_-10px_rgb(166_79_40/0.82)]",
   secondary:
-    "btn-wave-secondary bg-ocean text-white shadow-soft hover:shadow-[0_18px_38px_-12px_rgb(35_127_131/0.6)]",
+    "btn-wave-secondary bg-ocean text-white shadow-soft hover:shadow-[0_18px_38px_-12px_rgb(9_11_13/0.48)]",
   ghost: "btn-wave-ghost text-ocean",
   light: "btn-wave-light bg-white text-ocean shadow-soft hover:shadow-lift",
   "outline-light":
-    "btn-wave-outline border border-white/45 bg-white/[0.06] text-white backdrop-blur-md hover:border-teal-200/80",
+    "btn-wave-outline border border-white/50 bg-ocean-950/20 text-white backdrop-blur-md hover:border-white/85",
   whatsapp:
-    "btn-wave-whatsapp bg-[#25D366] text-white shadow-[0_12px_30px_-10px_rgb(37_211_102/0.7)] hover:shadow-[0_18px_38px_-10px_rgb(22_156_73/0.8)]",
+    "btn-wave-whatsapp bg-[#22C35E] text-white shadow-[0_12px_28px_-10px_rgb(23_143_69/0.62)] hover:shadow-[0_16px_36px_-10px_rgb(23_143_69/0.78)]",
 };
 
 const sizes: Record<Size, string> = {

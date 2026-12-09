@@ -12,7 +12,7 @@ export function BoardCard({ board, period = "hourly", headingLevel = "h3" }: { b
   return (
     <TiltCard max={8} className="h-full rounded-[2rem]">
       <article className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-ocean/5 transition-shadow hover:shadow-lift">
-        <div className="relative flex h-64 items-end justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#ffffff,#f5efdf_60%,#ebe1c6)] pt-6 [transform-style:preserve-3d]">
+        <div className="relative flex h-64 items-end justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#ffffff,#f4f0e8_62%,#e5ddd0)] pt-6 [transform-style:preserve-3d]">
           <span className="absolute left-4 top-4 rounded-full bg-ocean px-3 py-1 text-xs font-bold text-white">
             {categoryLabels[board.category]}
           </span>
@@ -22,7 +22,7 @@ export function BoardCard({ board, period = "hourly", headingLevel = "h3" }: { b
           <BoardArt
             category={board.category}
             art={board.art}
-            className="tilt-pop h-56 w-auto -rotate-[18deg] drop-shadow-[0_20px_25px_rgb(18_60_64/0.3)] transition-transform duration-500 group-hover:-rotate-[10deg] group-hover:scale-105"
+            className="tilt-pop h-56 w-auto -rotate-[18deg] drop-shadow-[0_20px_25px_rgb(9_11_13/0.26)] transition-transform duration-500 group-hover:-rotate-[10deg] group-hover:scale-105"
           />
         </div>
         <div className="flex flex-1 flex-col p-6">

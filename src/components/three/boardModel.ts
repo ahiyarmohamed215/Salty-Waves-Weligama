@@ -98,7 +98,7 @@ function deckTexture(category: BoardCategory, art: BoardArtStyle): THREE.CanvasT
     g.fill();
   }
   // logo: sun + wave
-  g.fillStyle = "#EE7845";
+  g.fillStyle = "#111417";
   g.beginPath();
   g.arc(128, 220, 26, 0, Math.PI * 2);
   g.fill();
@@ -161,7 +161,7 @@ export function createBoard(category: BoardCategory, art: BoardArtStyle): THREE.
   finShape.quadraticCurveTo(0.1, -0.08, 0.16, 0);
   finShape.lineTo(0, 0);
   const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 0.012, bevelEnabled: false });
-  const finMat = new THREE.MeshStandardMaterial({ color: "#123C40", roughness: 0.3 });
+  const finMat = new THREE.MeshStandardMaterial({ color: "#111417", roughness: 0.3 });
   const group = new THREE.Group();
   group.add(mesh);
   const bottom = -(p.thickness / 2 + p.thickness * 0.45);

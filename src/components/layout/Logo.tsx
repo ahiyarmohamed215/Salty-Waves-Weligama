@@ -1,8 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Official Salty Waves Weligama circular hand-drawn emblem paired with the wordmark.
- * Uses transparent white-ink PNG on dark backgrounds and ocean-ink (#123C40) on light surfaces.
+ * Official Salty Waves Weligama circular hand-drawn monochrome emblem paired with the wordmark.
+ * Renders pure white ink on dark surfaces and true charcoal-black ink (#111417) on light surfaces.
  */
 export function Logo({
   light,
@@ -20,13 +20,13 @@ export function Logo({
     <span className={cn("inline-flex items-center gap-2.5 sm:gap-3", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={light ? "/logo/logo-white.png" : "/logo/logo-ocean.png"}
+        src={light ? "/logo/logo-white.png" : "/logo/logo-dark.png"}
         alt=""
         aria-hidden="true"
         width={px}
         height={px}
         decoding="async"
-        className={cn(imgSize, "shrink-0 object-contain drop-shadow-[0_2px_6px_rgb(10_36_39/0.18)]")}
+        className={cn(imgSize, "shrink-0 object-contain drop-shadow-[0_2px_6px_rgb(9_11_13/0.2)]")}
       />
       <span className="flex flex-col leading-none">
         <span
@@ -44,7 +44,7 @@ export function Logo({
             size === "lg"
               ? "mt-0.5 text-[0.65rem] tracking-[0.34em]"
               : "text-[0.55rem] tracking-[0.26em] sm:text-[0.6rem] sm:tracking-[0.32em]",
-            light ? "text-teal-200" : "text-teal",
+            light ? "text-white/70" : "text-ink/55",
           )}
         >
           Weligama · Sri Lanka

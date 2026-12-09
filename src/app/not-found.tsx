@@ -9,14 +9,14 @@ export default function NotFound() {
   return (
     <section className="grain relative isolate flex min-h-[82svh] items-center overflow-hidden bg-ocean pb-20 pt-36 text-white">
       <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute -inset-12 opacity-65" />
-      <PalmDecor side="right" className="pointer-events-none absolute -right-8 top-12 h-64 w-56 text-ocean-950/30 sm:h-80 sm:w-72" />
+      <PalmDecor side="right" className="pointer-events-none absolute -right-8 top-12 h-64 w-56 text-white/[0.06] sm:h-80 sm:w-72" />
       <div aria-hidden="true" className="absolute -right-24 top-20 h-96 w-96 rounded-full bg-teal/40 blur-3xl" />
       <div aria-hidden="true" className="absolute -left-24 bottom-10 h-80 w-80 rounded-full bg-sunset/30 blur-3xl" />
       <Container className="relative text-center">
         <div className="float-slow mx-auto mb-6 h-36 w-14 rotate-[22deg]">
           <BoardArt
             category="softboard"
-            art={{ deck: "#F5EFDF", rail: "#EE7845", stripe: "#237F83" }}
+            art={{ deck: "#EDE7DC", rail: "#C96A3F", stripe: "#111417" }}
             className="h-full w-full drop-shadow-[0_20px_25px_rgb(0_0_0/0.35)]"
           />
         </div>

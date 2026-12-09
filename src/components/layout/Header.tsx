@@ -106,10 +106,10 @@ export function Header() {
         scrolled ? "px-2.5 pt-2 sm:px-5 lg:pt-3" : "px-0 pt-0",
       )}
     >
-      {/* Scroll-driven shimmering ocean wave progress ribbon */}
+      {/* Scroll-driven shimmering coastal progress ribbon */}
       <div
         aria-hidden="true"
-        className="scroll-wave-bar pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-gradient-to-r from-teal-400 via-sunset to-amber-300"
+        className="scroll-wave-bar pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-gradient-to-r from-ocean via-teal to-sunset"
       />
 
       <a
@@ -123,10 +123,10 @@ export function Header() {
         className={cn(
           "mx-auto flex max-w-7xl items-center justify-between gap-3 transition-[background-color,box-shadow,border-color,border-radius,padding] duration-300",
           scrolled
-            ? "rounded-full border border-ocean/10 bg-sand-50/90 px-3.5 py-2 shadow-[0_14px_38px_-14px_rgb(18_60_64/0.32)] backdrop-blur-2xl sm:px-5"
+            ? "rounded-full border border-ocean/10 bg-sand-50/92 px-3.5 py-2 shadow-[0_14px_38px_-14px_rgb(9_11_13/0.26)] backdrop-blur-2xl sm:px-5"
             : transparent
               ? "px-4 py-3.5 sm:px-8 sm:py-5"
-              : "border-b border-white/10 bg-ocean/70 px-4 py-3 backdrop-blur-xl sm:px-8",
+              : "border-b border-white/10 bg-ocean-950/70 px-4 py-3 backdrop-blur-xl sm:px-8",
         )}
       >
         <Link href="/" aria-label={`${business.name} — home`} className="shrink-0">
@@ -139,8 +139,8 @@ export function Header() {
           className={cn(
             "hidden items-center rounded-full border p-1 transition-colors lg:flex",
             scrolled
-              ? "border-ocean/10 bg-white/80 shadow-inner"
-              : "border-white/20 bg-ocean-950/35 shadow-[0_8px_28px_-10px_rgb(10_36_39/0.45)] backdrop-blur-xl",
+              ? "border-ocean/10 bg-white/85 shadow-inner"
+              : "border-white/20 bg-ocean-950/42 shadow-[0_8px_28px_-10px_rgb(9_11_13/0.5)] backdrop-blur-xl",
           )}
         >
           <ul className="flex items-center gap-0.5">
@@ -155,11 +155,11 @@ export function Header() {
                       "btn-wave relative inline-flex items-center rounded-full px-3.5 py-2 text-[0.86rem] font-semibold transition-colors xl:px-4",
                       !scrolled
                         ? active
-                          ? "btn-wave-primary bg-sunset text-white shadow-sm"
+                          ? "btn-wave-light bg-white text-ocean shadow-sm"
                           : "btn-wave-outline text-white/90 hover:text-white"
                         : active
                           ? "btn-wave-secondary bg-ocean text-white shadow-sm"
-                          : "btn-wave-ghost text-ink/80 hover:text-ocean",
+                          : "btn-wave-ghost text-ink/78 hover:text-ocean",
                     )}
                   >
                     {item.label}
@@ -185,7 +185,7 @@ export function Header() {
               rel="noopener noreferrer"
               onClick={() => track("whatsapp_click", { location: "header" })}
               aria-label="Message Salty Waves on WhatsApp"
-              className="btn-wave btn-wave-whatsapp inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm"
+              className="btn-wave btn-wave-whatsapp inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#22C35E] text-white shadow-sm"
             >
               <SocialIcon name="whatsapp" className="h-5 w-5" />
             </a>
@@ -223,7 +223,7 @@ export function Header() {
         className="m-0 mt-auto h-[min(90dvh,46rem)] max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[2rem] bg-ocean p-0 text-white shadow-lift open:flex open:flex-col sm:ml-auto sm:mt-0 sm:h-dvh sm:max-h-dvh sm:w-[26rem] sm:rounded-l-[2rem] sm:rounded-tr-none"
       >
         <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute inset-0 opacity-60" />
-        <PalmDecor side="right" className="pointer-events-none absolute -right-10 bottom-20 h-60 w-52 text-ocean-950/30" />
+        <PalmDecor side="right" className="pointer-events-none absolute -right-10 bottom-20 h-60 w-52 text-white/[0.06]" />
 
         {/* App sheet drag handle pill (mobile) */}
         <div className="relative flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
@@ -260,7 +260,7 @@ export function Header() {
                     className={cn(
                       "flex min-h-[3.1rem] items-center justify-between rounded-2xl px-4 py-2.5 font-display text-lg font-semibold transition-colors",
                       active
-                        ? "bg-white/15 text-sunset ring-1 ring-white/20"
+                        ? "bg-white text-ocean ring-1 ring-white"
                         : "text-white/90 hover:bg-white/10 hover:text-white",
                     )}
                   >
@@ -268,7 +268,7 @@ export function Header() {
                       <span
                         className={cn(
                           "inline-flex h-9 w-9 items-center justify-center rounded-xl",
-                          active ? "bg-sunset text-white" : "bg-white/10 text-teal-200",
+                          active ? "bg-ocean text-white" : "bg-white/10 text-sand",
                         )}
                       >
                         <Icon className="h-4.5 w-4.5" aria-hidden="true" />

@@ -108,9 +108,9 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      {/* Sunset wave marquee */}
-      <div className="relative -mt-px overflow-hidden bg-sunset py-3.5 text-white sm:py-4" aria-hidden="true">
-        <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-base font-bold uppercase tracking-wide sm:gap-10 sm:text-xl">
+      {/* Editorial monochrome obsidian wave marquee */}
+      <div className="relative -mt-px overflow-hidden border-b border-white/10 bg-ocean-950 py-3.5 text-sand sm:py-4" aria-hidden="true">
+        <div className="marquee flex w-max gap-8 whitespace-nowrap font-display text-sm font-bold uppercase tracking-[0.18em] sm:gap-10 sm:text-base">
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-8 sm:gap-10">
               {[
@@ -125,7 +125,7 @@ export default function HomePage() {
                 "WhatsApp booking",
               ].map((t) => (
                 <span key={t} className="flex items-center gap-8 sm:gap-10">
-                  {t} <Waves className="h-4 w-4 opacity-75 sm:h-5 sm:w-5" />
+                  {t} <Waves className="h-4 w-4 text-sunset sm:h-4.5 sm:w-4.5" />
                 </span>
               ))}
             </div>
@@ -207,8 +207,8 @@ export default function HomePage() {
       {/* Board categories — 3D floating boards */}
       <section className="grain relative overflow-hidden bg-ocean py-16 text-white sm:py-24 lg:py-28">
         <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute -inset-12 opacity-65" />
-        <PalmDecor side="left" className="pointer-events-none absolute -left-14 top-10 hidden h-72 w-64 text-ocean-950/30 md:block" />
-        <PalmDecor side="right" className="pointer-events-none absolute -right-10 bottom-10 h-60 w-52 text-ocean-950/30 sm:h-72 sm:w-64" />
+        <PalmDecor side="left" className="pointer-events-none absolute -left-14 top-10 hidden h-72 w-64 text-white/[0.05] md:block" />
+        <PalmDecor side="right" className="pointer-events-none absolute -right-10 bottom-10 h-60 w-52 text-white/[0.06] sm:h-72 sm:w-64" />
 
         <Container className="relative">
           <SectionHeading
@@ -334,13 +334,13 @@ export default function HomePage() {
           <ol className="relative mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             <div
               aria-hidden="true"
-              className="absolute left-0 right-0 top-12 hidden h-0.5 bg-[repeating-linear-gradient(90deg,#237F83_0_10px,transparent_10px_20px)] opacity-40 lg:block"
+              className="absolute left-0 right-0 top-12 hidden h-0.5 bg-[repeating-linear-gradient(90deg,#33535A_0_10px,transparent_10px_20px)] opacity-35 lg:block"
             />
             {steps.map((s, i) => (
               <li key={s.title} className="reveal relative">
                 <TiltCard max={10} className="h-full rounded-[1.75rem]">
                   <div className="h-full rounded-[1.75rem] bg-white p-6 shadow-soft sm:p-7">
-                    <div className="tilt-pop relative inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-teal to-ocean text-white shadow-lift sm:h-16 sm:w-16">
+                    <div className="tilt-pop relative inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-ocean text-white shadow-lift sm:h-16 sm:w-16">
                       <s.icon className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
                       <span className="absolute -right-2 -top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-sunset text-xs font-bold">
                         {i + 1}

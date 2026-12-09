@@ -53,7 +53,7 @@ export default function ContactPage() {
           {/* WhatsApp feature card + other channels */}
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             <TiltCard max={6} className="reveal rounded-3xl md:col-span-2 lg:col-span-2 lg:row-span-2">
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-teal to-ocean p-8 text-white shadow-lift">
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-ocean-950 via-ocean to-[#23353A] p-8 text-white shadow-lift">
                 <div aria-hidden="true" className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#25D366]/30 blur-3xl" />
                 <div className="tilt-pop">
                   <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[#25D366] shadow-soft">

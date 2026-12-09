@@ -29,10 +29,10 @@ export function HomeHero() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-[5] h-[38%] bg-gradient-to-t from-ocean-950/90 via-ocean-950/48 to-transparent lg:hidden"
       />
 
-      {/* Desktop legibility scrim: soft directional ocean shadow on the left while leaving the surfboard & logo on the right sunlit */}
+      {/* Desktop legibility scrim: soft directional charcoal shadow on the left while leaving the surfboard & logo on the right sunlit */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-[5] hidden bg-[linear-gradient(96deg,rgb(10_36_39/0.86)_0%,rgb(10_36_39/0.58)_34%,rgb(10_36_39/0.14)_52%,rgb(10_36_39/0)_64%)] lg:block"
+        className="pointer-events-none absolute inset-0 -z-[5] hidden bg-[linear-gradient(96deg,rgb(9_11_13/0.84)_0%,rgb(9_11_13/0.54)_34%,rgb(9_11_13/0.12)_52%,rgb(9_11_13/0)_64%)] lg:block"
       />
       <div
         aria-hidden="true"
@@ -46,7 +46,7 @@ export function HomeHero() {
         <div className="mx-auto max-w-md text-center lg:mx-0 lg:max-w-xl lg:text-left">
           <div className="mb-3.5 flex flex-wrap items-center justify-center gap-2 sm:mb-5 lg:justify-start">
             <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ocean-950/45 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/95 backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-xs">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-sunset shadow-[0_0_12px_#EE7845]" aria-hidden="true" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-sunset shadow-[0_0_12px_#C96A3F]" aria-hidden="true" />
               Weligama Bay · Sri Lanka
             </p>
             <span className="hidden lg:inline-flex">
@@ -54,13 +54,13 @@ export function HomeHero() {
             </span>
           </div>
 
-          <h1 className="text-[2.6rem] font-bold leading-[0.94] tracking-tight [text-shadow:0_4px_26px_rgb(10_36_39/0.55)] min-[400px]:text-[3rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
+          <h1 className="text-[2.6rem] font-bold leading-[0.94] tracking-tight [text-shadow:0_4px_26px_rgb(9_11_13/0.58)] min-[400px]:text-[3rem] sm:text-6xl lg:text-7xl xl:text-[5.25rem]">
             Good waves.
             <br />
             <span className="text-gradient-sunset">Great boards.</span>
           </h1>
 
-          <p className="mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(10_36_39/0.55)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg">
+          <p className="mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(9_11_13/0.58)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg">
             Surfboard rentals and beginner-friendly beach surf sessions, right on Beach Road in Weligama.
           </p>
 
@@ -74,7 +74,7 @@ export function HomeHero() {
                 Explore Boards
               </ButtonLink>
             </div>
-            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/90 [text-shadow:0_1px_10px_rgb(10_36_39/0.6)]">
+            <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/90 [text-shadow:0_1px_10px_rgb(9_11_13/0.65)]">
               {trust.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-2">
                   <Icon className="h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
@@ -112,19 +112,19 @@ export function HomeHero() {
 
       <a
         href="#services"
-        className="absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 [text-shadow:0_2px_10px_rgb(10_36_39/0.6)] hover:text-white lg:flex"
+        className="absolute bottom-14 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-semibold uppercase tracking-[0.25em] text-white/80 [text-shadow:0_2px_10px_rgb(9_11_13/0.65)] hover:text-white lg:flex"
       >
         Scroll
         <ChevronDown className="float-slow h-5 w-5" aria-hidden="true" />
       </a>
 
-      {/* Living gentle shore wave transitioning smoothly into the sunset marquee */}
+      {/* Living gentle shore wave transitioning smoothly into the obsidian ink marquee */}
       <WaveDivider
         overlay="bottom"
         heightClass="h-9 sm:h-12 lg:h-14"
-        fillClass="text-sunset"
-        midClass="text-amber-300/25"
-        backClass="text-teal-200/20"
+        fillClass="text-ocean-950"
+        midClass="text-white/15"
+        backClass="text-teal-400/20"
       />
     </section>
   );

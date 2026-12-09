@@ -23,7 +23,7 @@ export const boards: Board[] = [
     highlights: ["Very stable", "Soft, safe deck", "Ideal for lessons"],
     rates: { hourly: 1000, daily: 3500, weekly: 15000 },
     inclusions: ["Leash"],
-    art: { deck: "#2E9CA1", rail: "#F5EFDF", stripe: "#EE7845" },
+    art: { deck: "#33535A", rail: "#EDE7DC", stripe: "#C96A3F" },
     placeholder: true,
   },
   {
@@ -43,7 +43,7 @@ export const boards: Board[] = [
     highlights: ["Extra volume", "Super easy paddling", "Great for heavier riders"],
     rates: { hourly: 1000, daily: 3500, weekly: 15000 },
     inclusions: ["Leash"],
-    art: { deck: "#F5EFDF", rail: "#123C40", stripe: "#237F83" },
+    art: { deck: "#EDE7DC", rail: "#111417", stripe: "#33535A" },
     placeholder: true,
   },
   {
@@ -63,7 +63,7 @@ export const boards: Board[] = [
     highlights: ["Progression board", "Smooth turns", "Easy wave count"],
     rates: { hourly: 1200, daily: 4000, weekly: 18000 },
     inclusions: ["Leash", "Wax"],
-    art: { deck: "#FFFFFF", rail: "#EE7845", stripe: "#237F83" },
+    art: { deck: "#F6F1E6", rail: "#C96A3F", stripe: "#111417" },
     placeholder: true,
   },
   {
@@ -83,7 +83,7 @@ export const boards: Board[] = [
     highlights: ["Noseriding", "Long glides", "Small-wave magic"],
     rates: { hourly: 1500, daily: 4500, weekly: 20000 },
     inclusions: ["Leash", "Wax"],
-    art: { deck: "#F2E3C6", rail: "#123C40", stripe: "#EE7845" },
+    art: { deck: "#E8DEC9", rail: "#111417", stripe: "#C96A3F" },
     placeholder: true,
   },
   {
@@ -103,7 +103,7 @@ export const boards: Board[] = [
     highlights: ["Twin fin speed", "Small-wave weapon", "Playful feel"],
     rates: { hourly: 1500, daily: 4500, weekly: 20000 },
     inclusions: ["Leash", "Wax"],
-    art: { deck: "#EE7845", rail: "#FFFFFF", stripe: "#F5EFDF" },
+    art: { deck: "#C96A3F", rail: "#FAF8F4", stripe: "#111417" },
     placeholder: true,
   },
   {
@@ -123,7 +123,7 @@ export const boards: Board[] = [
     highlights: ["Thruster setup", "Responsive", "Reef & point ready"],
     rates: { hourly: 1500, daily: 5000, weekly: 22000 },
     inclusions: ["Leash", "Wax"],
-    art: { deck: "#FFFFFF", rail: "#123C40", stripe: "#EE7845" },
+    art: { deck: "#FFFFFF", rail: "#111417", stripe: "#C96A3F" },
     placeholder: true,
   },
 ];
