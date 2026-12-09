@@ -178,7 +178,7 @@ export function GalleryClient() {
                 onClick={closeDialog}
                 autoFocus
                 aria-label="Close lightbox"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

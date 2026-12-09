@@ -22,7 +22,6 @@ import {
 import { Logo } from "./Logo";
 import { mainNav } from "./nav";
 import { buttonClass } from "@/components/ui/Button";
-import { MotionToggle } from "@/components/ui/MotionToggle";
 import { OceanPulse } from "@/components/ui/OceanPulse";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { PalmDecor } from "@/components/ui/PalmDecor";
@@ -178,11 +177,6 @@ export function Header() {
             <OceanPulse compact light={!scrolled} />
           </span>
 
-          {/* Subtle site-wide Pause / Play wave animations control (desktop) */}
-          <span className="hidden lg:inline-flex">
-            <MotionToggle light={!scrolled} />
-          </span>
-
           {/* Quick WhatsApp circular icon button (wide desktop) */}
           <span className="hidden xl:inline-flex">
             <a
@@ -238,18 +232,15 @@ export function Header() {
 
         <div className="relative flex items-center justify-between gap-3 px-5 pb-3 pt-3 sm:px-6 sm:py-5">
           <Logo light />
-          <div className="flex items-center gap-2">
-            <MotionToggle light />
-            <form method="dialog">
-              <button
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/12 text-white hover:bg-white/20"
-                aria-label="Close menu"
-                autoFocus
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </form>
-          </div>
+          <form method="dialog">
+            <button
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+              aria-label="Close menu"
+              autoFocus
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
+          </form>
         </div>
 
         <div className="relative px-5 pb-3 sm:px-6">
