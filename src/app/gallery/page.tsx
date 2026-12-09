@@ -17,7 +17,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Gallery"
         title="Life on Weligama Beach"
-        intro="Select any photograph to open a full-size view (use arrow keys to move between images and Esc to close). Real owner photographs will replace the illustrative previews before launch."
+        intro="Real sunrise sessions, our surfboard racks right on the sand, beach cabanas overlooking Taprobane Island, and smiling surfers at Salty Waves Weligama. Tap any photo for a full-size view."
         crumbs={[{ name: "Gallery", path: "/gallery/" }]}
       />
       <section className="py-16 sm:py-24">

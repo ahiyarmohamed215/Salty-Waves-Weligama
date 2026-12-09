@@ -41,20 +41,20 @@ describe("Asia/Colombo datetime utilities", () => {
     expect(addHours("2026-12-15", "08:30", 1.5)).toEqual({ date: "2026-12-15", time: "10:00" });
   });
 
-  it("validates opening hours and flags hourly return after closing", () => {
-    expect(withinOpeningHours("07:00")).toBe(true);
-    expect(withinOpeningHours("18:00")).toBe(true);
-    expect(withinOpeningHours("06:30")).toBe(false);
-    expect(withinOpeningHours("18:30")).toBe(false);
+  it("validates opening hours (06:30–18:30) and flags hourly return after closing", () => {
+    expect(withinOpeningHours("06:30")).toBe(true);
+    expect(withinOpeningHours("18:30")).toBe(true);
+    expect(withinOpeningHours("06:00")).toBe(false);
+    expect(withinOpeningHours("19:00")).toBe(false);
 
-    const late = expectedReturn("2026-12-15", "16:30", "hourly", 2);
-    expect(late).toEqual({ date: "2026-12-15", time: "18:30" });
+    const late = expectedReturn("2026-12-15", "17:00", "hourly", 2);
+    expect(late).toEqual({ date: "2026-12-15", time: "19:00" });
     expect(withinOpeningHours(late!.time)).toBe(false);
   });
 
   it("generates 30-min collection slots from opening to closing - 1h", () => {
     const slots = collectionSlots();
-    expect(slots[0]).toBe("07:00");
-    expect(slots[slots.length - 1]).toBe("17:00");
+    expect(slots[0]).toBe("06:30");
+    expect(slots[slots.length - 1]).toBe("17:30");
   });
 });

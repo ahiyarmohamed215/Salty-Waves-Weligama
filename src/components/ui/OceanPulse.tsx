@@ -41,7 +41,11 @@ export function OceanPulse({ compact = false, light = false, className }: { comp
             clock?.open ? "bg-emerald-400 shadow-[0_0_8px_#34d399]" : "bg-amber-400",
           )}
         />
-        <span>{clock ? `${clock.open ? "Open now" : "Opens 07:00"} · ${clock.time} LK` : "Daily 07:00–18:00"}</span>
+        <span>
+          {clock
+            ? `${clock.open ? "Open now" : `Opens ${business.hours.open}`} · ${clock.time} LK`
+            : `Daily ${business.hours.open}–${business.hours.close}`}
+        </span>
       </span>
     );
   }
@@ -64,7 +68,7 @@ export function OceanPulse({ compact = false, light = false, className }: { comp
             clock?.open ? "bg-emerald-400 shadow-[0_0_10px_#34d399]" : "bg-sunset",
           )}
         />
-        <span>{clock ? (clock.open ? "Open on the beach" : "Opens 07:00 AM") : business.hours.display}</span>
+        <span>{clock ? (clock.open ? "Open on the beach" : `Opens ${business.hours.open} AM`) : business.hours.display}</span>
       </span>
       <span aria-hidden="true" className="hidden opacity-30 sm:inline">|</span>
       <span className="inline-flex items-center gap-1.5">

@@ -57,11 +57,11 @@ export default function AboutPage() {
           <div className="overflow-hidden rounded-3xl border border-white/15 shadow-lift">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/home/rental-rack.webp"
-              alt="Colourful rack of rental surfboards under a palm-thatched hut on Weligama Beach"
-              width={800}
-              height={600}
-              className="aspect-[4/3] w-full object-cover"
+              src="/images/gallery/shopfront-sign.webp"
+              alt="Salty Waves Weligama signboard surrounded by green trees right off Matara Road with Weligama Bay behind"
+              width={1024}
+              height={609}
+              className="aspect-[16/10] w-full object-cover"
             />
           </div>
         }
@@ -108,20 +108,20 @@ export default function AboutPage() {
             <div className="overflow-hidden rounded-[2rem] shadow-lift">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/images/home/hero-weligama.webp"
-                alt="Golden hour surfer riding a clean wave in Weligama Bay, Sri Lanka"
+                src="/images/gallery/happy-surfers-crew.webp"
+                alt="Smiling visiting surfers posing with our welcoming crew outside the Salty Waves wooden beach hut"
                 loading="lazy"
                 decoding="async"
-                width={1200}
-                height={675}
-                className="aspect-[4/3] w-full object-cover"
+                width={766}
+                height={1024}
+                className="aspect-[4/3] w-full object-cover object-[50%_20%]"
               />
             </div>
-            <div className="mt-4 flex items-center justify-between rounded-2xl bg-sand px-5 py-4 text-sm">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sand px-5 py-4 text-sm">
               <span className="inline-flex items-center gap-2 font-bold text-ocean">
                 <Sparkles className="h-4 w-4 text-sunset" aria-hidden="true" /> {business.hours.display}
               </span>
-              <span className="text-xs text-ink/60">Illustrative image</span>
+              <span className="text-xs font-semibold text-teal">Matara Road, Weligama</span>
             </div>
           </div>
         </Container>

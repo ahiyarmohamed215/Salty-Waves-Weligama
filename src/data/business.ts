@@ -1,6 +1,7 @@
 /**
  * BUSINESS DETAILS — single source of truth.
- * ⚠️ PLACEHOLDER values are marked. Replace with owner-approved details before launch.
+ * Confirmed by owner: phone/WhatsApp (+94 74 150 7736), email, daily hours (06:30–18:30).
+ * Still marked placeholder until confirmed: final domain, exact Maps pin, social links.
  */
 export const business = {
   name: "Salty Waves Weligama",
@@ -8,17 +9,15 @@ export const business = {
   tagline: "Good waves. Great boards.",
   description:
     "Surfboard rentals and beginner-friendly beach surf sessions on Weligama Bay, Sri Lanka. Quality boards, fair prices and easy WhatsApp booking.",
-  // PLACEHOLDER — replace with real domain
+  // PLACEHOLDER — confirm final production domain (currently previewed at saltywaves.levosys.si)
   url: "https://www.saltywavesweligama.com",
-  // PLACEHOLDER — international format without "+" for wa.me links
-  whatsappNumber: "94770000000",
-  // PLACEHOLDER
-  phoneDisplay: "+94 77 000 0000",
-  phoneHref: "tel:+94770000000",
-  // PLACEHOLDER
-  email: "hello@saltywavesweligama.com",
+  // Owner-confirmed — international format without "+" for wa.me links
+  whatsappNumber: "94741507736",
+  phoneDisplay: "+94 74 150 7736",
+  phoneHref: "tel:+94741507736",
+  email: "saltywavesweligama@gmail.com",
   address: {
-    // PLACEHOLDER — confirm exact address + Maps pin
+    // PLACEHOLDER — confirm exact street number + Google Maps pin
     street: "Weligama Beach, Matara Road",
     locality: "Weligama",
     region: "Southern Province",
@@ -30,16 +29,17 @@ export const business = {
   mapsUrl: "https://maps.google.com/?q=Weligama+Beach+Sri+Lanka",
   mapsEmbed:
     "https://www.google.com/maps?q=Weligama%20Beach%2C%20Sri%20Lanka&z=15&output=embed",
+  // Owner-confirmed daily hours (Asia/Colombo)
   hours: {
-    open: "07:00",
-    close: "18:00",
+    open: "06:30",
+    close: "18:30",
     days: "Every day",
-    display: "Open daily · 7:00 AM – 6:00 PM",
+    display: "Open daily · 6:30 AM – 6:30 PM",
   },
   timezone: "Asia/Colombo",
   currency: "LKR",
   social: {
-    // PLACEHOLDER — add real profile links once verified
+    // PLACEHOLDER — add verified profile links once supplied
     instagram: "https://www.instagram.com/",
     facebook: "https://www.facebook.com/",
     tripadvisor: "https://www.tripadvisor.com/",
@@ -48,7 +48,7 @@ export const business = {
 } as const;
 
 /**
- * Set to false once all placeholder prices, reviews and contact details
- * have been replaced with owner-approved content.
+ * Set to false once remaining placeholder items (board rates, lessons scope,
+ * reviews, legal drafts, exact Maps pin & social links) are owner-approved.
  */
 export const SHOW_PLACEHOLDER_NOTICES = true;

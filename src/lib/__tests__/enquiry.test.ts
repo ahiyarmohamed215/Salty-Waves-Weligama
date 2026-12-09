@@ -63,7 +63,7 @@ describe("enquiry formatting & validation", () => {
     expect(schema.safeParse(sampleRental).success).toBe(false); // 08:00 is past
 
     const lateHourly = { ...sampleRental, date: "2026-12-16", time: "17:00", duration: 2 };
-    expect(schema.safeParse(lateHourly).success).toBe(false); // ends 19:00 > 18:00
+    expect(schema.safeParse(lateHourly).success).toBe(false); // ends 19:00 > 18:30
 
     const noTerms = { ...sampleRental, date: "2026-12-16", acceptTerms: false };
     expect(schema.safeParse(noTerms).success).toBe(false);

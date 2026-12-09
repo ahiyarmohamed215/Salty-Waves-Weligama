@@ -24,10 +24,10 @@ for (const file of files) {
   const rel = path.relative(SRC, file);
   const outFile = path.join(OUT, rel).replace(/\.(jpe?g|png)$/i, ".webp");
   await mkdir(path.dirname(outFile), { recursive: true });
-  await sharp(file).resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 72 }).toFile(outFile);
+  await sharp(file).rotate().resize({ width: 1920, withoutEnlargement: true }).webp({ quality: 78 }).toFile(outFile);
   // Also produce a 1200x630 JPEG for Open Graph from the og folder
   if (rel.startsWith("og")) {
-    await sharp(file).resize(1200, 630, { fit: "cover" }).jpeg({ quality: 80 }).toFile(outFile.replace(".webp", ".jpg"));
+    await sharp(file).rotate().resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82 }).toFile(outFile.replace(".webp", ".jpg"));
   }
   const { size } = await stat(outFile);
   console.log(`${rel} → ${path.relative(process.cwd(), outFile)} (${Math.round(size / 1024)} KB)`);

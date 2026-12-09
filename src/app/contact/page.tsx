@@ -63,10 +63,7 @@ export default function ContactPage() {
                   <p className="mt-3 max-w-md leading-relaxed text-white/80">
                     Ask about boards, check availability or get directions. We usually reply during opening hours.
                   </p>
-                  <p className="mt-4 font-display text-xl font-semibold">
-                    {business.phoneDisplay}{" "}
-                    <PlaceholderBadge className="ml-1 align-middle border-sunset/70 bg-sunset/20 text-white" />
-                  </p>
+                  <p className="mt-4 font-display text-xl font-semibold">{business.phoneDisplay}</p>
                 </div>
                 <div className="tilt-pop mt-8">
                   <WhatsAppLink location="contact_card" message={contactMessage} variant="primary" size="lg">
@@ -80,7 +77,7 @@ export default function ContactPage() {
               <a href={business.phoneHref} className="font-semibold text-ocean underline-offset-4 hover:text-teal hover:underline">
                 {business.phoneDisplay}
               </a>
-              <PlaceholderBadge className="mt-2" />
+              <p className="mt-1 text-xs text-ink/55">Call or WhatsApp daily</p>
             </ContactCard>
 
             <ContactCard icon={<Mail className="h-6 w-6" aria-hidden="true" />} title="Email">
@@ -90,21 +87,20 @@ export default function ContactPage() {
               >
                 {business.email}
               </a>
-              <PlaceholderBadge className="mt-2" />
+              <p className="mt-1 text-xs text-ink/55">Rental &amp; session enquiries</p>
             </ContactCard>
 
             <ContactCard icon={<MapPin className="h-6 w-6" aria-hidden="true" />} title="Find us">
               <address className="not-italic leading-relaxed text-ink/75">{address}</address>
-              <PlaceholderBadge className="mt-2" label="Address & pin to be confirmed" />
+              <PlaceholderBadge className="mt-2" label="Exact Maps pin to be confirmed" />
             </ContactCard>
 
             <ContactCard icon={<Clock className="h-6 w-6" aria-hidden="true" />} title="Opening hours">
               <p className="font-semibold text-ocean">{business.hours.days}</p>
               <p className="text-ink/75">
-                <time dateTime={business.hours.open}>{business.hours.open}</time> –{" "}
-                <time dateTime={business.hours.close}>{business.hours.close}</time> (Sri Lanka time)
+                <time dateTime={business.hours.open}>6:30 AM</time> –{" "}
+                <time dateTime={business.hours.close}>6:30 PM</time> (Sri Lanka time)
               </p>
-              <PlaceholderBadge className="mt-2" />
             </ContactCard>
           </div>
         </Container>
@@ -146,17 +142,34 @@ export default function ContactPage() {
                 <PlaceholderBadge className="mt-3" label="Social profile links to be added" />
               </div>
             </div>
-            <div className="reveal relative">
-              <div aria-hidden="true" className="absolute -inset-3 -z-10 rotate-2 rounded-[2.5rem] bg-teal/15" />
-              <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-sand shadow-lift">
-                <iframe
-                  src={business.mapsEmbed}
-                  title={`Map showing the location of ${business.name} on Weligama Beach`}
+            <div className="reveal relative space-y-5">
+              <figure className="overflow-hidden rounded-[2rem] border-4 border-white bg-sand shadow-lift">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/gallery/shopfront-sign.webp"
+                  alt="Salty Waves Weligama signboard off Matara Road framed by tropical trees"
+                  width={1024}
+                  height={609}
                   loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  className="block aspect-[4/3] h-auto w-full border-0"
-                  allowFullScreen
+                  decoding="async"
+                  className="aspect-[16/9] w-full object-cover"
                 />
+                <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-ocean">
+                  Look for the <strong>Salty Waves Weligama</strong> signboard right off Matara Road.
+                </figcaption>
+              </figure>
+              <div className="relative">
+                <div aria-hidden="true" className="absolute -inset-2 -z-10 rotate-1 rounded-[2.25rem] bg-teal/15" />
+                <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-sand shadow-lift">
+                  <iframe
+                    src={business.mapsEmbed}
+                    title={`Map showing the location of ${business.name} on Weligama Beach`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="block h-72 w-full border-0 sm:h-80"
+                    allowFullScreen
+                  />
+                </div>
               </div>
             </div>
           </div>

@@ -78,8 +78,8 @@ export const blogPosts: BlogPost[] = [
     category: "Gear guide",
     date: "2026-12-03",
     readMinutes: 5,
-    image: "/images/home/hero-weligama.webp",
-    imageAlt: "Surfer gliding along a mellow wave in Weligama Bay at sunset",
+    image: "/images/gallery/board-rack-trees.webp",
+    imageAlt: "Multi-board surfboard rack under shaded trees with a cream single-fin longboard on Weligama sand",
     sections: [
       {
         heading: "1. Softboard (Foamie) — best for beginners",
@@ -175,8 +175,8 @@ export const blogPosts: BlogPost[] = [
     category: "Travel tips",
     date: "2026-12-03",
     readMinutes: 4,
-    image: "/images/home/hero-weligama.webp",
-    imageAlt: "Clean tropical wave rolling into Weligama Bay at sunset",
+    image: "/images/gallery/beach-sunrise-cabanas.webp",
+    imageAlt: "Turquoise beach cabanas and teal surfboards overlooking pastel sunrise waves in Weligama Bay",
     sections: [
       {
         heading: "Peak season: November to April",

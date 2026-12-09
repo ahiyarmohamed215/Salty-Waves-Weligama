@@ -54,10 +54,10 @@ export default function SurfLessonsPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/home/lesson-beach.webp"
-              alt="Instructor demonstrating surfboard pop-up technique to tourists on soft-top boards on Weligama beach"
-              width={800}
-              height={600}
-              className="aspect-[4/3] w-full object-cover"
+              alt="Instructor demonstrating surf stance to four beginner tourists on teal and yellow soft-top boards on Weligama beach at sunrise"
+              width={1024}
+              height={576}
+              className="aspect-[16/10] w-full object-cover"
             />
           </div>
         }

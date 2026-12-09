@@ -58,7 +58,8 @@ const services = [
     href: "/surfboard-rental-weligama/",
     cta: "Browse the fleet",
     image: "/images/home/rental-rack.webp",
-    alt: "Colourful rental surfboards on a rack under a palm-thatched beach hut",
+    alt: "Salty Waves wooden surfboard rack and rash vests under beach trees overlooking Taprobane Island at sunrise",
+    imgPos: "object-[50%_74%]",
     icon: Package,
   },
   {
@@ -67,7 +68,8 @@ const services = [
     href: "/surf-lessons/",
     cta: "See sessions",
     image: "/images/home/lesson-beach.webp",
-    alt: "Surf coach teaching pop-up technique to tourists on soft-top boards on the beach",
+    alt: "Surf instructor coaching four beginner surfers standing on teal and yellow softboards on Weligama Beach at sunrise",
+    imgPos: "object-center",
     icon: Users,
   },
   {
@@ -75,8 +77,9 @@ const services = [
     text: "Staying a while? Keep a board all week at our best rate and surf Weligama, Mirissa and the south coast on your own schedule.",
     href: "/pricing/",
     cta: "View packages",
-    image: "/images/home/hero-weligama.webp",
-    alt: "Surfer riding a clean wave in Weligama Bay at golden hour",
+    image: "/images/gallery/beach-sunrise-cabanas.webp",
+    alt: "Turquoise beach cabanas and teal rental surfboards on Weligama Bay at pink sunrise",
+    imgPos: "object-[50%_68%]",
     icon: Sunrise,
   },
 ];
@@ -167,7 +170,7 @@ export default function HomePage() {
                       decoding="async"
                       width={800}
                       height={600}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 ${s.imgPos}`}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ocean/65 to-transparent" />
                     <span className="tilt-pop absolute bottom-4 left-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-sunset shadow-soft">
@@ -366,12 +369,12 @@ export default function HomePage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/home/lesson-beach.webp"
-                alt="Beginner surfers practising pop-ups on the sand with a coach"
+                alt="Surf instructor coaching four beginners on teal and yellow soft-top surfboards on Weligama sand at sunrise"
                 loading="lazy"
                 decoding="async"
-                width={1200}
-                height={900}
-                className="aspect-[4/3] w-full object-cover"
+                width={1024}
+                height={576}
+                className="aspect-[16/10] w-full object-cover"
               />
             </div>
             <div className="float-slow absolute bottom-3 right-3 rounded-2xl bg-white/95 p-3.5 shadow-lift backdrop-blur sm:-bottom-6 sm:-right-4 sm:rounded-3xl sm:p-5">
@@ -448,18 +451,21 @@ export default function HomePage() {
           >
             {[
               {
-                src: "/images/home/hero-weligama.webp",
-                alt: "Sunset surf session in Weligama Bay",
-                cls: "left-0 top-6 w-[62%] [transform:rotateY(12deg)_rotateZ(-3deg)] sm:[transform:rotateY(18deg)_rotateZ(-4deg)_translateZ(-60px)]",
+                src: "/images/gallery/shopfront-sign.webp",
+                alt: "Salty Waves Weligama signboard off Matara Road with waves behind",
+                pos: "object-center",
+                cls: "left-0 top-6 w-[64%] [transform:rotateY(12deg)_rotateZ(-3deg)] sm:[transform:rotateY(18deg)_rotateZ(-4deg)_translateZ(-60px)]",
               },
               {
-                src: "/images/home/rental-rack.webp",
-                alt: "Rental surfboards ready on the beach",
-                cls: "right-0 top-0 w-[56%] [transform:rotateY(-12deg)_rotateZ(3deg)] sm:[transform:rotateY(-16deg)_rotateZ(3deg)_translateZ(-20px)]",
+                src: "/images/gallery/tourists-softboards-thumbsup.webp",
+                alt: "Two smiling surfers giving thumbs up with teal 8'6\" softboards at sunrise",
+                pos: "object-[50%_28%]",
+                cls: "right-0 top-0 w-[52%] [transform:rotateY(-12deg)_rotateZ(3deg)] sm:[transform:rotateY(-16deg)_rotateZ(3deg)_translateZ(-20px)]",
               },
               {
-                src: "/images/home/lesson-beach.webp",
-                alt: "Beach surf session for beginners",
+                src: "/images/gallery/beach-rack-sunrise.webp",
+                alt: "Wooden surfboard rack and rash vests overlooking Taprobane Island at pink sunrise",
+                pos: "object-[50%_72%]",
                 cls: "bottom-2 left-[14%] w-[68%] [transform:rotateX(6deg)] sm:bottom-0 sm:left-[18%] sm:w-[64%] sm:[transform:rotateX(10deg)_translateZ(40px)]",
               },
             ].map((img) => (
@@ -475,7 +481,7 @@ export default function HomePage() {
                   decoding="async"
                   width={800}
                   height={600}
-                  className="aspect-[4/3] w-full object-cover"
+                  className={`aspect-[4/3] w-full object-cover ${img.pos}`}
                 />
               </figure>
             ))}
