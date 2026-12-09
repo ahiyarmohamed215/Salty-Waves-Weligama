@@ -17,8 +17,8 @@ export const galleryItems: GalleryItem[] = [
   {
     id: "g-sign",
     src: "/images/gallery/shopfront-sign.webp",
-    alt: "Salty Waves Weligama signboard framed by lush coastal trees along Matara Road with ocean waves behind",
-    caption: "Find our Salty Waves Weligama entrance sign right off Matara Road.",
+    alt: "Salty Waves Weligama signboard framed by lush coastal trees along Beach Road with ocean waves behind",
+    caption: "Find our Salty Waves Weligama entrance sign right on Beach Road.",
     category: "Our spot",
     width: 1024,
     height: 609,

@@ -452,7 +452,7 @@ export default function HomePage() {
             {[
               {
                 src: "/images/gallery/shopfront-sign.webp",
-                alt: "Salty Waves Weligama signboard off Matara Road with waves behind",
+                alt: "Salty Waves Weligama signboard on Beach Road with waves behind",
                 pos: "object-center",
                 cls: "left-0 top-6 w-[64%] [transform:rotateY(12deg)_rotateZ(-3deg)] sm:[transform:rotateY(18deg)_rotateZ(-4deg)_translateZ(-60px)]",
               },
@@ -597,7 +597,7 @@ export default function HomePage() {
                 <p className="text-sm text-ink/60">Times are Sri Lanka time</p>
               </div>
             </div>
-            <PlaceholderBadge className="mt-4" label="Exact address & Maps pin — owner to confirm" />
+            <PlaceholderBadge className="mt-4" label="Exact GPS pin — owner to confirm" />
           </div>
         </Container>
       </section>

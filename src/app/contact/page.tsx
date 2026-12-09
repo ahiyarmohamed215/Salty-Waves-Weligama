@@ -147,7 +147,7 @@ export default function ContactPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/gallery/shopfront-sign.webp"
-                  alt="Salty Waves Weligama signboard off Matara Road framed by tropical trees"
+                  alt="Salty Waves Weligama signboard on Beach Road framed by tropical trees"
                   width={1024}
                   height={609}
                   loading="lazy"
@@ -155,7 +155,7 @@ export default function ContactPage() {
                   className="aspect-[16/9] w-full object-cover"
                 />
                 <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-ocean">
-                  Look for the <strong>Salty Waves Weligama</strong> signboard right off Matara Road.
+                  Look for the <strong>Salty Waves Weligama</strong> signboard right off Beach Road, Weligama.
                 </figcaption>
               </figure>
               <div className="relative">

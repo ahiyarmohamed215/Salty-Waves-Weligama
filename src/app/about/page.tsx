@@ -58,7 +58,7 @@ export default function AboutPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/gallery/shopfront-sign.webp"
-              alt="Salty Waves Weligama signboard surrounded by green trees right off Matara Road with Weligama Bay behind"
+              alt="Salty Waves Weligama signboard surrounded by green trees along Beach Road with Weligama Bay behind"
               width={1024}
               height={609}
               className="aspect-[16/10] w-full object-cover"
@@ -121,7 +121,7 @@ export default function AboutPage() {
               <span className="inline-flex items-center gap-2 font-bold text-ocean">
                 <Sparkles className="h-4 w-4 text-sunset" aria-hidden="true" /> {business.hours.display}
               </span>
-              <span className="text-xs font-semibold text-teal">Matara Road, Weligama</span>
+              <span className="text-xs font-semibold text-teal">Beach Road, Weligama</span>
             </div>
           </div>
         </Container>

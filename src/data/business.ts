@@ -16,9 +16,9 @@ export const business = {
   phoneDisplay: "+94 74 150 7736",
   phoneHref: "tel:+94741507736",
   email: "saltywavesweligama@gmail.com",
+  // Owner-confirmed address (update geo/mapsEmbed if owner shares an exact GPS pin)
   address: {
-    // PLACEHOLDER — confirm exact street number + Google Maps pin
-    street: "Weligama Beach, Matara Road",
+    street: "Beach Road",
     locality: "Weligama",
     region: "Southern Province",
     postalCode: "81700",
@@ -26,9 +26,9 @@ export const business = {
     countryName: "Sri Lanka",
   },
   geo: { lat: 5.9728, lng: 80.4295 },
-  mapsUrl: "https://maps.google.com/?q=Weligama+Beach+Sri+Lanka",
+  mapsUrl: "https://maps.google.com/?q=Salty+Waves+Weligama,+Beach+Road,+Weligama,+Sri+Lanka",
   mapsEmbed:
-    "https://www.google.com/maps?q=Weligama%20Beach%2C%20Sri%20Lanka&z=15&output=embed",
+    "https://www.google.com/maps?q=Beach%20Road%2C%20Weligama%2C%20Sri%20Lanka&z=15&output=embed",
   // Owner-confirmed daily hours (Asia/Colombo)
   hours: {
     open: "06:30",
