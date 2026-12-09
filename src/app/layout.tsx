@@ -23,7 +23,13 @@ export const metadata: Metadata = {
     "Rent a surfboard in Weligama with Salty Waves. Explore boards, flexible rental packages, beginner beach surf sessions and easy WhatsApp booking.",
   applicationName: business.name,
   formatDetection: { telephone: false },
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/logo/favicon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/logo/favicon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/logo/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {

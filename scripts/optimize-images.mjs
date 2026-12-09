@@ -19,7 +19,7 @@ async function walk(dir) {
   return files.flat();
 }
 
-const files = (await walk(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f));
+const files = (await walk(SRC)).filter((f) => /\.(jpe?g|png)$/i.test(f) && !path.relative(SRC, f).startsWith("logo"));
 for (const file of files) {
   const rel = path.relative(SRC, file);
   const outFile = path.join(OUT, rel).replace(/\.(jpe?g|png)$/i, ".webp");

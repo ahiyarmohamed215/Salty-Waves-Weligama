@@ -27,7 +27,7 @@ export function Footer() {
       <Container className="relative pb-36 pt-24 sm:pt-28 lg:pb-12">
         <div className="grid gap-12 lg:grid-cols-[1.25fr_2fr]">
           <div>
-            <Logo light />
+            <Logo light size="lg" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">{business.description}</p>
             <div className="mt-6 flex gap-3">
               {(["instagram", "facebook", "tripadvisor"] as const).map((k) => (

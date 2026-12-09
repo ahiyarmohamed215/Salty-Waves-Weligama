@@ -40,6 +40,7 @@ export function localBusinessJsonLd() {
     url: business.url,
     telephone: business.phoneHref.replace("tel:", ""),
     email: business.email,
+    logo: `${business.url}/logo/logo-badge.png`,
     image: `${business.url}/images/og/og-default.jpg`,
     priceRange: "LKR",
     currenciesAccepted: "LKR",
