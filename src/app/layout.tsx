@@ -7,6 +7,7 @@ import { FloatingActions } from "@/components/layout/FloatingActions";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Analytics } from "@/components/seo/Analytics";
 import { MotionOrchestrator } from "@/components/layout/MotionOrchestrator";
+import { SmoothScrollProvider } from "@/components/layout/SmoothScrollProvider";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { business } from "@/data/business";
 
@@ -45,13 +46,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <JsonLd data={localBusinessJsonLd()} />
-        <Header />
-        <main id="main" tabIndex={-1} className="outline-none">
-          {children}
-        </main>
-        <Footer />
-        <FloatingActions />
-        <MotionOrchestrator />
+        <SmoothScrollProvider>
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">
+            {children}
+          </main>
+          <Footer />
+          <FloatingActions />
+          <MotionOrchestrator />
+        </SmoothScrollProvider>
         <Analytics />
       </body>
     </html>

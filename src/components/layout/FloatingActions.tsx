@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { m } from "motion/react";
 import { CalendarCheck2, Home, Menu, Sun, Waves } from "lucide-react";
 import { whatsappLink, defaultWhatsappMessage } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
@@ -150,18 +151,23 @@ function TabLink({
         active ? "text-ocean" : "text-ocean/55 hover:text-ocean",
       )}
     >
-      <span
-        className={cn(
-          "inline-flex h-7 w-11 items-center justify-center rounded-full transition-colors",
-          active && "bg-ocean text-white",
+      <span className="relative inline-flex h-7 w-11 items-center justify-center rounded-full">
+        {active && (
+          <m.span
+            layoutId="mobile-tab-bg"
+            aria-hidden="true"
+            transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.8 }}
+            className="absolute inset-0 rounded-full bg-ocean"
+          />
         )}
-      >
-        {children}
+        <span className={cn("relative z-10 transition-colors", active && "text-white")}>{children}</span>
       </span>
       <span>{label}</span>
       {active && (
-        <span
+        <m.span
+          layoutId="mobile-tab-indicator"
           aria-hidden="true"
+          transition={{ type: "spring", stiffness: 420, damping: 32, mass: 0.8 }}
           className="absolute -top-1.5 h-1 w-5 rounded-full bg-sunset"
         />
       )}

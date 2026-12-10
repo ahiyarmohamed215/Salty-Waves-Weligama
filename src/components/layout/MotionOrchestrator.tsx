@@ -132,12 +132,25 @@ export function MotionOrchestrator() {
       mo.observe(main, { childList: true, subtree: true });
     }
 
+    // Fallback for browsers without native CSS scroll-timeline on the top progress ribbon
+    const progressBar = document.querySelector<HTMLElement>(".scroll-wave-bar");
+    const needsProgressFallback =
+      Boolean(progressBar) && (typeof CSS === "undefined" || !CSS.supports("animation-timeline", "scroll()"));
+    const updateProgress = () => {
+      if (!needsProgressFallback || !progressBar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+    };
+    updateProgress();
+
     // Failsafe sweep so Suspense hydration, rapid jumps, or mobile bar resizing never leave an item unseen
     let scrollRaf = 0;
     const sweepVisible = () => {
       if (scrollRaf) return;
       scrollRaf = requestAnimationFrame(() => {
         scrollRaf = 0;
+        updateProgress();
         const targets = allTargets();
         scan(targets);
         const vh = window.innerHeight;

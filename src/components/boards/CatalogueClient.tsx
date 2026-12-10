@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { m } from "motion/react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Compass, RotateCcw, SlidersHorizontal } from "lucide-react";
@@ -102,11 +103,19 @@ export function CatalogueClient() {
                   onClick={() => setPeriod(p)}
                   aria-pressed={period === p}
                   className={cn(
-                    "min-h-[2.25rem] rounded-full px-3.5 text-xs font-bold transition-colors",
-                    period === p ? "bg-ocean text-white shadow-sm" : "text-ocean/75 hover:text-ocean",
+                    "relative min-h-[2.25rem] cursor-pointer rounded-full px-3.5 text-xs font-bold transition-colors",
+                    period === p ? "text-white" : "text-ocean/75 hover:text-ocean",
                   )}
                 >
-                  {periodConfig[p].label}
+                  {period === p && (
+                    <m.span
+                      layoutId="catalogue-period-pill"
+                      aria-hidden="true"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-ocean shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{periodConfig[p].label}</span>
                 </button>
               ))}
             </div>

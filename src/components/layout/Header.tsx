@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { m } from "motion/react";
 import {
   ArrowRight,
   BookOpen,
@@ -164,17 +165,28 @@ export function Header() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "btn-wave relative inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[0.86rem] font-semibold transition-[color,background-color,box-shadow] duration-300 ease-out motion-reduce:transition-none xl:px-4",
+                      "relative inline-flex items-center whitespace-nowrap rounded-full px-3.5 py-2 text-[0.86rem] font-semibold transition-colors duration-300 ease-out motion-reduce:transition-none xl:px-4",
                       !scrolled
                         ? active
-                          ? "btn-wave-light bg-white text-ocean shadow-sm"
-                          : "btn-wave-outline text-white/90 hover:text-white"
+                          ? "text-ocean"
+                          : "btn-wave btn-wave-outline text-white/90 hover:text-white"
                         : active
-                          ? "btn-wave-secondary bg-ocean text-white shadow-sm"
-                          : "btn-wave-ghost text-ink/78 hover:text-ocean",
+                          ? "text-white"
+                          : "btn-wave btn-wave-ghost text-ink/78 hover:text-ocean",
                     )}
                   >
-                    {item.label}
+                    {active && (
+                      <m.span
+                        layoutId="desktop-nav-pill"
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 380, damping: 32, mass: 0.85 }}
+                        className={cn(
+                          "absolute inset-0 z-0 rounded-full shadow-sm transition-colors duration-300",
+                          !scrolled ? "bg-white" : "bg-ocean",
+                        )}
+                      />
+                    )}
+                    <span className="relative z-10">{item.label}</span>
                   </Link>
                 </li>
               );
@@ -216,9 +228,10 @@ export function Header() {
       {/* Mobile app-style slide-up / side sheet drawer — native modal <dialog> */}
       <dialog
         ref={dialogRef}
+        data-lenis-prevent
         aria-label="Navigation menu"
         {...({ closedby: "any" } as Record<string, string>)}
-        className="pointer-events-auto m-0 mt-auto h-[min(90dvh,46rem)] max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[2rem] bg-ocean p-0 text-white shadow-lift open:flex open:flex-col sm:ml-auto sm:mt-0 sm:h-dvh sm:max-h-dvh sm:w-[26rem] sm:rounded-l-[2rem] sm:rounded-tr-none"
+        className="menu-sheet-dialog pointer-events-auto m-0 mt-auto h-[min(90dvh,46rem)] max-h-[92dvh] w-full max-w-none overflow-hidden rounded-t-[2rem] bg-ocean p-0 text-white shadow-lift open:flex open:flex-col sm:ml-auto sm:mt-0 sm:h-dvh sm:max-h-dvh sm:w-[26rem] sm:rounded-l-[2rem] sm:rounded-tr-none"
       >
         <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute inset-0 opacity-25" />
         <PalmDecor side="right" className="pointer-events-none absolute -right-10 bottom-20 h-60 w-52 text-white/[0.06]" />

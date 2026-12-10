@@ -18,6 +18,7 @@ import {
   HeartHandshake,
   BadgeCheck,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
 import { Container, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
@@ -161,17 +162,19 @@ export default function HomePage() {
             {services.map((s, i) => (
               <TiltCard key={s.title} className="reveal rounded-[2rem]" max={7}>
                 <article className="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-ocean/5 transition-shadow hover:shadow-lift">
-                  <div className="relative h-52 overflow-hidden sm:h-60">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={s.image}
-                      alt={s.alt}
-                      loading="lazy"
-                      decoding="async"
-                      width={800}
-                      height={600}
-                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 ${s.imgPos}`}
-                    />
+                  <div className="parallax-wrap relative h-52 sm:h-60">
+                    <div className="parallax-media h-full w-full">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={s.image}
+                        alt={s.alt}
+                        loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={600}
+                        className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 ${s.imgPos}`}
+                      />
+                    </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-ocean/65 to-transparent" />
                     <span className="tilt-pop absolute bottom-4 left-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-sunset shadow-soft">
                       <s.icon className="h-6 w-6" aria-hidden="true" />
@@ -388,17 +391,19 @@ export default function HomePage() {
       <section className="py-16 sm:py-24 lg:py-28">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="reveal reveal-left relative [perspective:1400px]">
-            <div className="relative overflow-hidden rounded-[2rem] shadow-lift transition-transform duration-700 hover:[transform:rotateY(2deg)_rotateX(1deg)] sm:rounded-[2.5rem] lg:[transform:rotateY(7deg)_rotateX(3deg)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/home/lesson-beach.webp"
-                alt="Surf instructor coaching four beginners on teal and yellow soft-top surfboards on Weligama sand at sunrise"
-                loading="lazy"
-                decoding="async"
-                width={1024}
-                height={576}
-                className="aspect-[16/10] w-full object-cover"
-              />
+            <div className="parallax-wrap relative rounded-[2rem] shadow-lift transition-transform duration-700 hover:[transform:rotateY(2deg)_rotateX(1deg)] sm:rounded-[2.5rem] lg:[transform:rotateY(7deg)_rotateX(3deg)]">
+              <div className="parallax-media h-full w-full">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/home/lesson-beach.webp"
+                  alt="Surf instructor coaching four beginners on teal and yellow soft-top surfboards on Weligama sand at sunrise"
+                  loading="lazy"
+                  decoding="async"
+                  width={1024}
+                  height={576}
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
             </div>
             <div className="float-slow absolute bottom-3 right-3 rounded-2xl bg-white/95 p-3.5 shadow-lift backdrop-blur sm:-bottom-6 sm:-right-4 sm:rounded-3xl sm:p-5">
               <p className="flex items-center gap-2 text-xs font-bold text-ocean sm:text-sm">
@@ -491,21 +496,31 @@ export default function HomePage() {
                 pos: "object-[50%_72%]",
                 cls: "bottom-2 left-[14%] w-[68%] [transform:rotateX(6deg)] sm:bottom-0 sm:left-[18%] sm:w-[64%] sm:[transform:rotateX(10deg)_translateZ(40px)]",
               },
-            ].map((img) => (
+            ].map((img, idx) => (
               <figure
                 key={img.src}
-                className={`reveal reveal-scale absolute overflow-hidden rounded-[1.5rem] border-2 border-white/15 shadow-[0_30px_70px_-20px_rgb(0_0_0/0.65)] transition-transform duration-700 hover:z-10 hover:[transform:none] sm:rounded-[2rem] sm:border-4 ${img.cls}`}
+                className={`reveal reveal-scale parallax-wrap absolute rounded-[1.5rem] border-2 border-white/15 shadow-[0_30px_70px_-20px_rgb(0_0_0/0.65)] transition-transform duration-700 hover:z-10 hover:[transform:none] sm:rounded-[2rem] sm:border-4 ${img.cls}`}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={img.src}
-                  alt={img.alt}
-                  loading="lazy"
-                  decoding="async"
-                  width={800}
-                  height={600}
-                  className={`aspect-[4/3] w-full object-cover ${img.pos}`}
-                />
+                <div
+                  className="parallax-media h-full w-full"
+                  style={
+                    {
+                      "--pm-from": idx === 1 ? "4%" : "-4.5%",
+                      "--pm-to": idx === 1 ? "-4%" : "4.5%",
+                    } as CSSProperties
+                  }
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={img.src}
+                    alt={img.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={600}
+                    className={`aspect-[4/3] w-full object-cover ${img.pos}`}
+                  />
+                </div>
               </figure>
             ))}
             <ButtonLink href="/gallery/" size="sm" className="absolute bottom-0 right-1 z-20 sm:-bottom-4 sm:right-4">

@@ -33,6 +33,19 @@
       scroll-behavior: auto;
     }
   }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
   body {
     background: var(--color-sand-50);
     color: var(--color-ink);
@@ -348,8 +361,47 @@ dialog::backdrop {
   details[open] > :not(summary) {
     animation: details-open 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+  .lightbox-dialog {
+    opacity: 0;
+    scale: 0.95;
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      scale 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.28s,
+      overlay 0.28s;
+    transition-behavior: allow-discrete;
+  }
   .lightbox-dialog[open] {
-    animation: dialog-pop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    opacity: 1;
+    scale: 1;
+    @starting-style {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+  .menu-sheet-dialog {
+    opacity: 0;
+    translate: 0 24px;
+    transition:
+      opacity 0.26s ease-out,
+      translate 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.3s,
+      overlay 0.3s;
+    transition-behavior: allow-discrete;
+    @media (width >= 40rem) {
+      translate: 28px 0;
+    }
+  }
+  .menu-sheet-dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+    @starting-style {
+      opacity: 0;
+      translate: 0 24px;
+      @media (width >= 40rem) {
+        translate: 28px 0;
+      }
+    }
   }
 
   /* Subtle ambient live ping for the Sri Lanka open/closed clock indicator */
@@ -429,16 +481,6 @@ dialog::backdrop {
     translate: 0 0;
   }
 }
-@keyframes dialog-pop {
-  from {
-    opacity: 0;
-    scale: 0.95;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
 @keyframes live-ping {
   0% {
     transform: scale(1);
@@ -451,18 +493,85 @@ dialog::backdrop {
   }
 }
 
+/* Cross-document native View Transitions for same-origin full navigations */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 0.28s cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
 /* Scroll-driven thin ocean-wave progress ribbon at top of screen */
-@supports (animation-timeline: scroll()) {
-  .scroll-wave-bar {
-    transform-origin: left center;
-    transform: scaleX(0);
-    animation: scroll-progress linear both;
-    animation-timeline: scroll(root);
+.scroll-wave-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .scroll-wave-bar {
+      animation: scroll-progress auto linear both;
+      animation-timeline: scroll(root);
+    }
   }
 }
 @keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
   to {
     transform: scaleX(1);
+  }
+}
+
+/* Native compositor scroll-driven parallax depth (progressive enhancement) */
+.parallax-wrap {
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .parallax-media {
+      animation: parallax-media-shift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .parallax-layer {
+      animation: parallax-layer-shift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes parallax-media-shift {
+  from {
+    transform: translateY(var(--pm-from, -4.5%)) scale(1.1);
+  }
+  to {
+    transform: translateY(var(--pm-to, 4.5%)) scale(1.1);
+  }
+}
+@keyframes parallax-layer-shift {
+  from {
+    transform: translateY(var(--py-from, 20px));
+  }
+  to {
+    transform: translateY(var(--py-to, -20px));
   }
 }
 

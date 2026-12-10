@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { m } from "motion/react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
 import { cn } from "@/lib/utils";
@@ -103,13 +104,23 @@ export function GalleryClient() {
                 }}
                 aria-pressed={cat === c}
                 className={cn(
-                  "btn-wave min-h-[2.5rem] shrink-0 rounded-full px-4 text-sm font-semibold",
+                  "relative min-h-[2.5rem] shrink-0 cursor-pointer rounded-full px-4 text-sm font-semibold transition-colors",
                   cat === c
-                    ? "btn-wave-secondary bg-ocean text-white shadow-sm"
-                    : "btn-wave-light bg-white text-ocean ring-1 ring-ocean/12",
+                    ? "text-white"
+                    : "btn-wave btn-wave-light bg-white text-ocean ring-1 ring-ocean/12",
                 )}
               >
-                {c} <span className="ml-1 text-xs opacity-65">({count})</span>
+                {cat === c && (
+                  <m.span
+                    layoutId="gallery-cat-pill"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 390, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-ocean shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">
+                  {c} <span className="ml-1 text-xs opacity-65">({count})</span>
+                </span>
               </button>
             );
           })}
@@ -162,6 +173,7 @@ export function GalleryClient() {
       {/* Native modal <dialog> lightbox (no role="dialog" / aria-modal per native spec) */}
       <dialog
         ref={dialogRef}
+        data-lenis-prevent
         aria-labelledby={current ? "lightbox-caption" : undefined}
         aria-label={current ? undefined : "Photo lightbox"}
         {...({ closedby: "any" } as Record<string, string>)}
