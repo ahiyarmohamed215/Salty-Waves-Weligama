@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { m } from "motion/react";
 import Link from "next/link";
 import { ArrowRight, Compass, RotateCcw, SlidersHorizontal } from "lucide-react";
@@ -22,6 +22,7 @@ interface SavedCatalogueState {
 }
 
 let lastCatalogueState: SavedCatalogueState | null = null;
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 type SizeFilter = "all" | "short" | "mid" | "long";
 type SortOption = "price-asc" | "price-desc" | "length-desc" | "length-asc";
@@ -59,8 +60,8 @@ export function CatalogueClient() {
   const [period, setPeriod] = useState<RentalPeriod>(() => readInitial().period);
   const [sort, setSort] = useState<SortOption>(() => readInitial().sort);
 
-  // Sync optional ?type= deep link without useSearchParams() so static HTML renders all boards immediately (no Loading box)
-  useEffect(() => {
+  // Sync optional ?type= deep link before paint without useSearchParams() so there is no Loading box or 6→2 flash
+  useIsomorphicLayoutEffect(() => {
     const param = new URLSearchParams(window.location.search).get("type");
     if (param && categories.includes(param as BoardCategory)) {
       setCategory(param as BoardCategory);

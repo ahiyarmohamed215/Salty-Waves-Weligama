@@ -30,7 +30,10 @@ export function BoardViewer3D({ board }: { board: Board }) {
   const showToggle = hasPhoto && webgl;
 
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_50%_35%,#ffffff_0%,#f4f0e8_58%,#e5ddd0_100%)] shadow-lift">
+    <div
+      className="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem] bg-[radial-gradient(circle_at_50%_35%,#ffffff_0%,#f4f0e8_58%,#e5ddd0_100%)] bg-cover bg-center shadow-lift"
+      style={!show3d && board.image ? { backgroundImage: `url(${board.image})` } : undefined}
+    >
       <AnimatePresence mode="wait" initial={false}>
         {show3d ? (
           <m.div

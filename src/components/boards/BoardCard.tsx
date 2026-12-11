@@ -12,7 +12,10 @@ export function BoardCard({ board, period = "hourly", headingLevel = "h3" }: { b
   return (
     <TiltCard max={8} className="reveal card-hover h-full rounded-[2rem]">
       <article className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-ocean/6 transition-[box-shadow,border-color] duration-300 hover:shadow-lift hover:ring-ocean/15">
-        <div className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#ffffff,#f4f0e8_62%,#e5ddd0)] [transform-style:preserve-3d]">
+        <div
+          className="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_30%,#ffffff,#f4f0e8_62%,#e5ddd0)] bg-cover bg-center lg:[transform-style:preserve-3d]"
+          style={board.image ? { backgroundImage: `url(${board.image})` } : undefined}
+        >
           <span className="absolute left-4 top-4 z-10 rounded-full bg-ocean/85 px-3 py-1 text-xs font-bold text-white backdrop-blur-sm">
             {categoryLabels[board.category]}
           </span>
@@ -26,6 +29,7 @@ export function BoardCard({ board, period = "hourly", headingLevel = "h3" }: { b
                 src={board.image}
                 alt={`${board.name} (${board.lengthLabel}) ${categoryLabels[board.category].toLowerCase()} preview on Weligama Beach`}
                 loading="eager"
+                decoding="sync"
                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div

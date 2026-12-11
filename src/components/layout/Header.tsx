@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m } from "motion/react";
 import {
   ArrowRight,
@@ -28,6 +28,9 @@ import { PalmDecor } from "@/components/ui/PalmDecor";
 import { cn } from "@/lib/utils";
 import { whatsappLink, defaultWhatsappMessage } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
+import { getSavedScroll, isReturningByPop } from "@/lib/navigationState";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 import { business } from "@/data/business";
 
 const drawerLinks = [
@@ -50,13 +53,35 @@ export function Header() {
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const didMountRef = useRef(false);
+
+  // Sync scrolled pill state before paint on route switches (Header runs before parent scroll effect)
+  useIsomorphicLayoutEffect(() => {
+    const y = !didMountRef.current
+      ? window.scrollY
+      : isReturningByPop(pathname)
+        ? (getSavedScroll(pathname) ?? window.scrollY)
+        : window.location.hash
+          ? window.scrollY
+          : 0;
+    didMountRef.current = true;
+    const nextScrolled = y > 40;
+    document.documentElement.dataset.headerSnap = "true";
+    setScrolled(nextScrolled);
+    const id = requestAnimationFrame(() => {
+      delete document.documentElement.dataset.headerSnap;
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      delete document.documentElement.dataset.headerSnap;
+    };
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled((prev) => (prev ? y > 16 : y > 40));
     };
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

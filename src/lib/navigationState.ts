@@ -108,6 +108,18 @@ export function initNavigationTracker() {
     }
   };
 
+  // Avoid double-flashing when iOS Safari / Android Chrome already rendered an interactive edge-swipe transition
+  const onPageReveal = (e: Event) => {
+    const evt = e as Event & {
+      viewTransition?: { skipTransition: () => void };
+      hasUAVisualTransition?: boolean;
+    };
+    if (evt.viewTransition && evt.hasUAVisualTransition) {
+      evt.viewTransition.skipTransition();
+      document.documentElement.dataset.nav = "revisit";
+    }
+  };
+
   const onClickCapture = (e: MouseEvent) => {
     const target = e.target as Element | null;
     const link = target?.closest("a[href]") as HTMLAnchorElement | null;
@@ -141,6 +153,7 @@ export function initNavigationTracker() {
   window.addEventListener("keydown", onUserScrollIntent, { passive: true });
   window.addEventListener("popstate", onPopState, { capture: true });
   window.addEventListener("pageshow", onPageShow);
+  window.addEventListener("pagereveal", onPageReveal);
   document.addEventListener("click", onClickCapture, { capture: true });
 }
 

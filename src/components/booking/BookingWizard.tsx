@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -70,6 +70,8 @@ function tomorrowColombo(): string {
   return toWall(parsed).date;
 }
 
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function BookingWizard() {
   const baseId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -114,9 +116,8 @@ export function BookingWizard() {
     },
   });
 
-  // Apply URL query prefill (?board=, ?period=, ?service=, ?session=) and Asia/Colombo date on mount
-  // without useSearchParams() so static HTML renders the full wizard with zero "Loading…" flash.
-  useEffect(() => {
+  // Apply URL query prefill (?board=, ?period=, ?service=, ?session=) and Asia/Colombo date before paint
+  useIsomorphicLayoutEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get("service");
     const sessionParam = params.get("session");

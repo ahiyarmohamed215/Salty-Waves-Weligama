@@ -727,16 +727,24 @@ dialog::backdrop {
   padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
 }
 
-/* 3D perspective tilt card base (kept in :where so .reveal delay/easing stays intact) */
-:where(.tilt) {
-  transform-style: preserve-3d;
-  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+/* Suppress header fade animation for 1 paint frame when snapping to a restored scroll position */
+html[data-header-snap="true"] header,
+html[data-header-snap="true"] header * {
+  transition-duration: 0ms !important;
 }
-.tilt:hover {
-  will-change: transform;
-}
-.tilt-pop {
-  transform: translateZ(40px);
+
+/* 3D perspective tilt card base — desktop fine-pointer only so touch GPUs avoid tile flashes during swipe-back */
+@media (hover: hover) and (pointer: fine) {
+  :where(.tilt) {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+  }
+  .tilt:hover {
+    will-change: transform;
+  }
+  .tilt-pop {
+    transform: translateZ(40px);
+  }
 }
 
 /* Form input styles — shown invalid only after interaction (aria-invalid set by RHF) */

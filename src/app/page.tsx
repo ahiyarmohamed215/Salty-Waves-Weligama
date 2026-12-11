@@ -233,13 +233,14 @@ export default function HomePage() {
                 >
                   <Link
                     href={`/surfboard-rental-weligama/?type=${cat}`}
-                    className="group relative flex h-full flex-col items-center rounded-[1.5rem] border border-white/12 bg-white/[0.07] p-3.5 pb-5 text-center backdrop-blur-md transition-colors hover:bg-white/[0.14] [transform-style:preserve-3d] sm:rounded-[1.75rem] sm:p-4 sm:pb-6"
+                    className="group relative flex h-full flex-col items-center rounded-[1.5rem] border border-white/12 bg-white/[0.07] p-3.5 pb-5 text-center backdrop-blur-md transition-colors hover:bg-white/[0.14] sm:rounded-[1.75rem] sm:p-4 sm:pb-6 lg:[transform-style:preserve-3d]"
                   >
                     <div
                       className={cn(
-                        "relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[1.1rem] bg-white/[0.04] ring-1 ring-white/12 [transform-style:preserve-3d] sm:rounded-[1.25rem]",
+                        "relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[1.1rem] bg-white/[0.04] bg-cover bg-center ring-1 ring-white/12 sm:rounded-[1.25rem] lg:[transform-style:preserve-3d]",
                         isOddLast && "mx-auto max-w-[200px] lg:max-w-none",
                       )}
+                      style={sample.image ? { backgroundImage: `url(${sample.image})` } : undefined}
                     >
                       {sample.image ? (
                         <>
@@ -248,6 +249,7 @@ export default function HomePage() {
                             src={sample.image}
                             alt={`${categoryLabels[cat]} surfboard rental preview — ${sample.name} on Weligama Beach`}
                             loading="eager"
+                            decoding="sync"
                             className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                           <div
