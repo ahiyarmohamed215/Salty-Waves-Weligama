@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  experimental: {
+    scrollRestoration: true,
+  },
 };
 
 export default nextConfig;

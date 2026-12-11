@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
+import { getSavedScroll, resolveNavigationKind } from "@/lib/navigationState";
 
 const SELECTOR = "main .reveal, footer .reveal";
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 function sortVisualOrder(els: HTMLElement[]) {
   return els.sort((a, b) => {
@@ -24,17 +26,25 @@ function revealBatch(els: HTMLElement[], stepMs = 75, maxDelayMs = 420) {
   });
 }
 
+function revealInstantly(el: HTMLElement) {
+  el.style.removeProperty("--reveal-delay");
+  el.dataset.revealInstant = "true";
+  el.dataset.reveal = "visible";
+}
+
 /**
  * Progressive-enhancement viewport reveal orchestrator.
  * - Elements render visible in static HTML; JS only primes elements below/entering the fold.
- * - Cascades sibling elements in visual top-to-bottom, left-to-right waves per entry batch.
+ * - On Back/Forward history navigation (`pop`), everything at or above the restored scroll position
+ *   stays visible immediately (no hide-and-replay flicker that feels like a page refresh), while
+ *   unseen elements further down still cascade smoothly when scrolling onward.
  * - Re-scans on client-side route transitions and DOM mutations (e.g. catalogue/gallery filters).
- * - Respects prefers-reduced-motion: reduce and guarantees nothing stays hidden after fast scroll.
+ * - Respects prefers-reduced-motion: reduce and provides a CSS scroll-timeline fallback ribbon.
  */
 export function MotionOrchestrator() {
   const pathname = usePathname();
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const allTargets = () => Array.from(document.querySelectorAll<HTMLElement>(SELECTOR));
 
     const markAllVisible = () => {
@@ -56,11 +66,19 @@ export function MotionOrchestrator() {
       return () => mo.disconnect();
     }
 
-    // Re-arm footer reveals below the viewport when navigating to another page
+    const navKind = resolveNavigationKind(pathname);
+    const isPopReturn = navKind === "pop";
+    const expectedScrollY = isPopReturn ? (getSavedScroll(pathname) ?? window.scrollY) : window.scrollY;
     const vhInit = window.innerHeight;
+
+    // Re-arm footer reveals below the viewport when navigating to another page
     document.querySelectorAll<HTMLElement>("footer .reveal").forEach((el) => {
-      if (el.getBoundingClientRect().top >= vhInit) {
+      const projectedTop = el.getBoundingClientRect().top + window.scrollY - expectedScrollY;
+      if (projectedTop >= vhInit) {
         delete el.dataset.reveal;
+        delete el.dataset.revealInstant;
+      } else if (isPopReturn) {
+        revealInstantly(el);
       }
     });
 
@@ -85,24 +103,42 @@ export function MotionOrchestrator() {
 
     const rafIds: number[] = [];
 
-    const scan = (elements: HTMLElement[]) => {
+    const scan = (elements: HTMLElement[], instantInView = false) => {
       const vh = window.innerHeight;
+      const scrollRef = instantInView ? expectedScrollY : window.scrollY;
       const inViewNow: HTMLElement[] = [];
+      const instantEls: HTMLElement[] = [];
 
       for (const el of elements) {
         if (el.dataset.reveal === "visible" || el.dataset.reveal === "hidden") continue;
         const rect = el.getBoundingClientRect();
         if (rect.height === 0 && rect.width === 0) continue;
 
-        if (rect.bottom <= 0) {
-          el.dataset.reveal = "visible";
-        } else if (rect.top < vh * 0.96) {
-          el.dataset.reveal = "hidden";
-          inViewNow.push(el);
+        const projectedTop = rect.top + window.scrollY - scrollRef;
+        const projectedBottom = rect.bottom + window.scrollY - scrollRef;
+
+        if (projectedBottom <= 0) {
+          revealInstantly(el);
+          instantEls.push(el);
+        } else if (projectedTop < vh * (instantInView ? 1.08 : 0.96)) {
+          if (instantInView) {
+            revealInstantly(el);
+            instantEls.push(el);
+          } else {
+            el.dataset.reveal = "hidden";
+            inViewNow.push(el);
+          }
         } else {
           el.dataset.reveal = "hidden";
           io.observe(el);
         }
+      }
+
+      if (instantEls.length > 0) {
+        const id = requestAnimationFrame(() => {
+          instantEls.forEach((el) => delete el.dataset.revealInstant);
+        });
+        rafIds.push(id);
       }
 
       if (inViewNow.length > 0) {
@@ -116,7 +152,10 @@ export function MotionOrchestrator() {
       }
     };
 
-    scan(allTargets());
+    scan(allTargets(), isPopReturn);
+
+    // Keep instant reveal active only during the brief post-pop hydration settle (not on user filter clicks)
+    const popGraceUntil = isPopReturn ? performance.now() + 200 : 0;
 
     // Sweep for newly rendered cards when filters or tabs swap DOM nodes
     let mutRaf = 0;
@@ -124,7 +163,7 @@ export function MotionOrchestrator() {
       if (mutRaf) return;
       mutRaf = requestAnimationFrame(() => {
         mutRaf = 0;
-        scan(allTargets());
+        scan(allTargets(), performance.now() < popGraceUntil);
       });
     });
     const main = document.querySelector("main");
@@ -152,7 +191,7 @@ export function MotionOrchestrator() {
         scrollRaf = 0;
         updateProgress();
         const targets = allTargets();
-        scan(targets);
+        scan(targets, performance.now() < popGraceUntil);
         const vh = window.innerHeight;
         const stuck = targets.filter((el) => {
           if (el.dataset.reveal !== "hidden") return false;
@@ -161,14 +200,22 @@ export function MotionOrchestrator() {
         });
         if (stuck.length > 0) {
           stuck.forEach((el) => io.unobserve(el));
-          revealBatch(stuck, 60, 320);
+          if (performance.now() < popGraceUntil) {
+            stuck.forEach(revealInstantly);
+            const id = requestAnimationFrame(() => {
+              stuck.forEach((el) => delete el.dataset.revealInstant);
+            });
+            rafIds.push(id);
+          } else {
+            revealBatch(stuck, 60, 320);
+          }
         }
       });
     };
 
     window.addEventListener("scroll", sweepVisible, { passive: true });
     window.addEventListener("resize", sweepVisible, { passive: true });
-    const hydrateTimer = window.setTimeout(() => scan(allTargets()), 180);
+    const hydrateTimer = window.setTimeout(() => scan(allTargets(), performance.now() < popGraceUntil), 180);
     const safetyTimer = window.setTimeout(sweepVisible, 900);
 
     return () => {

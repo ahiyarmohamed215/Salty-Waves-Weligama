@@ -1,23 +1,32 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { LazyMotion, MotionConfig, domMax } from "motion/react";
+import {
+  getSavedScroll,
+  initNavigationTracker,
+  resolveNavigationKind,
+} from "@/lib/navigationState";
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 /**
  * Global motion & smooth-scrolling shell:
- * - Wraps the site in Motion's `<MotionConfig reducedMotion="user">` + `<LazyMotion features={domMax} strict>`
- *   so spring layout transitions (`layoutId`) and route entrances respect OS reduced-motion automatically.
+ * - Wraps the site in Motion's `<MotionConfig reducedMotion="user">` + `<LazyMotion features={domMax} strict>`.
  * - Runs Lenis inertial wheel scrolling across all pages while preserving native mobile touch inertia,
  *   keyboard navigation, and nested native `<dialog>` scroll areas.
- * - Resets scroll position & residual wheel momentum cleanly on client-side route navigation.
+ * - On forward clicks (`push`), resets cleanly to scroll top with no leftover wheel momentum.
+ * - On browser Back/Forward (`pop`), restores and syncs Lenis straight to the saved scroll coordinate
+ *   instead of slamming back to `y = 0`.
  */
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    initNavigationTracker();
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId = 0;
 
@@ -64,11 +73,54 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Drop lingering momentum and land cleanly at top on route switches without a hash target
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
+    const kind = resolveNavigationKind(pathname);
+    if (kind === "initial") return;
+
     const lenis = lenisRef.current;
-    if (!lenis || window.location.hash) return;
-    lenis.scrollTo(0, { immediate: true, force: true });
+
+    if (kind === "pop") {
+      const saved = getSavedScroll(pathname);
+      const apply = (y: number) => {
+        window.scrollTo({ top: y, left: 0, behavior: "instant" });
+        lenis?.scrollTo(y, { immediate: true, force: true });
+      };
+
+      if (saved === undefined) {
+        lenis?.scrollTo(window.scrollY, { immediate: true, force: true });
+        return;
+      }
+
+      apply(saved);
+
+      // Re-sync once if Next.js or deferred Suspense finishes adjusting layout right after popstate
+      let userMoved = false;
+      const cancelSync = () => {
+        userMoved = true;
+      };
+      window.addEventListener("wheel", cancelSync, { passive: true, once: true });
+      window.addEventListener("touchstart", cancelSync, { passive: true, once: true });
+      window.addEventListener("keydown", cancelSync, { passive: true, once: true });
+
+      const raf = requestAnimationFrame(() => {
+        if (!userMoved && Math.abs(window.scrollY - saved) > 2) {
+          apply(saved);
+        }
+      });
+
+      return () => {
+        cancelAnimationFrame(raf);
+        window.removeEventListener("wheel", cancelSync);
+        window.removeEventListener("touchstart", cancelSync);
+        window.removeEventListener("keydown", cancelSync);
+      };
+    }
+
+    // Forward push navigation: clear residual inertia and start cleanly at top unless linking to a #hash
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      lenis?.scrollTo(0, { immediate: true, force: true });
+    }
   }, [pathname]);
 
   return (

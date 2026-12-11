@@ -319,6 +319,9 @@ dialog::backdrop {
       box-shadow 0.35s ease 0ms,
       border-color 0.3s ease 0ms;
   }
+  .reveal[data-reveal-instant="true"] {
+    transition: none !important;
+  }
   .reveal[data-reveal="visible"].card-hover:hover {
     transition-delay: 0ms;
     transition-duration: 0.32s;
@@ -348,6 +351,13 @@ dialog::backdrop {
   .hero-line-draw {
     transform-origin: left center;
     animation: line-draw 0.72s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  }
+
+  /* Skip hero replay on Back/Forward history navigation so restored pages never blink */
+  html[data-nav="pop"] .hero-rise,
+  html[data-nav="pop"] .hero-pop,
+  html[data-nav="pop"] .hero-line-draw {
+    animation: none;
   }
 
   /* Crisp panel & dynamic value feedback (booking steps, rate toggles, accordions) */
@@ -499,22 +509,20 @@ dialog::backdrop {
     navigation: auto;
   }
   ::view-transition-old(root) {
-    animation: 0.28s cubic-bezier(0.4, 0, 1, 1) both vt-fade-out;
+    animation: 0.18s ease-out both vt-fade-out;
   }
   ::view-transition-new(root) {
-    animation: 0.42s cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
+    animation: 0.24s ease-out both vt-fade-in;
   }
 }
 @keyframes vt-fade-out {
   to {
     opacity: 0;
-    transform: translateY(-8px);
   }
 }
 @keyframes vt-fade-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
   }
 }
 
