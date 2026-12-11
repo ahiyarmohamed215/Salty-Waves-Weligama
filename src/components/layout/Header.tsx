@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m } from "motion/react";
 import {
   ArrowRight,
   BookOpen,
@@ -200,17 +199,14 @@ export function Header() {
                           : "btn-wave btn-wave-ghost text-ink/78 hover:text-ocean",
                     )}
                   >
-                    {active && (
-                      <m.span
-                        layoutId="desktop-nav-pill"
-                        aria-hidden="true"
-                        transition={{ type: "spring", stiffness: 380, damping: 32, mass: 0.85 }}
-                        className={cn(
-                          "absolute inset-0 z-0 rounded-full shadow-sm transition-colors duration-300",
-                          !scrolled ? "bg-white" : "bg-ocean",
-                        )}
-                      />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "absolute inset-0 z-0 rounded-full shadow-sm transition-[opacity,background-color] duration-200",
+                        !scrolled ? "bg-white" : "bg-ocean",
+                        active ? "opacity-100" : "opacity-0",
+                      )}
+                    />
                     <span className="relative z-10">{item.label}</span>
                   </Link>
                 </li>
