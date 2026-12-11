@@ -161,7 +161,7 @@ export function Header() {
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-ocean/10 bg-sand-50/92 shadow-[0_16px_40px_-14px_rgb(9_11_13/0.24)] backdrop-blur-2xl transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+            "pointer-events-none absolute inset-0 -z-10 rounded-[inherit] border border-ocean/10 bg-sand-50/94 shadow-[0_14px_34px_-14px_rgb(9_11_13/0.22)] backdrop-blur-md transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
             scrolled ? "scale-100 opacity-100" : "scale-[0.985] opacity-0",
           )}
         />

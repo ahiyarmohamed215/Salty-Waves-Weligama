@@ -29,7 +29,6 @@ export function BoardCard({ board, period = "hourly", headingLevel = "h3" }: { b
                 src={board.image}
                 alt={`${board.name} (${board.lengthLabel}) ${categoryLabels[board.category].toLowerCase()} preview on Weligama Beach`}
                 loading="eager"
-                decoding="sync"
                 className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div
