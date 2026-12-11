@@ -84,7 +84,6 @@ export function HeroBeachBackdrop() {
             height={1344}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
             className="block h-full w-full object-cover object-[50%_54%]"
           />
         </span>
@@ -99,7 +98,6 @@ export function HeroBeachBackdrop() {
             height={756}
             loading="eager"
             fetchPriority="high"
-            decoding="async"
             className="block h-full w-full object-cover object-[64%_55%]"
           />
         </span>

@@ -5,14 +5,26 @@ import { m } from "motion/react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
 import { cn } from "@/lib/utils";
+import { isReturningByPop } from "@/lib/navigationState";
 
 type Cat = "All" | GalleryItem["category"];
 const CATS: Cat[] = ["All", "Our spot", "Boards & rack", "Beach sessions", "Happy surfers"];
 
+let lastGalleryCat: Cat = "All";
+let galleryMountedOnce = false;
+
 export function GalleryClient() {
-  const [cat, setCat] = useState<Cat>("All");
+  const [cat, setCat] = useState<Cat>(() =>
+    typeof window !== "undefined" && isReturningByPop("/gallery/") ? lastGalleryCat : "All",
+  );
+  const [eagerAll] = useState(() => typeof window !== "undefined" && galleryMountedOnce);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    galleryMountedOnce = true;
+    lastGalleryCat = cat;
+  }, [cat]);
 
   const visible = useMemo(
     () => (cat === "All" ? galleryItems : galleryItems.filter((g) => g.category === cat)),
@@ -149,8 +161,7 @@ export function GalleryClient() {
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
-                loading={idx < 3 ? "eager" : "lazy"}
-                decoding="async"
+                loading={eagerAll || idx < 9 ? "eager" : "lazy"}
                 className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
               <span

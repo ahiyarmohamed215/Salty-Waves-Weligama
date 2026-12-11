@@ -37,8 +37,7 @@ export default function BlogIndexPage() {
                       alt={post.imageAlt}
                       width={1200}
                       height={675}
-                      loading="lazy"
-                      decoding="async"
+                      loading="eager"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute left-4 top-4 rounded-full bg-ocean/85 px-3 py-1 text-xs font-bold text-white backdrop-blur">

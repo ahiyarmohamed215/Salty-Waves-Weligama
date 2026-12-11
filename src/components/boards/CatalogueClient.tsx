@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { m } from "motion/react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Compass, RotateCcw, SlidersHorizontal } from "lucide-react";
 import { boards, categoryLabels, skillLabels, stockedCategories } from "@/data/boards";
@@ -12,6 +11,17 @@ import { BoardCard } from "./BoardCard";
 import { PlaceholderBadge } from "@/components/ui/Primitives";
 import { buttonClass } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { isReturningByPop } from "@/lib/navigationState";
+
+interface SavedCatalogueState {
+  category: BoardCategory | "all";
+  skill: SkillLevel | "all";
+  size: SizeFilter;
+  period: RentalPeriod;
+  sort: SortOption;
+}
+
+let lastCatalogueState: SavedCatalogueState | null = null;
 
 type SizeFilter = "all" | "short" | "mid" | "long";
 type SortOption = "price-asc" | "price-desc" | "length-desc" | "length-asc";
@@ -34,20 +44,38 @@ function matchesSize(lengthFt: number, size: SizeFilter) {
 }
 
 export function CatalogueClient() {
-  const searchParams = useSearchParams();
-  const initialTypeParam = searchParams.get("type");
   const categories = useMemo(() => stockedCategories(), []);
 
-  const initialCategory: BoardCategory | "all" =
-    initialTypeParam && categories.includes(initialTypeParam as BoardCategory)
-      ? (initialTypeParam as BoardCategory)
-      : "all";
+  const readInitial = (): SavedCatalogueState => {
+    if (typeof window !== "undefined" && isReturningByPop("/surfboard-rental-weligama/") && lastCatalogueState) {
+      return lastCatalogueState;
+    }
+    return { category: "all", skill: "all", size: "all", period: "hourly", sort: "price-asc" };
+  };
 
-  const [category, setCategory] = useState<BoardCategory | "all">(initialCategory);
-  const [skill, setSkill] = useState<SkillLevel | "all">("all");
-  const [size, setSize] = useState<SizeFilter>("all");
-  const [period, setPeriod] = useState<RentalPeriod>("hourly");
-  const [sort, setSort] = useState<SortOption>("price-asc");
+  const [category, setCategory] = useState<BoardCategory | "all">(() => readInitial().category);
+  const [skill, setSkill] = useState<SkillLevel | "all">(() => readInitial().skill);
+  const [size, setSize] = useState<SizeFilter>(() => readInitial().size);
+  const [period, setPeriod] = useState<RentalPeriod>(() => readInitial().period);
+  const [sort, setSort] = useState<SortOption>(() => readInitial().sort);
+
+  // Sync optional ?type= deep link without useSearchParams() so static HTML renders all boards immediately (no Loading box)
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("type");
+    if (param && categories.includes(param as BoardCategory)) {
+      setCategory(param as BoardCategory);
+    } else if (isReturningByPop("/surfboard-rental-weligama/") && lastCatalogueState) {
+      setCategory(lastCatalogueState.category);
+      setSkill(lastCatalogueState.skill);
+      setSize(lastCatalogueState.size);
+      setPeriod(lastCatalogueState.period);
+      setSort(lastCatalogueState.sort);
+    }
+  }, [categories]);
+
+  useEffect(() => {
+    lastCatalogueState = { category, skill, size, period, sort };
+  }, [category, skill, size, period, sort]);
 
   const filtered = useMemo(() => {
     const list = boards.filter((b) => {

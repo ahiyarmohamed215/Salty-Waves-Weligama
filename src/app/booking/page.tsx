@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Primitives";
@@ -37,15 +36,7 @@ export default function BookingPage() {
 
       <section className="py-12 sm:py-20">
         <Container>
-          <Suspense
-            fallback={
-              <div className="rounded-[2rem] bg-white p-10 text-center text-ink/60 shadow-soft">
-                Loading enquiry form…
-              </div>
-            }
-          >
-            <BookingWizard />
-          </Suspense>
+          <BookingWizard />
         </Container>
       </section>
     </>

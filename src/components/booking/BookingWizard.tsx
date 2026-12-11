@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -72,35 +71,8 @@ function tomorrowColombo(): string {
 }
 
 export function BookingWizard() {
-  const searchParams = useSearchParams();
   const baseId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
-
-  // Derive initial values from URL query (?board=, ?period=, ?service=, ?session=)
-  const urlDefaults = useMemo(() => {
-    const serviceParam = searchParams.get("service");
-    const sessionParam = searchParams.get("session");
-    const boardParam = searchParams.get("board");
-    const periodParam = searchParams.get("period");
-
-    const matchedLesson = sessionParam ? getLessonBySlug(sessionParam) ?? getLessonById(sessionParam) : undefined;
-    const service: EnquiryService = serviceParam === "lesson" || matchedLesson ? "lesson" : "rental";
-
-    let boardId = boards[0].id;
-    if (boardParam === HELP_ME_CHOOSE) {
-      boardId = HELP_ME_CHOOSE;
-    } else if (boardParam) {
-      const found = getBoardBySlug(boardParam) ?? getBoardById(boardParam);
-      if (found) boardId = found.id;
-    }
-
-    const period: RentalPeriod =
-      periodParam && PERIODS.includes(periodParam as RentalPeriod) ? (periodParam as RentalPeriod) : "hourly";
-
-    const sessionId = matchedLesson?.id ?? lessons[0].id;
-
-    return { service, boardId, period, sessionId };
-  }, [searchParams]);
 
   const [step, setStep] = useState<Step>(1);
   const [todayDate, setTodayDate] = useState<string>("");
@@ -124,15 +96,15 @@ export function BookingWizard() {
     mode: "onTouched",
     reValidateMode: "onChange",
     defaultValues: {
-      service: urlDefaults.service,
-      boardId: urlDefaults.boardId,
+      service: "rental",
+      boardId: boards[0].id,
       quantity: 1,
-      period: urlDefaults.period,
-      duration: urlDefaults.period === "hourly" ? 2 : 1,
-      sessionId: urlDefaults.sessionId,
+      period: "hourly",
+      duration: 2,
+      sessionId: lessons[0].id,
       participants: 1,
       date: "",
-      time: urlDefaults.service === "lesson" ? lessons[0].startTimes[0] : "08:00",
+      time: "08:00",
       name: "",
       channel: "whatsapp",
       email: "",
@@ -142,8 +114,37 @@ export function BookingWizard() {
     },
   });
 
-  // Set Asia/Colombo date defaults on client mount to avoid static-export hydration mismatch
+  // Apply URL query prefill (?board=, ?period=, ?service=, ?session=) and Asia/Colombo date on mount
+  // without useSearchParams() so static HTML renders the full wizard with zero "Loading…" flash.
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const serviceParam = params.get("service");
+    const sessionParam = params.get("session");
+    const boardParam = params.get("board");
+    const periodParam = params.get("period");
+
+    const matchedLesson = sessionParam ? getLessonBySlug(sessionParam) ?? getLessonById(sessionParam) : undefined;
+    const nextService: EnquiryService = serviceParam === "lesson" || matchedLesson ? "lesson" : "rental";
+    if (nextService === "lesson") {
+      setValue("service", "lesson", { shouldValidate: false });
+      const s = matchedLesson ?? lessons[0];
+      setValue("sessionId", s.id, { shouldValidate: false });
+      setValue("time", s.startTimes[0], { shouldValidate: false });
+    }
+
+    if (boardParam === HELP_ME_CHOOSE) {
+      setValue("boardId", HELP_ME_CHOOSE, { shouldValidate: false });
+    } else if (boardParam) {
+      const found = getBoardBySlug(boardParam) ?? getBoardById(boardParam);
+      if (found) setValue("boardId", found.id, { shouldValidate: false });
+    }
+
+    if (periodParam && PERIODS.includes(periodParam as RentalPeriod)) {
+      const p = periodParam as RentalPeriod;
+      setValue("period", p, { shouldValidate: false });
+      setValue("duration", p === "hourly" ? 2 : 1, { shouldValidate: false });
+    }
+
     const today = nowInColombo().date;
     setTodayDate(today);
     if (!getValues("date")) {
@@ -493,7 +494,7 @@ export function BookingWizard() {
                                   src={b.image}
                                   alt=""
                                   aria-hidden="true"
-                                  loading="lazy"
+                                  loading="eager"
                                   className="h-full w-full object-cover object-center"
                                 />
                               ) : (

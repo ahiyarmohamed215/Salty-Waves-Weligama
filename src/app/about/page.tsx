@@ -111,8 +111,7 @@ export default function AboutPage() {
                 <img
                   src="/images/gallery/happy-surfers-crew.webp"
                   alt="Smiling visiting surfers posing with our welcoming crew outside the Salty Waves wooden beach hut"
-                  loading="lazy"
-                  decoding="async"
+                  loading="eager"
                   width={766}
                   height={1024}
                   className="aspect-[4/3] w-full object-cover object-[50%_20%]"

@@ -7,7 +7,7 @@ import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import {
   getSavedScroll,
   initNavigationTracker,
-  resolveNavigationKind,
+  resolveNavigationState,
 } from "@/lib/navigationState";
 
 const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
@@ -74,7 +74,7 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useIsomorphicLayoutEffect(() => {
-    const kind = resolveNavigationKind(pathname);
+    const { kind } = resolveNavigationState(pathname);
     if (kind === "initial") return;
 
     const lenis = lenisRef.current;

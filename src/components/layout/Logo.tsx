@@ -35,7 +35,6 @@ export function Logo({
           alt=""
           width={px}
           height={px}
-          decoding="async"
           className="h-full w-full rounded-full object-contain"
         />
       </span>

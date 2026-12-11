@@ -2,13 +2,21 @@
 
 export type NavigationKind = "initial" | "push" | "pop";
 
+export interface NavigationState {
+  kind: NavigationKind;
+  /** True on Back/Forward history navigation or when returning to a route already seen this session. */
+  revisited: boolean;
+}
+
 const savedPositions = new Map<string, number>();
+const maxScrollPositions = new Map<string, number>();
+const visitedPaths = new Set<string>();
 
 let initialized = false;
 let pendingPop = false;
 let saveLockUntil = 0;
 let activePath = "";
-let activeKind: NavigationKind = "initial";
+let activeState: NavigationState = { kind: "initial", revisited: false };
 let scrollRaf = 0;
 
 export function normalizePath(path: string) {
@@ -19,6 +27,15 @@ export function normalizePath(path: string) {
 function currentPath() {
   if (typeof window === "undefined") return "/";
   return normalizePath(window.location.pathname);
+}
+
+function recordScroll(path: string, y: number) {
+  const key = normalizePath(path);
+  savedPositions.set(key, y);
+  const prevMax = maxScrollPositions.get(key) ?? 0;
+  if (y > prevMax) {
+    maxScrollPositions.set(key, y);
+  }
 }
 
 function cancelQueuedScrollSave() {
@@ -32,16 +49,33 @@ export function getSavedScroll(path: string): number | undefined {
   return savedPositions.get(normalizePath(path));
 }
 
+export function getMaxScroll(path: string): number {
+  return maxScrollPositions.get(normalizePath(path)) ?? 0;
+}
+
+export function isReturningByPop(path: string): boolean {
+  if (typeof window === "undefined" || !initialized) return false;
+  const key = normalizePath(path);
+  return pendingPop || (activePath === key && activeState.kind === "pop");
+}
+
+export function markPathVisited(path: string) {
+  if (typeof window === "undefined") return;
+  visitedPaths.add(normalizePath(path));
+}
+
 /**
  * Installs lightweight singleton listeners once (no `unload` handler so bfcache stays intact).
- * Captures `popstate` before React commits so Back/Forward returns restore cleanly without
- * wiping saved scroll coordinates or replaying reload-like entrance flashes.
+ * Captures `popstate` and link clicks BEFORE React commits so Back/Forward gestures (including
+ * mobile edge swipe-back) and returns to already-visited routes render immediately with zero
+ * reload-like fade replays or overwritten scroll coordinates.
  */
 export function initNavigationTracker() {
   if (typeof window === "undefined" || initialized) return;
   initialized = true;
   activePath = currentPath();
-  activeKind = "initial";
+  activeState = { kind: "initial", revisited: false };
+  recordScroll(activePath, window.scrollY);
 
   const onUserScrollIntent = () => {
     if (!pendingPop) {
@@ -56,7 +90,7 @@ export function initNavigationTracker() {
       if (pendingPop || performance.now() < saveLockUntil) return;
       const p = currentPath();
       if (p === activePath) {
-        savedPositions.set(p, window.scrollY);
+        recordScroll(p, window.scrollY);
       }
     });
   };
@@ -64,8 +98,14 @@ export function initNavigationTracker() {
   const onPopState = () => {
     cancelQueuedScrollSave();
     pendingPop = true;
-    saveLockUntil = performance.now() + 300;
-    document.documentElement.dataset.nav = "pop";
+    saveLockUntil = performance.now() + 350;
+    document.documentElement.dataset.nav = "revisit";
+  };
+
+  const onPageShow = (e: PageTransitionEvent) => {
+    if (e.persisted) {
+      document.documentElement.dataset.nav = "revisit";
+    }
   };
 
   const onClickCapture = (e: MouseEvent) => {
@@ -80,13 +120,16 @@ export function initNavigationTracker() {
       const next = normalizePath(url.pathname);
       const cur = currentPath();
       if (next === cur) return;
-      // Snapshot pre-navigation scroll position and lock briefly so framework scroll-to-top
-      // cannot overwrite the outgoing route's saved offset with 0.
       cancelQueuedScrollSave();
-      savedPositions.set(cur, window.scrollY);
+      recordScroll(cur, window.scrollY);
+      visitedPaths.add(cur);
       pendingPop = false;
-      saveLockUntil = performance.now() + 300;
-      delete document.documentElement.dataset.nav;
+      saveLockUntil = performance.now() + 350;
+      if (visitedPaths.has(next)) {
+        document.documentElement.dataset.nav = "revisit";
+      } else {
+        delete document.documentElement.dataset.nav;
+      }
     } catch {
       // Ignore malformed hrefs
     }
@@ -97,34 +140,37 @@ export function initNavigationTracker() {
   window.addEventListener("touchstart", onUserScrollIntent, { passive: true });
   window.addEventListener("keydown", onUserScrollIntent, { passive: true });
   window.addEventListener("popstate", onPopState, { capture: true });
+  window.addEventListener("pageshow", onPageShow);
   document.addEventListener("click", onClickCapture, { capture: true });
 }
 
 /**
- * Resolves (and latches for the active `pathname` commit) whether this view arrived via
- * initial load, a forward navigation (`push`), or browser Back/Forward (`pop`).
- * Safe to invoke from render (`PageTransition`) and layout effects in any order.
+ * Resolves and latches the navigation kind for the active `pathname` commit.
+ * Safe to invoke multiple times per route transition in any layout-effect order.
  */
-export function resolveNavigationKind(pathname: string): NavigationKind {
-  if (typeof window === "undefined") return "initial";
+export function resolveNavigationState(pathname: string): NavigationState {
+  if (typeof window === "undefined") return { kind: "initial", revisited: false };
   initNavigationTracker();
 
   const normalized = normalizePath(pathname);
   if (normalized !== activePath) {
-    activeKind = pendingPop ? "pop" : "push";
+    visitedPaths.add(activePath);
+    const kind: NavigationKind = pendingPop ? "pop" : "push";
+    const revisited = kind === "pop" || visitedPaths.has(normalized);
+    activeState = { kind, revisited };
     activePath = normalized;
     pendingPop = false;
 
-    if (activeKind === "pop") {
-      document.documentElement.dataset.nav = "pop";
+    if (revisited) {
+      document.documentElement.dataset.nav = "revisit";
     } else {
       delete document.documentElement.dataset.nav;
     }
   } else if (pendingPop) {
-    activeKind = "pop";
+    activeState = { kind: "pop", revisited: true };
     pendingPop = false;
-    document.documentElement.dataset.nav = "pop";
+    document.documentElement.dataset.nav = "revisit";
   }
 
-  return activeKind;
+  return activeState;
 }

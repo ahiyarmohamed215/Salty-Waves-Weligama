@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { Check, ArrowRight, Sparkles } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
@@ -6,7 +5,6 @@ import { Container } from "@/components/ui/Primitives";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { CatalogueClient } from "@/components/boards/CatalogueClient";
 import { pageMetadata } from "@/lib/seo";
-import { boards } from "@/data/boards";
 
 export const metadata = pageMetadata({
   title: "Surfboard Rental Catalogue Weligama",
@@ -50,15 +48,7 @@ export default function BoardsCataloguePage() {
 
       <section className="py-16 sm:py-24">
         <Container>
-          <Suspense
-            fallback={
-              <div className="rounded-3xl bg-white p-10 text-center text-ink/60 shadow-soft">
-                Loading {boards.length} boards…
-              </div>
-            }
-          >
-            <CatalogueClient />
-          </Suspense>
+          <CatalogueClient />
 
           {/* Helpful cross-links */}
           <div className="mt-16 grid gap-6 md:grid-cols-2">

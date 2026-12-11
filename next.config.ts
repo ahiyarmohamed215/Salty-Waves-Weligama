@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   experimental: {
     scrollRestoration: true,
+    staleTimes: {
+      dynamic: 300,
+      static: 600,
+    },
   },
 };
 

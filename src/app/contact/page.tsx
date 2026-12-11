@@ -150,8 +150,7 @@ export default function ContactPage() {
                   alt="Salty Waves Weligama signboard on Beach Road framed by tropical trees"
                   width={1024}
                   height={609}
-                  loading="lazy"
-                  decoding="async"
+                  loading="eager"
                   className="aspect-[16/9] w-full object-cover"
                 />
                 <figcaption className="bg-white px-5 py-3 text-xs font-semibold text-ocean">

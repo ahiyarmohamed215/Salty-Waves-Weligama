@@ -168,8 +168,7 @@ export default function HomePage() {
                       <img
                         src={s.image}
                         alt={s.alt}
-                        loading="lazy"
-                        decoding="async"
+                        loading="eager"
                         width={800}
                         height={600}
                         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 ${s.imgPos}`}
@@ -248,7 +247,7 @@ export default function HomePage() {
                           <img
                             src={sample.image}
                             alt={`${categoryLabels[cat]} surfboard rental preview — ${sample.name} on Weligama Beach`}
-                            loading="lazy"
+                            loading="eager"
                             className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                           />
                           <div
@@ -397,8 +396,7 @@ export default function HomePage() {
                 <img
                   src="/images/home/lesson-beach.webp"
                   alt="Surf instructor coaching four beginners on teal and yellow soft-top surfboards on Weligama sand at sunrise"
-                  loading="lazy"
-                  decoding="async"
+                  loading="eager"
                   width={1024}
                   height={576}
                   className="aspect-[16/10] w-full object-cover"
@@ -514,8 +512,7 @@ export default function HomePage() {
                   <img
                     src={img.src}
                     alt={img.alt}
-                    loading="lazy"
-                    decoding="async"
+                    loading="eager"
                     width={800}
                     height={600}
                     className={`aspect-[4/3] w-full object-cover ${img.pos}`}
