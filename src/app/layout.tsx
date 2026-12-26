@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s | Salty Waves Weligama",
   },
   description:
-    "Surfboard rentals (LKR 1,000/hr or LKR 4,000/day), surf lessons, and multi-day surf packages right on Weligama Bay with Salty Waves.",
+    "Surfboard rentals (LKR 1,000/hr or LKR 4,000/day), surf lessons, shaded beach sun beds, and fresh cool king coconuts — sunrise to sunset on Weligama Bay.",
   applicationName: business.name,
   formatDetection: { telephone: false },
   icons: {

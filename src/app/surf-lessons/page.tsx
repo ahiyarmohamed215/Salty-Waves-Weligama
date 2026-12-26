@@ -47,7 +47,7 @@ export default function SurfLessonsPage() {
       <PageHero
         eyebrow="Learn to surf"
         title="Surf lessons & packages in Weligama"
-        intro="Whether it's your very first whitewater wave or you're refining green-wave turns, our friendly surf instructors coach Beginner, Group, Intermediate and Private 1-to-1 lessons right on Weligama Bay."
+        intro="Whether it's your first sunrise wave or golden-hour green faces, enjoy coached surf lessons, shaded beach sun beds, and fresh cool king coconuts right on Weligama Bay."
         crumbs={[{ name: "Surf Lessons", path: "/surf-lessons/" }]}
         aside={
           <div className="overflow-hidden rounded-3xl border border-white/15 shadow-lift">
@@ -312,10 +312,10 @@ export default function SurfLessonsPage() {
               </ul>
             </div>
             <div className="rounded-2xl bg-sand-50 p-5 text-sm text-ink/75">
-              <p className="font-bold text-ocean">Already comfortable paddling out?</p>
+              <p className="font-bold text-ocean">Surf, chill on a sun bed &amp; sip a fresh king coconut</p>
               <p className="mt-1">
-                Rent any board straight from our rack for <strong>LKR 1,000/hour</strong> or{" "}
-                <strong>LKR 4,000/day</strong> ({business.hours.display}).
+                Join sunrise or sunset lessons, unwind in the shade after your surf, or rent any board straight from our
+                rack for <strong>LKR 1,000/hour</strong> or <strong>LKR 4,000/day</strong> ({business.hours.display}).
               </p>
               <ButtonLink href="/booking/?service=rental" variant="secondary" size="sm" className="mt-4">
                 Book a board rental <ArrowRight className="h-4 w-4" aria-hidden="true" />

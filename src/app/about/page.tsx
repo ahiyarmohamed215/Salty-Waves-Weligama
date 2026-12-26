@@ -45,7 +45,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our story"
         title="Boards, lessons & good vibes on Weligama Bay"
-        intro="Founded by Tharushi and Achi right on Beach Road — built for travellers who want a well-kept board, supportive surf coaching and honest local advice."
+        intro="Founded by Tharushi and Achi right on Beach Road — a laid-back Weligama Bay home for sunrise surfs, surf lessons, shaded sun beds, fresh cool king coconuts, and golden sunsets."
         crumbs={[{ name: "About", path: "/about/" }]}
         aside={
           <div className="overflow-hidden rounded-3xl border border-white/15 shadow-lift">
@@ -76,9 +76,9 @@ export default function AboutPage() {
                 guidance on the sand, and supportive surf lessons for every level.
               </p>
               <p>
-                Whether you&apos;re catching your very first whitewater waves, signing up for a multi-day surf package
-                with daily free sun bed time and a fresh king coconut, or grabbing a board for sunrise — our crew keeps
-                everything easy, safe and welcoming.
+                Whether you&apos;re catching sunrise whitewater, taking a surf lesson, stretching out on a shaded sun
+                bed with an ice-cold fresh king coconut, or staying until sunset facing Taprobane Island — our crew
+                keeps everything easy, safe and welcoming.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">

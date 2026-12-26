@@ -113,7 +113,7 @@ export default function ContactPage() {
               <SectionHeading
                 eyebrow="Location"
                 title={<span id="map-heading">On the sand at Weligama Bay</span>}
-                intro="We're on Weligama Beach, right where the gentle beginner waves roll in. We'll send you an exact Google Maps pin when we confirm your rental."
+                intro="Find us right on Weligama Beach facing Taprobane Island — drop by for sunrise surf, relax on our shaded sun beds with a fresh cool king coconut, and stay for sunset."
               />
               <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href={business.mapsUrl} external variant="secondary">

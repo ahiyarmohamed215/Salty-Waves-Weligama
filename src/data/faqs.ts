@@ -48,6 +48,11 @@ export const faqs: Faq[] = [
   },
   {
     category: "Equipment",
+    q: "Do you have sun beds and fresh king coconuts on the beach?",
+    a: "Yes! Our beachfront spot has shaded sun beds and ice-cold fresh Sri Lankan king coconuts so you can relax between sunrise and sunset surfs. Daily 1-hour free sun bed time, king coconut and water are also included with every multi-day surf package.",
+  },
+  {
+    category: "Equipment",
     q: "What is included with a rental or lesson?",
     a: "Every rental board comes with a leash (plus wax on hardboards). Surf lessons include your board, leash, rash vest and coaching. Multi-day surf packages also include 1 hour free sun bed every day of your package, plus a complimentary king coconut and water.",
   },

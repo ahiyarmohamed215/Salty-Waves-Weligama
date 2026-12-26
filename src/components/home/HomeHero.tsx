@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowRight, ChevronDown, ShieldCheck, Wallet, MessageCircle, Waves } from "lucide-react";
+import { ArrowRight, ChevronDown, Droplets, ShieldCheck, Umbrella, Wallet, Waves } from "lucide-react";
 import { HeroBeachBackdrop } from "@/components/home/HeroBeachBackdrop";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Primitives";
@@ -10,9 +10,10 @@ import { RENTAL_RATES } from "@/data/pricing";
 
 const trust = [
   { icon: ShieldCheck, label: "Leash included" },
-  { icon: Wallet, label: "Pay at collection" },
-  { icon: MessageCircle, label: "Quick WhatsApp replies" },
-  { icon: Waves, label: "Lessons & surf packages" },
+  { icon: Waves, label: "Lessons & packages" },
+  { icon: Umbrella, label: "Beach sun beds" },
+  { icon: Droplets, label: "Fresh cool king coconuts" },
+  { icon: Wallet, label: "Pay on the beach" },
 ];
 
 export function HomeHero() {
@@ -74,7 +75,7 @@ export function HomeHero() {
             style={{ "--d": "280ms" } as CSSProperties}
             className="hero-rise mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(9_11_13/0.58)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg"
           >
-            Surfboard rentals, surf lessons, and multi-day surf packages right on Beach Road in Weligama.
+            Surfboard rentals, surf lessons, shaded sun beds, and fresh cool king coconuts — from sunrise waves to golden sunsets on Weligama Beach.
           </p>
 
           {/* Desktop CTAs & trust strip stay docked directly beneath the intro text */}

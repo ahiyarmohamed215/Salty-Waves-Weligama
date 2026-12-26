@@ -308,7 +308,7 @@ export default function SurfingWeligamaPage() {
 
       <CtaBand
         title="Ready to surf Weligama Bay?"
-        subtitle="Send a quick board rental or surf lesson enquiry — no online payment needed."
+        subtitle="Surf sunrise to sunset, chill on our shaded sun beds with a fresh cool king coconut, and book easily on WhatsApp."
       />
     </>
   );

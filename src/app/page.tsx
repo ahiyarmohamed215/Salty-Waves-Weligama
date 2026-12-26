@@ -6,6 +6,7 @@ import {
   Check,
   ChevronDown,
   Clock,
+  Droplets,
   MapPin,
   MessageCircle,
   Package,
@@ -13,6 +14,8 @@ import {
   Sparkles,
   Star,
   Sunrise,
+  Sunset,
+  Umbrella,
   Users,
   Waves,
   HeartHandshake,
@@ -104,11 +107,50 @@ const steps = [
   },
 ];
 
+const beachExperiences = [
+  {
+    title: "Sunrise Surf",
+    tag: "From 6:30 AM",
+    text: "Glassy morning waves and pink skies across Weligama Bay before the breeze picks up.",
+    image: "/images/gallery/beach-rack-sunrise.webp",
+    alt: "Salty Waves surfboard rack overlooking Taprobane Island at pink sunrise",
+    imgPos: "object-[50%_70%]",
+    icon: Sunrise,
+  },
+  {
+    title: "Shaded Sun Beds",
+    tag: "Beachfront",
+    text: "Stretch out on breezy sun beds right on the sand between surfs — steps from the water.",
+    image: "/images/gallery/beach-sunrise-cabanas.webp",
+    alt: "Turquoise shaded beach sun beds along Weligama Bay shoreline",
+    imgPos: "object-[50%_68%]",
+    icon: Umbrella,
+  },
+  {
+    title: "Fresh Cool King Coconut",
+    tag: "Chilled thambili",
+    text: "Rehydrate under the beach trees with ice-cold, freshly cut Sri Lankan king coconut.",
+    image: "/images/gallery/king-coconuts-beach.webp",
+    alt: "Fresh orange Sri Lankan king coconuts hanging under coastal trees on Weligama Beach",
+    imgPos: "object-center",
+    icon: Droplets,
+  },
+  {
+    title: "Golden Sunset Chill",
+    tag: "Until 6:30 PM",
+    text: "Catch warm golden-hour waves and unwind with Taprobane Island glowing at dusk.",
+    image: "/images/gallery/post-surf-sunset-chill.webp",
+    alt: "Smiling surfers relaxing with cold drinks overlooking Taprobane Island at sunset",
+    imgPos: "object-center",
+    icon: Sunset,
+  },
+];
+
 const why = [
   { icon: BadgeCheck, title: "Well-kept boards", text: "Boards are rinsed, checked and matched to your level on the beach." },
   { icon: HeartHandshake, title: "Clear, fair prices", text: "Flat LKR 1,000/hr & LKR 4,000/day board rates and transparent lesson pricing." },
-  { icon: MapPin, title: "Right on the beach", text: "Steps from Weligama Bay's gentle sandy break on Beach Road." },
-  { icon: MessageCircle, title: "Friendly local crew", text: "Warm, welcoming local team on the beach — ask us anything on WhatsApp." },
+  { icon: Umbrella, title: "Sun beds & king coconuts", text: "Chill in the shade with ice-cold king coconuts from sunrise to sunset." },
+  { icon: MessageCircle, title: "Friendly local crew", text: "Warm, welcoming local team right on Beach Road — message us anytime." },
 ];
 
 const periods: RentalPeriod[] = ["hourly", "daily"];
@@ -126,15 +168,15 @@ export default function HomePage() {
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-8 sm:gap-10">
               {[
+                "Sunrise & sunset surf",
+                "Shaded sun beds",
+                "Fresh cool king coconuts",
                 "Board rentals · LKR 1,000/hr",
                 "Full day · LKR 4,000",
-                "Surf lessons",
-                "Multi-day surf packages",
-                "Free sun bed & king coconut",
-                "Down South Sri Lanka",
+                "Surf lessons & packages",
+                "Taprobane Island views",
                 "Weligama Bay",
-                "Pay on collection",
-                "WhatsApp booking",
+                "Pay on the beach",
               ].map((t) => (
                 <span key={t} className="flex items-center gap-8 sm:gap-10">
                   {t} <Waves className="h-4 w-4 text-sunset sm:h-4.5 sm:w-4.5" />
@@ -415,7 +457,76 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <WaveDivider bgClass="bg-sand-50" fillClass="text-ocean-950" midClass="text-teal/35" backClass="text-teal-400/20" />
+      <WaveDivider bgClass="bg-sand-50" fillClass="text-sand" midClass="text-sand-200/70" backClass="text-teal/10" />
+
+      {/* Full Weligama Beach Experience: Sunrise, Sun Beds, King Coconut & Sunset */}
+      <section id="experience" className="scroll-mt-24 bg-sand py-16 sm:py-24 lg:py-28">
+        <Container>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              eyebrow="The Salty Waves vibe"
+              title={
+                <>
+                  More than surfing — <span className="text-teal">the full beach day</span>
+                </>
+              }
+              intro="Enjoy sunrise surfs, shaded sun beds, ice-cold fresh king coconuts, and golden sunsets overlooking Taprobane Island — all in one relaxed spot."
+            />
+            <ButtonLink href="/gallery/" variant="secondary" className="w-full sm:w-auto lg:self-auto">
+              See beach photos <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+            {beachExperiences.map((item) => (
+              <TiltCard key={item.title} max={7} className="reveal rounded-[1.75rem]">
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-soft ring-1 ring-ocean/6 transition-shadow hover:shadow-lift">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      loading="eager"
+                      width={768}
+                      height={576}
+                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.imgPos}`}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-ocean/60 via-transparent to-transparent" />
+                    <span className="absolute left-3.5 top-3.5 rounded-full bg-ocean-950/75 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">
+                      {item.tag}
+                    </span>
+                    <span className="absolute bottom-3.5 left-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-sunset shadow-soft">
+                      <item.icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <h3 className="text-xl font-bold text-ocean">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.text}</p>
+                  </div>
+                </article>
+              </TiltCard>
+            ))}
+          </div>
+
+          <div className="reveal mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-ocean/8 sm:flex-row sm:items-center sm:px-8">
+            <div className="flex items-start gap-3.5">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sunset/12 text-sunset">
+                <Sparkles className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <p className="text-sm leading-relaxed text-ink/80 sm:text-base">
+                <strong className="text-ocean">Free sun bed &amp; king coconut perks:</strong> Every multi-day surf
+                package includes 1 hour of free sun bed time every day plus a fresh cool king coconut &amp; water — or
+                drop by anytime from 6:30 AM to 6:30 PM.
+              </p>
+            </div>
+            <ButtonLink href="/booking/?service=lesson&tab=package" size="sm" className="w-full shrink-0 sm:w-auto">
+              Explore packages <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
+
+      <WaveDivider bgClass="bg-sand" fillClass="text-ocean-950" midClass="text-teal/35" backClass="text-teal-400/20" />
 
       {/* Why us + 3D gallery stack */}
       <section className="grain relative overflow-hidden bg-ocean-950 py-16 text-white sm:py-24 lg:py-28">
@@ -593,7 +704,10 @@ export default function HomePage() {
       <WaveDivider bgClass="bg-sand" fillClass="text-sand-50" midClass="text-teal/10" backClass="text-sand-200/70" />
 
       {/* Final living ocean CTA */}
-      <CtaBand />
+      <CtaBand
+        title="Catch the sunrise. Stay for the sunset."
+        subtitle="Rent a board, book a surf lesson, or unwind on our shaded sun beds with a fresh cool king coconut on Weligama Bay."
+      />
     </>
   );
 }
