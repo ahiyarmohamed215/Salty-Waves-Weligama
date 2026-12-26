@@ -8,7 +8,7 @@ export interface GalleryItem {
   src: string;
   alt: string;
   caption: string;
-  category: "Our spot" | "Boards & rack" | "Beach sessions" | "Happy surfers";
+  category: "Our spot" | "Boards & rack" | "Surf lessons" | "Happy surfers";
   width: number;
   height: number;
 }
@@ -28,7 +28,7 @@ export const galleryItems: GalleryItem[] = [
     src: "/images/gallery/lesson-beach-session.webp",
     alt: "Surf instructor coaching four beginner surfers standing on teal and yellow soft-top boards on Weligama sand at sunrise",
     caption: "Sunrise beach practice — balance and stance before paddling out.",
-    category: "Beach sessions",
+    category: "Surf lessons",
     width: 1024,
     height: 576,
   },
@@ -45,7 +45,7 @@ export const galleryItems: GalleryItem[] = [
     id: "g-thumbsup",
     src: "/images/gallery/tourists-softboards-thumbsup.webp",
     alt: "Two smiling surfers giving thumbs up while holding teal 8'6\" Clara and FLOWT soft-top surfboards on the sunrise beach",
-    caption: "All smiles after a pastel sunrise session on our 8'6\" softboards.",
+    caption: "All smiles after a pastel sunrise surf on our 8'6\" softboards.",
     category: "Happy surfers",
     width: 576,
     height: 1024,

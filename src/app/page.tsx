@@ -38,12 +38,12 @@ import type { RentalPeriod } from "@/types/board";
 export const metadata: Metadata = {
   title: { absolute: "Surfboard Rental & Surf Lessons Weligama, Sri Lanka | Salty Waves" },
   description:
-    "Rent a surfboard (LKR 1,000/hr or LKR 4,000/day), book surf lessons with Dila, or join a 3, 5 or 7-day surf package on Weligama Bay with Salty Waves.",
+    "Surfboard rentals (LKR 1,000/hr or LKR 4,000/day), surf lessons, and multi-day surf packages on Weligama Bay with Salty Waves.",
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",
     title: "Surfboard Rental & Surf Lessons Weligama, Sri Lanka | Salty Waves",
-    description: "Flat LKR board rentals, coached surf lessons and 3, 5 & 7-day surf packages on Weligama Bay.",
+    description: "Flat LKR board rentals, surf lessons and multi-day surf packages on Weligama Bay.",
     images: [{ url: "/images/og/og-default.jpg", width: 1200, height: 630, alt: "Weligama Bay at sunset" }],
   },
 };
@@ -60,7 +60,7 @@ const services = [
     icon: Package,
   },
   {
-    title: "Surf Lessons with Dila",
+    title: "Surf Lessons",
     text: "Beginner (1h), Group, Intermediate and Private 1-to-1 (1.5h) lessons in Weligama Bay — board, leash and rash vest included.",
     href: "/surf-lessons/",
     cta: "See lessons",
@@ -70,8 +70,8 @@ const services = [
     icon: Users,
   },
   {
-    title: "3, 5 & 7-Day Surf Packages",
-    text: "Daily coached surf lessons plus 1 hour free sun bed every day of your package, and a complimentary king coconut & water.",
+    title: "Surf Packages",
+    text: "Multi-day packages with daily surf lessons, 1 hour free sun bed every day, and a complimentary king coconut & water.",
     href: "/surf-lessons/#packages",
     cta: "View packages",
     image: "/images/gallery/beach-sunrise-cabanas.webp",
@@ -85,7 +85,7 @@ const steps = [
   {
     icon: Waves,
     title: "Choose rental or lesson",
-    text: "Pick surfboard rental (boards + hours or days) or a surf lesson / 3, 5 or 7-day package.",
+    text: "Pick surfboard rental (boards + hours or days), a surf lesson, or a multi-day surf package.",
   },
   {
     icon: CalendarDays,
@@ -108,7 +108,7 @@ const why = [
   { icon: BadgeCheck, title: "Well-kept boards", text: "Boards are rinsed, checked and matched to your level on the beach." },
   { icon: HeartHandshake, title: "Clear, fair prices", text: "Flat LKR 1,000/hr & LKR 4,000/day board rates and transparent lesson pricing." },
   { icon: MapPin, title: "Right on the beach", text: "Steps from Weligama Bay's gentle sandy break on Beach Road." },
-  { icon: MessageCircle, title: "Friendly local crew", text: "Tharushi, Achi, Dila & Sanji — ask us anything on WhatsApp." },
+  { icon: MessageCircle, title: "Friendly local crew", text: "Warm, welcoming local team on the beach — ask us anything on WhatsApp." },
 ];
 
 const periods: RentalPeriod[] = ["hourly", "daily"];
@@ -128,8 +128,8 @@ export default function HomePage() {
               {[
                 "Board rentals · LKR 1,000/hr",
                 "Full day · LKR 4,000",
-                "Surf lessons with Dila",
-                "3, 5 & 7-day packages",
+                "Surf lessons",
+                "Multi-day surf packages",
                 "Free sun bed & king coconut",
                 "Down South Sri Lanka",
                 "Weligama Bay",
@@ -226,7 +226,7 @@ export default function HomePage() {
             center
             eyebrow="Rates & packages"
             title="Simple, transparent LKR pricing"
-            intro="Flat hourly and daily board rental rates with zero guesswork, plus 3, 5 and 7-day coached surf packages."
+            intro="Flat hourly and daily board rental rates with zero guesswork, plus multi-day surf packages."
           />
           <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3">
             {periods.map((p) => {
@@ -279,7 +279,7 @@ export default function HomePage() {
                 <span className="tilt-pop absolute -top-3 right-6 rounded-full bg-teal px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-soft sm:right-8">
                   Best value
                 </span>
-                <h3 className="text-xl font-bold text-teal-200">3, 5 &amp; 7-Day Surf Packages</h3>
+                <h3 className="text-xl font-bold text-teal-200">Multi-Day Surf Packages</h3>
                 <p className="mt-4">
                   <span className="text-sm opacity-65">from </span>
                   <span className="font-display text-4xl font-bold text-sunset sm:text-5xl">
@@ -376,9 +376,9 @@ export default function HomePage() {
 
           <div>
             <SectionHeading
-              eyebrow="Surf lessons with Dila"
+              eyebrow="Surf lessons"
               title="Your first wave starts on the sand"
-              intro="Weligama Bay's gentle, sandy-bottom waves make it one of Sri Lanka's best places to learn. Join a Beginner, Group, Intermediate or Private 1-to-1 lesson — or book a 3, 5 or 7-day surf package."
+              intro="Weligama Bay's gentle, sandy-bottom waves make it one of Sri Lanka's best places to learn. Join a Beginner, Group, Intermediate or Private 1-to-1 lesson — or upgrade to a multi-day surf package."
             />
             <ul className="mt-7 space-y-3 sm:mt-8">
               {singleLessons.map((l) => (
@@ -408,7 +408,7 @@ export default function HomePage() {
                 All lessons &amp; packages <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href="/booking/?service=lesson&tab=package" variant="ghost" className="w-full border border-ocean/15 sm:w-auto">
-                3, 5 &amp; 7-day packs
+                View surf packages
               </ButtonLink>
             </div>
           </div>

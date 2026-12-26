@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Surfboard Rental FAQ — Weligama",
   description:
-    "Answers to common questions about renting a surfboard in Weligama: booking, payment, deposits, collection and return, included equipment, damage and beginner surf sessions.",
+    "Answers to common questions about renting a surfboard and booking surf lessons in Weligama: booking, payment, collection and return, included gear, damage and packages.",
   path: "/faq/",
 });
 

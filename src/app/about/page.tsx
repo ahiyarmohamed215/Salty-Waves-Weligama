@@ -73,13 +73,12 @@ export default function AboutPage() {
               <p>
                 Founded by <strong>Tharushi</strong> and <strong>Achi</strong>, {business.name} focuses on what
                 visiting surfers in Weligama actually need: well-cared-for boards at clear flat LKR rates, friendly
-                guidance when choosing the right length and volume, and relaxed surf lessons led by our instructor{" "}
-                <strong>Dila</strong>.
+                guidance on the sand, and supportive surf lessons for every level.
               </p>
               <p>
-                Whether you&apos;re catching your very first whitewater waves on a soft-top foamie, signing up for a
-                3, 5 or 7-day surf package with daily free sun bed time and a cold king coconut, or grabbing a classic
-                longboard or fish for sunrise — our crew keeps everything easy, safe and welcoming.
+                Whether you&apos;re catching your very first whitewater waves, signing up for a multi-day surf package
+                with daily free sun bed time and a fresh king coconut, or grabbing a board for sunrise — our crew keeps
+                everything easy, safe and welcoming.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">

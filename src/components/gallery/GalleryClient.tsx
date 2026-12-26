@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { isReturningByPop } from "@/lib/navigationState";
 
 type Cat = "All" | GalleryItem["category"];
-const CATS: Cat[] = ["All", "Our spot", "Boards & rack", "Beach sessions", "Happy surfers"];
+const CATS: Cat[] = ["All", "Our spot", "Boards & rack", "Surf lessons", "Happy surfers"];
 
 let lastGalleryCat: Cat = "All";
 let galleryMountedOnce = false;

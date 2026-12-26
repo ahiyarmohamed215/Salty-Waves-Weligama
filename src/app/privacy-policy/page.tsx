@@ -22,7 +22,7 @@ const sections = [
   {
     title: "2. Information we receive from enquiries",
     body: [
-      "This site does not offer user accounts, logins or online payment processing. When you complete our 4-step enquiry form, we only collect the details you choose to provide: your name, email address and/or international WhatsApp number, preferred board or session, requested dates/times and optional notes.",
+      "This site does not offer user accounts, logins or online payment processing. When you complete our 4-step enquiry form, we only collect the details you choose to provide: your name, email address and/or international WhatsApp number, rental details or surf lesson/package selection, requested dates/times and optional notes.",
       "We do not collect credit card numbers, bank details or sensitive personal information on this website.",
     ],
   },
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
       <PageHero
         eyebrow="Legal"
         title="Privacy Policy"
-        intro="How we handle the contact details you share when enquiring about a surfboard rental or beach session."
+        intro="How we handle the contact details you share when enquiring about a surfboard rental or surf lesson."
         crumbs={[{ name: "Privacy Policy", path: "/privacy-policy/" }]}
       >
         <PlaceholderBadge

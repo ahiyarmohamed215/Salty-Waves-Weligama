@@ -76,7 +76,7 @@ export default function SurfingWeligamaPage() {
       <PageHero
         eyebrow="Local guide"
         title="Surfing in Weligama"
-        intro="Warm tropical water, a sandy crescent bay and gentle rolling peelers — here is everything you need to plan your surf sessions on Sri Lanka's south coast."
+        intro="Warm tropical water, a sandy crescent bay and gentle rolling peelers — here is everything you need to plan your surfs and surf lessons on Sri Lanka's south coast."
         crumbs={[{ name: "Weligama Guide", path: "/surfing-weligama/" }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
@@ -121,7 +121,7 @@ export default function SurfingWeligamaPage() {
                   mornings and consistent, clean waves suited to both beginners and cruising longboarders.
                 </p>
                 <p className="mt-4 text-xs text-white/65">
-                  Tip: Dawn sessions (around 07:00–09:30) usually bring the calmest winds and cooler sun.
+                  Tip: Early morning surfs (around 07:00–09:30) usually bring the calmest winds and cooler sun.
                 </p>
               </div>
             </TiltCard>
@@ -308,7 +308,7 @@ export default function SurfingWeligamaPage() {
 
       <CtaBand
         title="Ready to surf Weligama Bay?"
-        subtitle="Send a quick board rental or beach session enquiry — no online payment needed."
+        subtitle="Send a quick board rental or surf lesson enquiry — no online payment needed."
       />
     </>
   );

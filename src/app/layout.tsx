@@ -18,11 +18,11 @@ const body = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: 
 export const metadata: Metadata = {
   metadataBase: new URL(business.url),
   title: {
-    default: "Surfboard Rental Weligama, Sri Lanka | Salty Waves",
+    default: "Surfboard Rental & Surf Lessons Weligama, Sri Lanka | Salty Waves",
     template: "%s | Salty Waves Weligama",
   },
   description:
-    "Rent a surfboard in Weligama with Salty Waves. Explore boards, flexible rental packages, beginner beach surf sessions and easy WhatsApp booking.",
+    "Surfboard rentals (LKR 1,000/hr or LKR 4,000/day), surf lessons, and multi-day surf packages right on Weligama Bay with Salty Waves.",
   applicationName: business.name,
   formatDetection: { telephone: false },
   icons: {

@@ -8,7 +8,7 @@ import { business } from "@/data/business";
 export const metadata = pageMetadata({
   title: "Book a Surfboard Rental, Surf Lesson or Package",
   description:
-    "Send a quick 4-step enquiry for surfboard rentals (LKR 1,000/hr · LKR 4,000/day), surf lessons or 3, 5 & 7-day surf packages in Weligama.",
+    "Send a quick 4-step enquiry for surfboard rentals (LKR 1,000/hr · LKR 4,000/day), surf lessons or multi-day surf packages in Weligama.",
   path: "/booking/",
 });
 
@@ -18,7 +18,7 @@ export default function BookingPage() {
       <PageHero
         eyebrow="4-step enquiry"
         title="Book a rental or surf lesson"
-        intro="Pick surfboard rental (boards + hours or days) or a beach surf lesson / 3, 5 or 7-day package, choose your date in Sri Lanka time, and see your instant LKR estimate."
+        intro="Pick surfboard rental (boards + hours or days), a surf lesson, or a multi-day surf package, choose your date in Sri Lanka time, and see your instant LKR estimate."
         crumbs={[{ name: "Booking", path: "/booking/" }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">

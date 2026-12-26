@@ -11,7 +11,7 @@ export const footerNav = {
   Book: [
     { href: "/booking/?service=rental", label: "Rent a surfboard" },
     { href: "/surf-lessons/", label: "Surf lessons" },
-    { href: "/surf-lessons/#packages", label: "3, 5 & 7-day packages" },
+    { href: "/surf-lessons/#packages", label: "Surf packages" },
     { href: "/pricing/", label: "Prices" },
   ],
   Explore: [

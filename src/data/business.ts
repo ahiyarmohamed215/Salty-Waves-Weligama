@@ -8,7 +8,7 @@ export const business = {
   shortName: "Salty Waves",
   tagline: "Good waves. Great boards.",
   description:
-    "Surfboard rentals, surf lessons and multi-day surf packages on Weligama Bay, Sri Lanka. Flat LKR board rates, coached sessions with Dila and easy WhatsApp booking.",
+    "Surfboard rentals, surf lessons and multi-day surf packages on Weligama Bay, Sri Lanka. Flat LKR board rates, friendly local coaching and easy WhatsApp booking.",
   // PLACEHOLDER — confirm final production domain (currently previewed at saltywaves.levosys.si)
   url: "https://www.saltywavesweligama.com",
   // Owner-confirmed — international format without "+" for wa.me links

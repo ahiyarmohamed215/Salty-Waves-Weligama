@@ -437,8 +437,8 @@ export function BookingWizard() {
                     {
                       value: "lesson" as const,
                       icon: Sun,
-                      title: "Beach Surf Lesson & Packages",
-                      desc: "Single lessons or 3, 5 & 7-day packs",
+                      title: "Surf Lessons & Packages",
+                      desc: "Single lessons or multi-day packages",
                     },
                   ].map((opt) => {
                     const active = service === opt.value;
@@ -644,7 +644,7 @@ export function BookingWizard() {
                       >
                         <span className="inline-flex items-center gap-1.5 font-display text-sm font-bold">
                           <Sparkles className="h-3.5 w-3.5 text-sunset" aria-hidden="true" />
-                          3, 5 &amp; 7-Day Packages ({surfPackages.length})
+                          Surf Packages ({surfPackages.length})
                         </span>
                         <span className={cn("text-[0.7rem]", lessonTab === "package" ? "text-white/75" : "text-ink/55")}>
                           Daily lesson + 1h free sun bed + king coconut &amp; water
@@ -735,7 +735,7 @@ export function BookingWizard() {
                   <div className="mt-4 flex items-center justify-between rounded-2xl bg-sand-50 px-4 py-3 text-xs text-ink/75 ring-1 ring-ocean/8">
                     {lessonTab === "lesson" ? (
                       <>
-                        <span>Surfing for 3, 5 or 7 days? Save &amp; get daily free sun beds + king coconut.</span>
+                        <span>Staying a few days? Explore our multi-day surf packages with daily free sun beds &amp; king coconut.</span>
                         <button
                           type="button"
                           onClick={() => switchLessonTab("package")}

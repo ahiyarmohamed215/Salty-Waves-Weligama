@@ -11,16 +11,16 @@ import { formatLKR } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Surf Lessons & Multi-Day Surf Packages in Weligama",
+  title: "Surf Lessons & Surf Packages in Weligama",
   description:
-    "Beginner, Group, Intermediate and Private 1-to-1 surf lessons plus 3, 5 and 7-day surf packages on Weligama Bay with instructor Dila. Board, leash and rash vest included.",
+    "Beginner, Group, Intermediate and Private 1-to-1 surf lessons plus multi-day surf packages on Weligama Bay. Board, leash and rash vest included.",
   path: "/surf-lessons/",
 });
 
 const timeline = [
   {
     step: "01",
-    title: "Meet Dila on the sand",
+    title: "Meet on the sand",
     time: "First 10–15 min",
     icon: Sun,
     text: "Sign our quick beach safety agreement, get fitted with the right board, leash and rash vest, and cover Weligama Bay tide and safety basics.",
@@ -34,8 +34,8 @@ const timeline = [
   },
   {
     step: "03",
-    title: "Coached water session",
-    time: "Remaining session",
+    title: "Coached water lesson",
+    time: "Remaining lesson",
     icon: Waves,
     text: "Head out into Weligama's warm sandy-bottom bay with hands-on tips between rides (1 hour for Beginner, 1.5 hours for Group, Intermediate & Private).",
   },
@@ -45,9 +45,9 @@ export default function SurfLessonsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Learn with Dila"
+        eyebrow="Learn to surf"
         title="Surf lessons & packages in Weligama"
-        intro="Whether it's your very first whitewater wave or you're refining green-wave turns, our instructor Dila coaches Beginner, Group, Intermediate and Private 1-to-1 lessons right on Weligama Bay."
+        intro="Whether it's your very first whitewater wave or you're refining green-wave turns, our friendly surf instructors coach Beginner, Group, Intermediate and Private 1-to-1 lessons right on Weligama Bay."
         crumbs={[{ name: "Surf Lessons", path: "/surf-lessons/" }]}
         aside={
           <div className="overflow-hidden rounded-3xl border border-white/15 shadow-lift">
@@ -67,7 +67,7 @@ export default function SurfLessonsPage() {
             Book a lesson <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </ButtonLink>
           <ButtonLink href="#packages" variant="outline-light" size="lg">
-            3, 5 &amp; 7-Day Packages
+            Surf Packages
           </ButtonLink>
         </div>
       </PageHero>
@@ -186,7 +186,7 @@ export default function SurfLessonsPage() {
               light
               eyebrow="Multi-day surf packages"
               title="Stay longer & progress faster"
-              intro="Choose a 3, 5 or 7-day surf package with 1 coached surf lesson every day. Every package includes daily free sun bed time plus a refreshing king coconut and water."
+              intro="Pick a multi-day surf package with 1 coached surf lesson every day, daily free sun bed time, plus a refreshing king coconut and water."
             />
             <div className="flex flex-wrap gap-2 text-xs font-bold">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-teal-100">
@@ -329,7 +329,7 @@ export default function SurfLessonsPage() {
 
       <CtaBand
         title="Ready for your Weligama wave?"
-        subtitle="Send an enquiry for a single surf lesson or 3, 5 or 7-day surf package."
+        subtitle="Send an enquiry for a single surf lesson or multi-day surf package."
         primaryHref="/booking/?service=lesson"
         primaryLabel="Book a lesson or package"
         whatsappText="Hi Salty Waves! 🌊 I'd like to enquire about surf lessons / surf packages in Weligama."

@@ -32,7 +32,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Why renting beats flying with a board bag",
         paragraphs:
           [
-            "Airline surfboard fees, dinged rails in transit and lugging a heavy board bag onto trains or tuk-tuks add up quickly. In Weligama you can walk onto the sand, collect a well-kept board suited to that day's swell and drop it back after your session.",
+            "Airline surfboard fees, dinged rails in transit and lugging a heavy board bag onto trains or tuk-tuks add up quickly. In Weligama you can walk onto the sand, collect a well-kept board suited to that day's swell and drop it back after your surf.",
             "Renting also lets you progress naturally during your holiday: start on a high-volume soft-top for your first couple of mornings, then try a mid-length or classic longboard once your paddling and pop-up feel confident.",
           ],
       },
@@ -40,12 +40,12 @@ export const blogPosts: BlogPost[] = [
         heading: "Hourly or daily hire?",
         paragraphs:
           [
-            "Choose hourly hire (LKR 1,000/hour) if you only plan one quick morning or sunset session, or if you want to test a different shape before committing. Daily hire (LKR 4,000/day) works best when you plan both a dawn patrol and a late-afternoon surf — and if you want structured coaching over several days, check our 3, 5 and 7-day surf packages.",
+            "Choose hourly hire (LKR 1,000/hour) if you only plan one quick morning or sunset surf, or if you want to test a different shape before committing. Daily hire (LKR 4,000/day) works best when you plan both a dawn patrol and a late-afternoon surf — and if you want structured coaching over several days, check our multi-day surf packages.",
           ],
         list: [
-          "Hourly (LKR 1,000/hr): ideal for single 1–3 hour sessions or trying a new board type.",
-          "Daily (LKR 4,000/day): ideal for sunrise + sunset sessions without rushing back between tides.",
-          "3, 5 & 7-day surf packages: daily lessons with Dila, daily 1h free sun bed, plus a king coconut & water.",
+          "Hourly (LKR 1,000/hr): ideal for a quick 1–3 hour surf or trying a new board type.",
+          "Daily (LKR 4,000/day): ideal for sunrise + sunset surfs without rushing back between tides.",
+          "Multi-day surf packages: daily coached surf lessons, daily 1h free sun bed, plus a king coconut & water.",
         ],
       },
       {
@@ -135,7 +135,7 @@ export const blogPosts: BlogPost[] = [
         paragraphs:
           [
             "The most common mistake holiday surfers make is renting a board that is too short and too thin. A smaller board looks nimble on the rack, but in the water it sinks lower, forces you to paddle harder and tips side to side the moment you push up.",
-            "Every extra foot of foam buys stability and earlier wave entry — which means more real standing seconds per session and faster improvement.",
+            "Every extra foot of foam buys stability and earlier wave entry — which means more real standing seconds in the water and faster improvement.",
           ],
       },
       {

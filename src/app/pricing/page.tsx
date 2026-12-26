@@ -15,7 +15,7 @@ import type { RentalPeriod } from "@/types/board";
 export const metadata = pageMetadata({
   title: "Surfboard Rental, Lesson & Package Prices Weligama (LKR)",
   description:
-    "Simple LKR pricing at Salty Waves Weligama: LKR 1,000/hour and LKR 4,000/day board rentals, surf lessons from LKR 6,000, and 3, 5 & 7-day surf packages.",
+    "Simple LKR pricing at Salty Waves Weligama: LKR 1,000/hour and LKR 4,000/day board rentals, surf lessons from LKR 6,000, and multi-day surf packages.",
   path: "/pricing/",
 });
 
@@ -27,7 +27,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Transparent rates"
         title="Rental, lesson & package prices"
-        intro="Simple, honest rates in Sri Lankan Rupees (LKR). Book hourly or daily surfboard rentals, join a coached surf lesson, or save with a 3, 5 or 7-day surf package."
+        intro="Simple, honest rates in Sri Lankan Rupees (LKR). Book hourly or daily surfboard rentals, join a surf lesson, or save with a multi-day surf package."
         crumbs={[{ name: "Pricing", path: "/pricing/" }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
@@ -122,7 +122,7 @@ export default function PricingPage() {
             <SectionHeading
               eyebrow="Surf lessons & packages"
               title="Coached lessons & multi-day packs"
-              intro="Learn with our instructor Dila in Weligama Bay — board, leash and rash vest included with every lesson."
+              intro="Coached surf lessons on Weligama Bay — board, leash and rash vest included with every lesson."
             />
             <ButtonLink href="/surf-lessons/" variant="secondary" size="sm">
               Full lesson details <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -170,7 +170,7 @@ export default function PricingPage() {
               <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
                 <Sparkles className="h-4 w-4 text-sunset" aria-hidden="true" /> Multi-day surf packages
               </p>
-              <h3 className="mt-2 text-2xl font-bold sm:text-3xl">3, 5 &amp; 7-Day Packages</h3>
+              <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Surf Packages</h3>
               <p className="mt-2 text-sm text-white/75">
                 Every package includes 1 surf lesson/day (board &amp; rash vest), 1 hour free sun bed every day of your
                 package, plus a complimentary king coconut &amp; water.
@@ -249,7 +249,7 @@ export default function PricingPage() {
 
       <CtaBand
         title="Ready to get an instant estimate?"
-        subtitle="Pick a board rental, surf lesson or 3, 5 or 7-day package in our quick 4-step form."
+        subtitle="Pick a board rental, surf lesson or surf package in our quick 4-step form."
       />
     </>
   );

@@ -44,12 +44,12 @@ export const faqs: Faq[] = [
   {
     category: "Collection & return",
     q: "What happens if I return the board late?",
-    a: "Please let us know on WhatsApp if you'd like extra time. Hourly rentals must finish by closing time (6:30 PM), and extended sessions are charged at our standard hourly or daily rate.",
+    a: "Please let us know on WhatsApp if you'd like extra time. Hourly rentals must finish by closing time (6:30 PM), and extended rentals are charged at our standard hourly or daily rate.",
   },
   {
     category: "Equipment",
     q: "What is included with a rental or lesson?",
-    a: "Every rental board comes with a leash (plus wax on hardboards). Surf lessons include your board, leash, rash vest and coaching. Multi-day packages (3, 5 or 7 days) also include 1 hour free sun bed every day of your package, plus a complimentary king coconut and water.",
+    a: "Every rental board comes with a leash (plus wax on hardboards). Surf lessons include your board, leash, rash vest and coaching. Multi-day surf packages also include 1 hour free sun bed every day of your package, plus a complimentary king coconut and water.",
   },
   {
     category: "Damage",
@@ -59,7 +59,7 @@ export const faqs: Faq[] = [
   {
     category: "Surf lessons",
     q: "What surf lessons and packages do you offer?",
-    a: "Our instructor Dila leads Beginner Lessons (1 hour, LKR 6,000), Group Lessons (1.5 hours, LKR 6,000), Intermediate Lessons (1.5 hours, LKR 6,000) and Private 1-to-1 Lessons (1.5 hours, LKR 7,000). We also offer 3-day (LKR 19,000), 5-day (LKR 30,000) and 7-day (LKR 43,000) surf packages.",
+    a: "We offer Beginner Lessons (1 hour, LKR 6,000), Group Lessons (1.5 hours, LKR 6,000), Intermediate Lessons (1.5 hours, LKR 6,000) and Private 1-to-1 Lessons (1.5 hours, LKR 7,000), plus 3-day (LKR 19,000), 5-day (LKR 30,000) and 7-day (LKR 43,000) multi-day surf packages.",
   },
   {
     category: "Surf lessons",

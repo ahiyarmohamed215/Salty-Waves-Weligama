@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Photo Gallery — Boards & Weligama Bay",
   description:
-    "Explore Weligama Bay waves, our rental surfboard rack and beach surf sessions. Optimised photo gallery with keyboard-accessible lightbox.",
+    "Explore Weligama Bay waves, our rental surfboard rack and surf lessons. Optimised photo gallery with keyboard-accessible lightbox.",
   path: "/gallery/",
 });
 
@@ -17,7 +17,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Gallery"
         title="Life on Weligama Beach"
-        intro="Real sunrise sessions, our surfboard racks right on the sand, beach cabanas overlooking Taprobane Island, and smiling surfers at Salty Waves Weligama. Tap any photo for a full-size view."
+        intro="Real sunrise surf lessons, our surfboard racks right on the sand, beach cabanas overlooking Taprobane Island, and smiling surfers at Salty Waves Weligama. Tap any photo for a full-size view."
         crumbs={[{ name: "Gallery", path: "/gallery/" }]}
       />
       <section className="py-16 sm:py-24">
@@ -27,7 +27,7 @@ export default function GalleryPage() {
       </section>
       <CtaBand
         title="Ready to get in the frame?"
-        subtitle="Reserve a board or request a beach surf session via quick WhatsApp or email enquiry."
+        subtitle="Book a surfboard rental or surf lesson via quick WhatsApp or email enquiry."
       />
     </>
   );

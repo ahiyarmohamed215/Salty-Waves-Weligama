@@ -33,7 +33,7 @@ export const reviews: Review[] = [
   {
     name: "Sample — Priya",
     origin: "India",
-    text: "My first ever surf session! The coach was patient and I stood up on my third wave. Can't wait to come back.",
+    text: "My first ever surf lesson! The coach was patient and I stood up on my third wave. Can't wait to come back.",
     rating: 5,
     source: "Direct",
     approved: false,

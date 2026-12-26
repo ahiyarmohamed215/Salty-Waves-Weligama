@@ -42,7 +42,7 @@ const clauses = [
   },
   {
     title: "8. Surf lessons & multi-day packages",
-    body: "Surf lessons are coached by our instructor Dila and include board, leash and rash vest. Multi-day packages (3, 5 or 7 days) include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary king coconut and water once per package. Participants should disclose any relevant medical conditions before entering the water.",
+    body: "Surf lessons include board, leash, rash vest and in-water coaching. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary king coconut and water once per package. Participants should disclose any relevant medical conditions before entering the water.",
   },
 ];
 

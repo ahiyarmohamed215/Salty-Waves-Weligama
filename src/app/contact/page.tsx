@@ -87,7 +87,7 @@ export default function ContactPage() {
               >
                 {business.email}
               </a>
-              <p className="mt-1 text-xs text-ink/55">Rental &amp; session enquiries</p>
+              <p className="mt-1 text-xs text-ink/55">Rental &amp; surf lesson enquiries</p>
             </ContactCard>
 
             <ContactCard icon={<MapPin className="h-6 w-6" aria-hidden="true" />} title="Find us">
