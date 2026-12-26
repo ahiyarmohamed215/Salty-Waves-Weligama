@@ -50,6 +50,7 @@ export function Header() {
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeMenuBtnRef = useRef<HTMLButtonElement>(null);
   const didMountRef = useRef(false);
 
   // Sync scrolled pill state before paint on route switches (Header runs before parent scroll effect)
@@ -88,6 +89,7 @@ export function Header() {
     const open = () => {
       if (dialogRef.current && !dialogRef.current.open) {
         dialogRef.current.showModal();
+        requestAnimationFrame(() => closeMenuBtnRef.current?.focus({ preventScroll: true }));
       }
     };
     window.addEventListener(OPEN_MENU_EVENT, open);
@@ -230,7 +232,10 @@ export function Header() {
           {/* Compact mobile menu button (also accessible from bottom app bar) */}
           <button
             type="button"
-            onClick={() => dialogRef.current?.showModal()}
+            onClick={() => {
+              dialogRef.current?.showModal();
+              requestAnimationFrame(() => closeMenuBtnRef.current?.focus({ preventScroll: true }));
+            }}
             className={cn(
               "btn-wave inline-flex h-10 w-10 items-center justify-center rounded-full lg:hidden",
               !scrolled
@@ -264,9 +269,9 @@ export function Header() {
           <Logo light />
           <form method="dialog">
             <button
+              ref={closeMenuBtnRef}
               className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
               aria-label="Close menu"
-              autoFocus
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

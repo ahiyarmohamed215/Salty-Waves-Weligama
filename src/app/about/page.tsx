@@ -1,4 +1,4 @@
-import { HeartHandshake, Leaf, ShieldCheck, Sparkles, UserRound, Waves } from "lucide-react";
+import { Clock, UserRound } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { TiltCard } from "@/components/ui/TiltCard";
@@ -18,22 +18,22 @@ export const metadata = pageMetadata({
 
 const values = [
   {
-    icon: ShieldCheck,
+    num: "01",
     title: "Cared-for equipment",
     text: "Every board is rinsed, checked for dings and paired with a solid leash before it goes back on the rack.",
   },
   {
-    icon: HeartHandshake,
+    num: "02",
     title: "Honest, clear LKR rates",
     text: "Flat hourly (LKR 1,000) and daily (LKR 4,000) board rentals, clear lesson rates and zero online booking fees.",
   },
   {
-    icon: Waves,
+    num: "03",
     title: "Matched to the bay",
     text: "Weligama is famous for mellow, sandy-bottom peaks. Our fleet and lessons are tailored to the waves right out front.",
   },
   {
-    icon: Leaf,
+    num: "04",
     title: "Respect for the ocean",
     text: "We encourage reef-safe sunscreen, keeping the sand clean and sharing the lineup politely with locals and visitors alike.",
   },
@@ -107,7 +107,7 @@ export default function AboutPage() {
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-sand px-5 py-4 text-sm">
               <span className="inline-flex items-center gap-2 font-bold text-ocean">
-                <Sparkles className="h-4 w-4 text-sunset" aria-hidden="true" /> {business.hours.display}
+                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> {business.hours.display}
               </span>
               <span className="text-xs font-semibold text-teal">Beach Road, Weligama</span>
             </div>
@@ -128,11 +128,9 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v) => (
               <TiltCard key={v.title} max={8} className="reveal rounded-[1.75rem]">
-                <div className="h-full rounded-[1.75rem] bg-white p-7 shadow-soft">
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-teal/12 text-teal">
-                    <v.icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 text-xl font-bold text-ocean">{v.title}</h3>
+                <div className="h-full rounded-[1.75rem] bg-white p-7 shadow-soft ring-1 ring-ocean/6">
+                  <span className="font-mono text-xs font-bold tracking-[0.18em] text-sunset">{v.num}</span>
+                  <h3 className="mt-4 text-xl font-bold text-ocean">{v.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink/70">{v.text}</p>
                 </div>
               </TiltCard>

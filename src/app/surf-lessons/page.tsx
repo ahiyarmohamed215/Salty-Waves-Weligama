@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Clock, Droplets, ShieldCheck, Sparkles, Sun, Umbrella, Users, Waves } from "lucide-react";
+import { ArrowRight, Check, Clock } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
@@ -22,21 +22,18 @@ const timeline = [
     step: "01",
     title: "Meet on the sand",
     time: "First 10–15 min",
-    icon: Sun,
     text: "Sign our quick beach safety agreement, get fitted with the right board, leash and rash vest, and cover Weligama Bay tide and safety basics.",
   },
   {
     step: "02",
     title: "Sand technique & stance",
     time: "Next 15 min",
-    icon: Users,
     text: "Dial in paddling posture, pop-up motion and safe falling on the sand — or review wave positioning and turns for intermediate surfers.",
   },
   {
     step: "03",
     title: "Coached water lesson",
     time: "Remaining lesson",
-    icon: Waves,
     text: "Head out into Weligama's warm sandy-bottom bay with hands-on coaching and tips between rides.",
   },
 ];
@@ -176,12 +173,12 @@ export default function SurfLessonsPage() {
               title="Stay longer & progress faster"
               intro="Pick a multi-day surf package with 1 coached surf lesson every day, daily free sun bed time, plus a fresh cool king coconut or water."
             />
-            <div className="flex flex-wrap gap-2 text-xs font-bold">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-teal-100">
-                <Umbrella className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> 1h free sun bed every day
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-teal-100">
+                1h free sun bed every day
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-teal-100">
-                <Droplets className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Free fresh cool king coconut or water
+              <span className="rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-teal-100">
+                Free fresh cool king coconut or water
               </span>
             </div>
           </div>
@@ -199,8 +196,8 @@ export default function SurfLessonsPage() {
                     }
                   >
                     {popular && (
-                      <span className="tilt-pop absolute -top-3.5 right-7 inline-flex items-center gap-1 rounded-full bg-sunset px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-soft">
-                        <Sparkles className="h-3 w-3" aria-hidden="true" /> Most popular
+                      <span className="tilt-pop absolute -top-3.5 right-7 rounded-full bg-sunset px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-soft">
+                        Most chosen
                       </span>
                     )}
                     <p
@@ -266,15 +263,14 @@ export default function SurfLessonsPage() {
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {timeline.map((item) => (
               <TiltCard key={item.step} max={8} className="reveal rounded-[2rem]">
-                <div className="flex h-full flex-col rounded-[2rem] bg-white p-7 shadow-soft">
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-teal to-ocean text-white shadow-soft">
-                      <item.icon className="h-6 w-6" aria-hidden="true" />
+                <div className="flex h-full flex-col rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ocean/6">
+                  <div className="flex items-baseline justify-between border-b border-ocean/10 pb-4">
+                    <span className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-sunset">
+                      {item.time}
                     </span>
-                    <span className="font-display text-4xl font-bold text-ocean/15">{item.step}</span>
+                    <span className="font-display text-3xl font-bold text-ocean/20">{item.step}</span>
                   </div>
-                  <p className="mt-5 text-xs font-bold uppercase tracking-wider text-sunset">{item.time}</p>
-                  <h3 className="mt-1 text-2xl font-bold text-ocean">{item.title}</h3>
+                  <h3 className="mt-5 text-2xl font-bold text-ocean">{item.title}</h3>
                   <p className="mt-2.5 leading-relaxed text-ink/75">{item.text}</p>
                 </div>
               </TiltCard>
@@ -283,9 +279,8 @@ export default function SurfLessonsPage() {
 
           <div className="mt-12 grid gap-6 rounded-3xl bg-white p-7 shadow-soft ring-1 ring-ocean/8 md:grid-cols-2 md:items-center md:p-9">
             <div>
-              <h3 className="flex items-center gap-2 text-2xl font-bold text-ocean">
-                <ShieldCheck className="h-6 w-6 text-teal" aria-hidden="true" /> What to bring
-              </h3>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal">Before you head out</p>
+              <h3 className="mt-1 text-2xl font-bold text-ocean">What to bring</h3>
               <ul className="mt-4 grid gap-2.5 text-sm text-ink/80 sm:grid-cols-2">
                 {[
                   "Swimwear & towel",

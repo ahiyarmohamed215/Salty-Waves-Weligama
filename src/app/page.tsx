@@ -5,18 +5,9 @@ import {
   Check,
   ChevronDown,
   Clock,
-  Droplets,
   MapPin,
   MessageCircle,
-  Package,
-  Sparkles,
-  Sunrise,
-  Sunset,
-  Umbrella,
-  Users,
   Waves,
-  HeartHandshake,
-  BadgeCheck,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
@@ -57,7 +48,6 @@ const services = [
     image: "/images/home/rental-rack.webp",
     alt: "Salty Waves wooden surfboard rack and rash vests under beach trees overlooking Taprobane Island at sunrise",
     imgPos: "object-[50%_74%]",
-    icon: Package,
   },
   {
     title: "Surf Lessons",
@@ -67,7 +57,6 @@ const services = [
     image: "/images/home/lesson-beach.webp",
     alt: "Surf instructor coaching four beginner surfers standing on teal and yellow softboards on Weligama Beach at sunrise",
     imgPos: "object-center",
-    icon: Users,
   },
   {
     title: "Surf Packages",
@@ -77,7 +66,6 @@ const services = [
     image: "/images/gallery/beach-sunrise-cabanas.webp",
     alt: "Turquoise beach cabanas and teal rental surfboards on Weligama Bay at pink sunrise",
     imgPos: "object-[50%_68%]",
-    icon: Sunrise,
   },
 ];
 
@@ -90,7 +78,6 @@ const beachExperiences = [
     alt: "Salty Waves surfboard rack overlooking Taprobane Island at pink sunrise",
     imgPos: "object-[50%_70%]",
     span: "lg:col-span-7",
-    icon: Sunrise,
   },
   {
     title: "Shaded Sun Beds",
@@ -100,7 +87,6 @@ const beachExperiences = [
     alt: "Turquoise shaded beach sun beds along Weligama Bay shoreline",
     imgPos: "object-[50%_68%]",
     span: "lg:col-span-5",
-    icon: Umbrella,
   },
   {
     title: "Cool King Coconut",
@@ -110,7 +96,6 @@ const beachExperiences = [
     alt: "Fresh orange Sri Lankan king coconuts hanging under coastal trees on Weligama Beach",
     imgPos: "object-center",
     span: "lg:col-span-5",
-    icon: Droplets,
   },
   {
     title: "Golden Sunset Chill",
@@ -120,15 +105,14 @@ const beachExperiences = [
     alt: "Smiling surfers relaxing with cold drinks overlooking Taprobane Island at sunset",
     imgPos: "object-center",
     span: "lg:col-span-7",
-    icon: Sunset,
   },
 ];
 
 const why = [
-  { icon: BadgeCheck, title: "Well-kept boards", text: "Boards are rinsed, checked and matched to your level on the beach." },
-  { icon: HeartHandshake, title: "Clear, fair prices", text: "Flat LKR 1,000/hr & LKR 4,000/day board rates and transparent lesson pricing." },
-  { icon: Umbrella, title: "Sun beds & king coconuts", text: "Chill in the shade with ice-cold king coconuts from sunrise to sunset." },
-  { icon: MessageCircle, title: "Friendly local crew", text: "Warm, welcoming local team right on Beach Road — message us anytime." },
+  { num: "01", title: "Well-kept boards", text: "Boards are rinsed, checked and matched to your level on the beach." },
+  { num: "02", title: "Clear, fair prices", text: "Flat LKR 1,000/hr & LKR 4,000/day board rates and transparent lesson pricing." },
+  { num: "03", title: "Sun beds & king coconuts", text: "Chill in the shade with ice-cold king coconuts from sunrise to sunset." },
+  { num: "04", title: "Friendly local crew", text: "Warm, welcoming local team right on Beach Road — message us anytime." },
 ];
 
 const periods: RentalPeriod[] = ["hourly", "daily"];
@@ -203,11 +187,8 @@ export default function HomePage() {
                       height={600}
                       className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 ${s.imgPos}`}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ocean/65 to-transparent" />
-                    <span className="tilt-pop absolute bottom-4 left-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-sunset shadow-soft">
-                      <s.icon className="h-6 w-6" aria-hidden="true" />
-                    </span>
-                    <span className="absolute right-4 top-4 font-display text-5xl font-bold text-white/40">
+                    <div className="absolute inset-0 bg-gradient-to-t from-ocean/55 to-transparent" />
+                    <span className="absolute right-4 top-4 font-display text-4xl font-bold text-white/45 sm:text-5xl">
                       0{i + 1}
                     </span>
                   </div>
@@ -457,10 +438,7 @@ export default function HomePage() {
                     {item.tag}
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-6">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sunset text-white shadow-soft sm:h-10 sm:w-10">
-                      <item.icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-2 font-display text-base font-bold leading-tight sm:mt-3 sm:text-xl lg:text-2xl">
+                    <h3 className="font-display text-base font-bold leading-tight sm:text-xl lg:text-2xl">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-[0.72rem] leading-snug text-white/85 sm:text-sm sm:leading-relaxed">
@@ -472,15 +450,14 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="reveal mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl bg-white p-6 shadow-soft ring-1 ring-ocean/8 sm:flex-row sm:items-center sm:px-8">
-            <div className="flex items-start gap-3.5">
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-sunset/12 text-sunset">
-                <Sparkles className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <p className="text-sm leading-relaxed text-ink/80 sm:text-base">
-                <strong className="text-ocean">Free sun bed &amp; king coconut perks:</strong> Every multi-day surf
-                package includes 1 hour of free sun bed time every day plus a fresh cool king coconut or water — or
-                drop by anytime from 6:30 AM to 6:30 PM.
+          <div className="reveal mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border border-ocean/10 bg-white p-6 shadow-soft sm:flex-row sm:items-center sm:px-8">
+            <div className="border-l-2 border-sunset pl-4">
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-teal">
+                Included with surf packages
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-ink/80 sm:text-base">
+                Every multi-day surf package includes <strong className="text-ocean">1 hour of free sun bed time every day</strong> plus a{" "}
+                <strong className="text-ocean">fresh cool king coconut or water</strong> — or drop by anytime from 6:30 AM to 6:30 PM.
               </p>
             </div>
             <ButtonLink href="/booking/?service=lesson&tab=package" size="sm" className="w-full shrink-0 sm:w-auto">
@@ -501,8 +478,8 @@ export default function HomePage() {
             <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 sm:gap-5">
               {why.map((w) => (
                 <div key={w.title} className="reveal card-hover rounded-3xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-sm hover:border-white/25 hover:bg-white/[0.09] sm:p-6">
-                  <w.icon className="h-6 w-6 text-sunset sm:h-7 sm:w-7" aria-hidden="true" />
-                  <h3 className="mt-3.5 text-lg font-bold sm:mt-4">{w.title}</h3>
+                  <span className="font-mono text-xs font-bold tracking-[0.18em] text-sunset">{w.num}</span>
+                  <h3 className="mt-3 text-lg font-bold">{w.title}</h3>
                   <p className="mt-1.5 text-sm text-white/70">{w.text}</p>
                 </div>
               ))}

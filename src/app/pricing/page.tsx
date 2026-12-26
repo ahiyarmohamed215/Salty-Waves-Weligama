@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calculator, Check, Droplets, Info, ShieldCheck, Sparkles, Umbrella, Waves } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
@@ -31,10 +31,10 @@ export default function PricingPage() {
         crumbs={[{ name: "Pricing", path: "/pricing/" }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
-              <Calculator className="h-4 w-4 text-sunset" aria-hidden="true" /> Flat board rental rates
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
+              Flat board rental rates
             </p>
-            <p className="mt-3 font-display text-2xl font-bold text-white">
+            <p className="mt-3 font-display text-2xl font-bold tabular-nums text-white">
               {formatLKR(RENTAL_RATES.hourly)} / hr <span className="text-white/45">·</span>{" "}
               <span className="text-sunset">{formatLKR(RENTAL_RATES.daily)} / day</span>
             </p>
@@ -103,12 +103,9 @@ export default function PricingPage() {
             })}
           </div>
 
-          <p className="mt-6 flex items-start gap-2 text-xs text-ink/65">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
-            <span>
-              Example: 2 boards × 2 hours × {formatLKR(RENTAL_RATES.hourly)} = {formatLKR(4000)}. All rates are
-              calculated straightforwardly as boards × duration × rate with zero hidden fees.
-            </span>
+          <p className="mt-6 text-xs text-ink/65">
+            Example: 2 boards × 2 hours × {formatLKR(RENTAL_RATES.hourly)} = {formatLKR(4000)}. All rates are
+            calculated straightforwardly as boards × duration × rate with zero hidden fees.
           </p>
         </Container>
       </section>
@@ -132,8 +129,8 @@ export default function PricingPage() {
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
             {/* Single lessons card */}
             <div className="rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ocean/8 sm:p-9">
-              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal">
-                <Waves className="h-4 w-4 text-sunset" aria-hidden="true" /> Single surf lessons
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">
+                Single surf lessons
               </p>
               <h3 className="mt-2 text-2xl font-bold text-ocean sm:text-3xl">Per-person lesson rates</h3>
               <ul className="mt-6 divide-y divide-ocean/10">
@@ -167,8 +164,8 @@ export default function PricingPage() {
 
             {/* Multi-day packages card */}
             <div className="rounded-[2rem] bg-ocean p-7 text-white shadow-lift sm:p-9">
-              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
-                <Sparkles className="h-4 w-4 text-sunset" aria-hidden="true" /> Multi-day surf packages
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
+                Multi-day surf packages
               </p>
               <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Surf Packages</h3>
               <p className="mt-2 text-sm text-white/75">
@@ -200,11 +197,11 @@ export default function PricingPage() {
                 ))}
               </ul>
               <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-teal-100">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
-                  <Umbrella className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Daily 1h free sun bed
+                <span className="rounded-full border border-white/15 bg-white/8 px-3 py-1">
+                  Daily 1h free sun bed
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
-                  <Droplets className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Free fresh cool king coconut or water
+                <span className="rounded-full border border-white/15 bg-white/8 px-3 py-1">
+                  Free fresh cool king coconut or water
                 </span>
               </div>
               <ButtonLink href="/booking/?service=lesson&tab=package" variant="primary" className="mt-6 w-full">
@@ -226,9 +223,9 @@ export default function PricingPage() {
             intro="Everything stays straightforward — sign our short beach agreement, collect your board and pay in person."
           />
           <ul className="mt-8 grid gap-4 md:grid-cols-2">
-            {rentalConditions.map((cond) => (
-              <li key={cond} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ocean/5">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+            {rentalConditions.map((cond, idx) => (
+              <li key={cond} className="flex items-start gap-3.5 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ocean/6">
+                <span className="mt-0.5 font-mono text-xs font-bold text-sunset">0{idx + 1}</span>
                 <span className="text-sm leading-relaxed text-ink/80">{cond}</span>
               </li>
             ))}
