@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  CalendarDays,
   Check,
   ChevronDown,
   Clock,
@@ -10,7 +9,6 @@ import {
   MapPin,
   MessageCircle,
   Package,
-  Send,
   Sparkles,
   Star,
   Sunrise,
@@ -30,7 +28,7 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { OceanPulse } from "@/components/ui/OceanPulse";
 import { PalmDecor } from "@/components/ui/PalmDecor";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { singleLessons, surfPackages } from "@/data/lessons";
+import { surfPackages } from "@/data/lessons";
 import { faqs } from "@/data/faqs";
 import { reviews } from "@/data/reviews";
 import { business } from "@/data/business";
@@ -81,29 +79,6 @@ const services = [
     alt: "Turquoise beach cabanas and teal rental surfboards on Weligama Bay at pink sunrise",
     imgPos: "object-[50%_68%]",
     icon: Sunrise,
-  },
-];
-
-const steps = [
-  {
-    icon: Waves,
-    title: "Choose rental or lesson",
-    text: "Pick surfboard rental (boards + hours or days), a surf lesson, or a multi-day surf package.",
-  },
-  {
-    icon: CalendarDays,
-    title: "Pick date & time",
-    text: "Choose your Sri Lanka start time and see your exact LKR total right away.",
-  },
-  {
-    icon: Send,
-    title: "Send your enquiry",
-    text: "By WhatsApp or email. We confirm availability and schedule manually.",
-  },
-  {
-    icon: Sparkles,
-    title: "Sign, collect & surf",
-    text: "Sign our quick agreement on the beach, get fitted with the right board and paddle out.",
   },
 ];
 
@@ -357,107 +332,6 @@ export default function HomePage() {
       </section>
 
       <WaveDivider bgClass="bg-ocean" fillClass="text-sand" midClass="text-teal-400/30" backClass="text-teal/40" />
-
-      {/* How it works */}
-      <section className="relative overflow-hidden bg-sand py-16 sm:py-24 lg:py-28">
-        <Container>
-          <SectionHeading center eyebrow="How it works" title="From enquiry to first wave in 4 steps" />
-          <ol className="relative mt-12 grid gap-5 sm:mt-16 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-            <div
-              aria-hidden="true"
-              className="absolute left-0 right-0 top-12 hidden h-0.5 bg-[repeating-linear-gradient(90deg,#33535A_0_10px,transparent_10px_20px)] opacity-35 lg:block"
-            />
-            {steps.map((s, i) => (
-              <li key={s.title} className="reveal relative">
-                <TiltCard max={10} className="h-full rounded-[1.75rem]">
-                  <div className="h-full rounded-[1.75rem] bg-white p-6 shadow-soft sm:p-7">
-                    <div className="tilt-pop relative inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-ocean text-white shadow-lift sm:h-16 sm:w-16">
-                      <s.icon className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
-                      <span className="absolute -right-2 -top-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-sunset text-xs font-bold">
-                        {i + 1}
-                      </span>
-                    </div>
-                    <h3 className="mt-5 text-xl font-bold text-ocean sm:mt-6">{s.title}</h3>
-                    <p className="mt-2 text-sm text-ink/70 sm:text-base">{s.text}</p>
-                  </div>
-                </TiltCard>
-              </li>
-            ))}
-          </ol>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink/60 sm:mt-10">
-            An enquiry is not an instant confirmed reservation — we check availability and confirm manually. No online payment required.
-          </p>
-        </Container>
-      </section>
-
-      <WaveDivider bgClass="bg-sand" fillClass="text-sand-50" midClass="text-teal/10" backClass="text-sand-200/70" />
-
-      {/* Surf lessons */}
-      <section className="py-16 sm:py-24 lg:py-28">
-        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div className="reveal reveal-left relative [perspective:1400px]">
-            <div className="relative overflow-hidden rounded-[2rem] shadow-lift transition-transform duration-700 hover:[transform:rotateY(2deg)_rotateX(1deg)] sm:rounded-[2.5rem] lg:[transform:rotateY(7deg)_rotateX(3deg)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/home/lesson-beach.webp"
-                alt="Surf instructor coaching four beginners on teal and yellow soft-top surfboards on Weligama sand at sunrise"
-                loading="eager"
-                width={1024}
-                height={576}
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
-            <div className="float-slow absolute bottom-3 right-3 rounded-2xl bg-white/95 p-3.5 shadow-lift backdrop-blur sm:-bottom-6 sm:-right-4 sm:rounded-3xl sm:p-5">
-              <p className="flex items-center gap-2 text-xs font-bold text-ocean sm:text-sm">
-                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> Daily lesson times
-              </p>
-              <p className="mt-0.5 text-[0.7rem] text-ink/65 sm:mt-1 sm:text-xs">Board, leash &amp; rash vest included</p>
-            </div>
-            <div aria-hidden="true" className="absolute -left-4 -top-4 -z-10 hidden h-36 w-36 rounded-[2rem] bg-sunset/20 sm:block" />
-          </div>
-
-          <div>
-            <SectionHeading
-              eyebrow="Surf lessons"
-              title="Your first wave starts on the sand"
-              intro="Weligama Bay's gentle, sandy-bottom waves make it one of Sri Lanka's best places to learn. Join a Beginner, Group, Intermediate or Private 1-to-1 lesson — or upgrade to a multi-day surf package."
-            />
-            <ul className="mt-7 space-y-3 sm:mt-8">
-              {singleLessons.map((l) => (
-                <li key={l.id} className="reveal">
-                  <Link
-                    href={`/booking/?service=lesson&session=${l.slug}`}
-                    className="btn-wave btn-wave-light group flex items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ocean/8 hover:shadow-lift sm:p-5"
-                  >
-                    <span className="min-w-0">
-                      <span className="block truncate font-display text-base font-bold text-ocean sm:text-lg">{l.name}</span>
-                      <span className="block text-xs text-ink/60 sm:text-sm">
-                        {l.groupSize} · {l.level}
-                      </span>
-                    </span>
-                    <span className="shrink-0 text-right">
-                      <span className="block font-display text-base font-bold text-sunset sm:text-lg">
-                        {formatLKR(l.pricePerPerson)}
-                      </span>
-                      <span className="text-[0.7rem] text-ink/55 sm:text-xs">per person</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/surf-lessons/" variant="secondary" className="w-full sm:w-auto">
-                All lessons &amp; packages <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href="/booking/?service=lesson&tab=package" variant="ghost" className="w-full border border-ocean/15 sm:w-auto">
-                View surf packages
-              </ButtonLink>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <WaveDivider bgClass="bg-sand-50" fillClass="text-sand" midClass="text-sand-200/70" backClass="text-teal/10" />
 
       {/* Full Weligama Beach Experience: Sunrise, Sun Beds, King Coconut & Sunset */}
       <section id="experience" className="scroll-mt-24 bg-sand py-16 sm:py-24 lg:py-28">
