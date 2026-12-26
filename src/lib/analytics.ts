@@ -10,6 +10,7 @@ type EventName =
   | "enquiry_email_failed"
   | "enquiry_whatsapp_opened"
   | "enquiry_copied"
+  | "enquiry_receipt_downloaded"
   | "board_request_click";
 
 declare global {

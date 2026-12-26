@@ -13,12 +13,12 @@ import {
   CheckCircle2,
   Clock,
   Copy,
+  Download,
   Droplets,
   Edit3,
   ExternalLink,
   Info,
   Loader2,
-  Mail,
   MessageCircle,
   Minus,
   Plus,
@@ -42,11 +42,12 @@ import {
 import { MAX_PARTICIPANTS, MAX_QUANTITY, periodConfig, RENTAL_RATES } from "@/data/pricing";
 import { business } from "@/data/business";
 import type { RentalPeriod } from "@/types/board";
-import type { ContactChannel, EnquiryService, LessonKind } from "@/types/booking";
+import type { EnquiryService, LessonKind } from "@/types/booking";
 import { durationLabel, formatLKR, lessonEstimate, rentalEstimate } from "@/lib/pricing";
 import { collectionSlots, expectedLessonEnd, expectedReturn, formatWall, nowInColombo, parseWall, toWall } from "@/lib/datetime";
 import { enquirySchema, STEP_FIELDS, type EnquiryFormValues } from "@/lib/validation";
 import { buildEnquiryMessage, generateReference } from "@/lib/enquiry";
+import { downloadEnquiryReceipt } from "@/lib/receipt";
 import { isEmailJsConfigured, sendEnquiryEmail, type EmailSendResult } from "@/lib/emailjs";
 import { whatsappLink } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
@@ -63,11 +64,6 @@ const STEPS: { id: Step; label: string; short: string; icon: typeof Waves }[] = 
 ];
 
 const PERIODS: RentalPeriod[] = ["hourly", "daily"];
-const CHANNELS: { value: ContactChannel; label: string; desc: string }[] = [
-  { value: "whatsapp", label: "WhatsApp", desc: "Fastest reply with your prefilled message." },
-  { value: "email", label: "Email", desc: "Direct email enquiry with reference number." },
-  { value: "both", label: "Both", desc: "Share email & WhatsApp — same reference." },
-];
 
 function tomorrowColombo(): string {
   const today = nowInColombo();
@@ -93,6 +89,7 @@ export function BookingWizard() {
   const [emailResult, setEmailResult] = useState<EmailSendResult | null>(null);
   const [whatsappOpened, setWhatsappOpened] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [receiptState, setReceiptState] = useState<"idle" | "saving" | "saved" | "failed">("idle");
 
   const {
     register,
@@ -169,7 +166,6 @@ export function BookingWizard() {
   const participants = values.participants ?? 1;
   const date = values.date ?? "";
   const time = values.time ?? "08:00";
-  const channel = values.channel ?? "whatsapp";
   const notes = values.notes ?? "";
 
   const selectedLesson = getLessonById(sessionId);
@@ -288,54 +284,33 @@ export function BookingWizard() {
     }
   }
 
-  async function handleSendEmail() {
+  async function handleConfirmBooking() {
     if (sending) return;
     const ok = await trigger(undefined, { shouldFocus: true });
     if (!ok) {
-      setAnnouncement("Some details need attention before sending.");
+      setAnnouncement("Some details need attention before booking.");
       return;
     }
     const ref = reference || generateReference();
     if (!reference) setReference(ref);
 
-    if (isEmailJsConfigured()) {
+    // Open confirmation popup immediately on click so guests see instant feedback & 1-click WhatsApp
+    openConfirmationPopup();
+    setAnnouncement("Booking request sent! Our team will contact you within a few hours to confirm.");
+
+    // Automatically send email enquiry in the background when EmailJS is configured
+    if (isEmailJsConfigured() && !emailResult?.ok) {
       setSending(true);
       setEmailResult(null);
       const result = await sendEnquiryEmail(getValues(), ref);
       setSending(false);
       setEmailResult(result);
-
       if (result.ok) {
         track("enquiry_email_sent", { service });
-        setAnnouncement("Booking enquiry sent! Our team will contact you within a few hours to confirm.");
-        openConfirmationPopup();
       } else {
         track("enquiry_email_failed", { service, reason: result.reason ?? "error" });
-        setAnnouncement("Email could not be sent. Your form details are kept so you can retry or use WhatsApp.");
       }
-      return;
     }
-
-    // When EmailJS keys aren't configured yet, still open the confirmation popup with 1-tap WhatsApp delivery
-    openConfirmationPopup();
-    setAnnouncement("Booking enquiry ready. Tap Open WhatsApp to send directly — we'll reply within a few hours.");
-  }
-
-  function handleWhatsAppClick() {
-    setWhatsappOpened(true);
-    track("enquiry_whatsapp_opened", { service });
-    setAnnouncement("WhatsApp opened with your enquiry message. Press Send inside WhatsApp to deliver it.");
-    // Also send email automatically in the background if EmailJS is configured and hasn't been sent yet
-    if (isEmailJsConfigured() && !emailResult?.ok && !sending) {
-      const ref = reference || generateReference();
-      if (!reference) setReference(ref);
-      setSending(true);
-      void sendEnquiryEmail(getValues(), ref).then((res) => {
-        setSending(false);
-        setEmailResult(res);
-      });
-    }
-    openConfirmationPopup();
   }
 
   async function handleCopy() {
@@ -365,6 +340,23 @@ export function BookingWizard() {
     setTimeout(() => setCopyState("idle"), 3500);
   }
 
+  async function handleDownloadReceipt() {
+    if (receiptState === "saving") return;
+    const ref = reference || generateReference();
+    if (!reference) setReference(ref);
+    setReceiptState("saving");
+    const ok = await downloadEnquiryReceipt(getValues(), ref);
+    if (ok) {
+      setReceiptState("saved");
+      track("enquiry_receipt_downloaded", { service });
+      setAnnouncement("Booking enquiry receipt downloaded.");
+    } else {
+      setReceiptState("failed");
+      setAnnouncement("Could not download the receipt image. You can still copy the text summary.");
+    }
+    setTimeout(() => setReceiptState("idle"), 3500);
+  }
+
   function startNewEnquiry() {
     reset({
       service: "rental",
@@ -387,11 +379,11 @@ export function BookingWizard() {
     setEmailResult(null);
     setWhatsappOpened(false);
     setCopyState("idle");
+    setReceiptState("idle");
     setStep(1);
     focusHeading(1);
   }
 
-  const emailConfigured = isEmailJsConfigured();
   const periodCfg = periodConfig[period];
   const visibleSessions = lessonTab === "package" ? surfPackages : singleLessons;
 
@@ -976,47 +968,10 @@ export function BookingWizard() {
                   )}
                 </div>
 
-                {/* Preferred channel */}
-                <fieldset>
-                  <legend className="mb-2 text-sm font-bold text-ocean">
-                    How should we send confirmation? <span className="text-sunset">*</span>
-                  </legend>
-                  <div className="grid gap-2.5 sm:grid-cols-3">
-                    {CHANNELS.map((c) => {
-                      const active = channel === c.value;
-                      return (
-                        <label
-                          key={c.value}
-                          className={cn(
-                            "cursor-pointer rounded-2xl border-2 p-3.5 transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal has-[:focus-visible]:ring-offset-2",
-                            active
-                              ? "border-teal bg-teal/8 text-ocean"
-                              : "border-ocean/10 bg-white hover:border-ocean/25",
-                          )}
-                        >
-                          <input
-                            type="radio"
-                            value={c.value}
-                            className="visually-hidden"
-                            {...register("channel")}
-                          />
-                          <span className="block font-display text-sm font-bold text-ocean">{c.label}</span>
-                          <span className="mt-0.5 block text-xs text-ink/60">{c.desc}</span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </fieldset>
-
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor={`${baseId}-wa`} className="mb-1.5 block text-sm font-bold text-ocean">
-                      WhatsApp number{" "}
-                      {channel === "whatsapp" || channel === "both" ? (
-                        <span className="text-sunset">*</span>
-                      ) : (
-                        <span className="font-normal text-ink/50">(optional)</span>
-                      )}
+                      WhatsApp number <span className="text-sunset">*</span>
                     </label>
                     <input
                       id={`${baseId}-wa`}
@@ -1041,12 +996,7 @@ export function BookingWizard() {
 
                   <div>
                     <label htmlFor={`${baseId}-email`} className="mb-1.5 block text-sm font-bold text-ocean">
-                      Email address{" "}
-                      {channel === "email" || channel === "both" ? (
-                        <span className="text-sunset">*</span>
-                      ) : (
-                        <span className="font-normal text-ink/50">(optional)</span>
-                      )}
+                      Email address <span className="font-normal text-ink/50">(optional)</span>
                     </label>
                     <input
                       id={`${baseId}-email`}
@@ -1153,8 +1103,8 @@ export function BookingWizard() {
                 Review &amp; send your enquiry
               </h2>
               <p className="mt-2 text-sm text-ink/70">
-                Check everything below, then send by WhatsApp, email, or both — both channels use the exact same
-                reference number so we don&apos;t double-book you.
+                Check your details below and tap <strong>Confirm &amp; Book Now</strong> — we&apos;ll receive your
+                enquiry automatically and give you a 1-click WhatsApp link for the fastest confirmation.
               </p>
 
               {/* Summary blocks with Edit links */}
@@ -1235,7 +1185,7 @@ export function BookingWizard() {
                 </div>
               </div>
 
-              {/* Delivery actions */}
+              {/* Single primary Booking action */}
               <div className="mt-7 space-y-3 rounded-3xl bg-ocean p-6 text-white">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="text-sm text-white/75">Estimated total (pay on the beach)</span>
@@ -1244,69 +1194,31 @@ export function BookingWizard() {
                   </span>
                 </div>
 
-                <div className="grid gap-3 pt-2 sm:grid-cols-2">
+                <div className="pt-2">
                   <button
                     type="button"
-                    onClick={handleSendEmail}
+                    onClick={handleConfirmBooking}
                     disabled={sending}
-                    className={buttonClass("primary", "md", "min-h-[3.25rem] w-full text-sm")}
+                    className={buttonClass("primary", "lg", "min-h-[3.5rem] w-full text-base")}
                   >
                     {sending ? (
                       <>
-                        <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />
-                        Sending enquiry…
-                      </>
-                    ) : emailResult?.ok ? (
-                      <>
-                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                        Enquiry sent — view status
+                        <Loader2 className="h-5 w-5 motion-safe:animate-spin" aria-hidden="true" />
+                        Sending booking request…
                       </>
                     ) : (
                       <>
-                        <Mail className="h-4 w-4" aria-hidden="true" />
-                        {emailResult && !emailResult.ok ? "Retry email enquiry" : "Send Booking Enquiry"}
+                        <Send className="h-5 w-5" aria-hidden="true" />
+                        Confirm &amp; Book Now
                       </>
                     )}
                   </button>
-
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleWhatsAppClick}
-                    className={buttonClass("whatsapp", "md", "min-h-[3.25rem] w-full text-sm")}
-                  >
-                    <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                    Send on WhatsApp
-                    <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
-                  </a>
                 </div>
 
-                <p className="text-xs leading-relaxed text-white/75">
-                  Send by email, WhatsApp, or both — our team will reply within a few hours to confirm your booking.
-                  {!emailConfigured && " (WhatsApp opens immediately with your full prefilled message.)"}
+                <p className="text-center text-xs leading-relaxed text-white/75">
+                  No online payment required. Your booking is sent automatically, with 1-click WhatsApp ready on the
+                  next screen.
                 </p>
-
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="btn-wave btn-wave-outline inline-flex min-h-[2.5rem] items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 text-xs font-bold text-white"
-                  >
-                    {copyState === "copied" ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-teal-200" aria-hidden="true" /> Copied enquiry summary
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" /> Copy summary text
-                      </>
-                    )}
-                  </button>
-                  {copyState === "failed" && (
-                    <span className="ml-3 text-xs text-amber-200">Select the message below to copy manually.</span>
-                  )}
-                </div>
               </div>
 
               {/* Honest delivery feedback banners */}
@@ -1350,8 +1262,32 @@ export function BookingWizard() {
                 </div>
               )}
 
-              {/* Exact message preview */}
-              <details className="mt-5 rounded-2xl bg-sand-50 ring-1 ring-ocean/10">
+              {/* Exact message preview + quick receipt download */}
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => void handleDownloadReceipt()}
+                  disabled={receiptState === "saving"}
+                  className="inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-full border border-ocean/15 bg-white px-4 text-xs font-bold text-ocean shadow-xs transition-colors hover:bg-sand disabled:opacity-60"
+                >
+                  {receiptState === "saving" ? (
+                    <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Download className="h-3.5 w-3.5 text-sunset" aria-hidden="true" />
+                  )}
+                  {receiptState === "saved" ? "Receipt saved!" : "Download receipt"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleCopy()}
+                  className="inline-flex min-h-[2.5rem] items-center gap-1.5 rounded-full border border-ocean/15 bg-sand-50 px-4 text-xs font-bold text-ocean transition-colors hover:bg-sand"
+                >
+                  <Copy className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                  {copyState === "copied" ? "Copied!" : "Copy summary"}
+                </button>
+              </div>
+
+              <details className="mt-3 rounded-2xl bg-sand-50 ring-1 ring-ocean/10">
                 <summary className="cursor-pointer px-4 py-3 text-xs font-bold uppercase tracking-wider text-ocean">
                   Preview exact message text
                 </summary>
@@ -1525,11 +1461,11 @@ export function BookingWizard() {
             <div className="flex justify-between gap-2 border-t border-ocean/8 py-1">
               <span>Status:</span>
               <strong className="text-teal">
-                {emailResult?.ok
-                  ? "Email sent · Confirmation within hours"
-                  : whatsappOpened
-                    ? "WhatsApp opened · Confirmation within hours"
-                    : "Tap WhatsApp below to send instantly"}
+                {sending
+                  ? "Sending email…"
+                  : emailResult?.ok
+                    ? "Email sent · We'll confirm within hours"
+                    : "Ready · Open WhatsApp below for fastest reply"}
               </strong>
             </div>
           </div>
@@ -1553,24 +1489,38 @@ export function BookingWizard() {
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
-                onClick={handleCopy}
-                className="inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-full border border-ocean/15 bg-sand-50 px-3 text-xs font-bold text-ocean hover:bg-sand"
+                onClick={() => void handleDownloadReceipt()}
+                disabled={receiptState === "saving"}
+                className="inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-full border border-ocean/20 bg-sand-50 px-3 text-xs font-bold text-ocean transition-colors hover:bg-sand disabled:opacity-60"
               >
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                {copyState === "copied" ? "Copied!" : "Copy text"}
+                {receiptState === "saving" ? (
+                  <Loader2 className="h-3.5 w-3.5 motion-safe:animate-spin" aria-hidden="true" />
+                ) : (
+                  <Download className="h-3.5 w-3.5 text-sunset" aria-hidden="true" />
+                )}
+                {receiptState === "saved" ? "Saved!" : "Download receipt"}
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  confirmDialogRef.current?.close();
-                  startNewEnquiry();
-                }}
-                className="inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-full border border-ocean/15 bg-white px-3 text-xs font-bold text-ocean hover:bg-sand-50"
+                onClick={handleCopy}
+                className="inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-full border border-ocean/15 bg-white px-3 text-xs font-bold text-ocean transition-colors hover:bg-sand-50"
               >
-                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                New enquiry
+                <Copy className="h-3.5 w-3.5 text-teal" aria-hidden="true" />
+                {copyState === "copied" ? "Copied!" : "Copy text"}
               </button>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                confirmDialogRef.current?.close();
+                startNewEnquiry();
+              }}
+              className="inline-flex min-h-[2.4rem] w-full items-center justify-center gap-1.5 rounded-full text-xs font-semibold text-ink/65 transition-colors hover:text-ocean"
+            >
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              Start a new booking enquiry
+            </button>
           </div>
         </div>
       </dialog>
