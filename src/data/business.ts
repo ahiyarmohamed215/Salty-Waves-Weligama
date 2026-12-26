@@ -21,10 +21,9 @@ export const business = {
     country: "LK",
     countryName: "Sri Lanka",
   },
-  geo: { lat: 5.9728, lng: 80.4295 },
+  geo: { lat: 5.971985, lng: 80.4296625 },
   mapsUrl: "https://maps.app.goo.gl/U84nDUgeU7HQnKqA8?g_st=iwb",
-  mapsEmbed:
-    "https://www.google.com/maps?q=Salty%20Waves%20Weligama%2C%20Weligama%2C%20Sri%20Lanka&z=16&output=embed",
+  mapsEmbed: "https://maps.google.com/maps?cid=8389226341575309402&z=17&output=embed",
   // Owner-confirmed daily hours (Asia/Colombo)
   hours: {
     open: "06:30",
