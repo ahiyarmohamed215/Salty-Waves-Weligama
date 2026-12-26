@@ -75,14 +75,9 @@ export function Footer() {
                 </li>
                 <li className="flex gap-2.5">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
-                  <div className="space-y-0.5">
-                    <a href={whatsappLink(defaultWhatsappMessage)} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
-                      {business.phoneDisplay} <span className="text-xs text-white/45">(WhatsApp)</span>
-                    </a>
-                    <a href={business.secondaryPhoneHref} className="block hover:text-white">
-                      {business.secondaryPhoneDisplay}
-                    </a>
-                  </div>
+                  <a href={whatsappLink(defaultWhatsappMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                    {business.phoneDisplay}
+                  </a>
                 </li>
                 <li className="flex gap-2.5">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />

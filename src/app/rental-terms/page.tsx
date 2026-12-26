@@ -75,7 +75,7 @@ export default function RentalTermsPage() {
                 <ClipboardCheck className="h-4 w-4 text-sunset" aria-hidden="true" /> Signed on the beach before surfing
               </p>
               <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
-                WhatsApp: {business.phoneDisplay} · Phone: {business.secondaryPhoneDisplay}
+                WhatsApp &amp; Phone: {business.phoneDisplay}
               </span>
             </div>
             <h2 className="mt-3 text-2xl font-bold sm:text-3xl">Salty Waves Surf School — Customer Agreement</h2>

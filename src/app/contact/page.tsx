@@ -78,10 +78,7 @@ export default function ContactPage() {
               <a href={business.phoneHref} className="font-semibold text-ocean underline-offset-4 hover:text-teal hover:underline">
                 {business.phoneDisplay}
               </a>
-              <a href={business.secondaryPhoneHref} className="mt-1 font-semibold text-ocean underline-offset-4 hover:text-teal hover:underline">
-                {business.secondaryPhoneDisplay}
-              </a>
-              <p className="mt-1 text-xs text-ink/55">WhatsApp &amp; direct calls daily</p>
+              <p className="mt-1 text-xs text-ink/55">Call or WhatsApp daily</p>
             </ContactCard>
 
             <ContactCard icon={<Mail className="h-6 w-6" aria-hidden="true" />} title="Email">

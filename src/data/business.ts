@@ -12,8 +12,6 @@ export const business = {
   whatsappNumber: "94741507736",
   phoneDisplay: "+94 74 150 7736",
   phoneHref: "tel:+94741507736",
-  secondaryPhoneDisplay: "+94 74 077 2834",
-  secondaryPhoneHref: "tel:+94740772834",
   email: "saltywavesweligama@gmail.com",
   address: {
     street: "Beach Road",
