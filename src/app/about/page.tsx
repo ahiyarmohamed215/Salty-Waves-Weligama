@@ -12,7 +12,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "About Salty Waves Weligama",
   description:
-    "Meet Tharushi, Achi, Dila and Sanji at Salty Waves Weligama — surfboard rentals, coached surf lessons and multi-day surf packages right on Weligama Bay, Sri Lanka.",
+    "Meet Achi, Tharushi, Sanji and Dila at Salty Waves Weligama — surfboard rentals, coached surf lessons and multi-day surf packages right on Weligama Bay, Sri Lanka.",
   path: "/about/",
 });
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our story"
         title="Boards, lessons & good vibes on Weligama Bay"
-        intro="Founded by Tharushi and Achi right on Beach Road — a laid-back Weligama Bay home for sunrise surfs, surf lessons, shaded sun beds, fresh cool king coconuts, and golden sunsets."
+        intro="Founded by Achi and Tharushi right on Beach Road — a laid-back Weligama Bay home for sunrise surfs, surf lessons, shaded sun beds, fresh cool king coconuts, and golden sunsets."
         crumbs={[{ name: "About", path: "/about/" }]}
         aside={
           <div className="overflow-hidden rounded-3xl border border-white/15 shadow-lift">
@@ -71,7 +71,7 @@ export default function AboutPage() {
             />
             <div className="reveal mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
               <p>
-                Founded by <strong>Tharushi</strong> and <strong>Achi</strong>, {business.name} focuses on what
+                Founded by <strong>Achi</strong> and <strong>Tharushi</strong>, {business.name} focuses on what
                 visiting surfers in Weligama actually need: well-cared-for boards at clear flat LKR rates, friendly
                 guidance on the sand, and supportive surf lessons for every level.
               </p>
@@ -149,7 +149,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="The crew"
             title="Meet the people on the beach"
-            intro="Say hi to Tharushi, Achi, Dila and Sanji when you walk down Beach Road — we're on the sand every day."
+            intro="Say hi to Achi, Tharushi, Sanji and Dila when you walk down Beach Road — we're on the sand every day."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {teamMembers.map((member) => (
