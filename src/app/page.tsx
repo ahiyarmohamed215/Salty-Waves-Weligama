@@ -51,9 +51,9 @@ export const metadata: Metadata = {
 const services = [
   {
     title: "Surfboard Rentals",
-    text: "Flat LKR 1,000/hour or LKR 4,000/day per board. Just tell us how many boards and hours/days — our crew fits you on the beach.",
+    text: "Hourly or daily board hire with leash included — matched to your level on the sand.",
     href: "/booking/?service=rental",
-    cta: "Book a board rental",
+    cta: "Book a board",
     image: "/images/home/rental-rack.webp",
     alt: "Salty Waves wooden surfboard rack and rash vests under beach trees overlooking Taprobane Island at sunrise",
     imgPos: "object-[50%_74%]",
@@ -61,9 +61,9 @@ const services = [
   },
   {
     title: "Surf Lessons",
-    text: "Beginner (1h), Group, Intermediate and Private 1-to-1 (1.5h) lessons in Weligama Bay — board, leash and rash vest included.",
+    text: "Beginner, group, intermediate, and private 1-to-1 coaching with all gear included.",
     href: "/surf-lessons/",
-    cta: "See lessons",
+    cta: "View lessons",
     image: "/images/home/lesson-beach.webp",
     alt: "Surf instructor coaching four beginner surfers standing on teal and yellow softboards on Weligama Beach at sunrise",
     imgPos: "object-center",
@@ -71,7 +71,7 @@ const services = [
   },
   {
     title: "Surf Packages",
-    text: "Multi-day packages with daily surf lessons, 1 hour free sun bed every day, and a complimentary king coconut & water.",
+    text: "Daily surf lessons with free sun bed time, fresh king coconut, and water.",
     href: "/surf-lessons/#packages",
     cta: "View packages",
     image: "/images/gallery/beach-sunrise-cabanas.webp",
@@ -163,7 +163,7 @@ export default function HomePage() {
                   Everything you need to <span className="text-teal">surf Weligama</span>
                 </>
               }
-              intro="Whether you're a first-timer booking a lesson or an experienced surfer grabbing a board for a few hours or days, we'll get you in the water fast."
+              intro="Boards, lessons, and multi-day packages — right on Weligama Beach."
             />
             <ButtonLink href="/booking/" variant="secondary" className="w-full sm:w-auto lg:self-auto">
               Book now <ArrowRight className="h-4 w-4" aria-hidden="true" />
