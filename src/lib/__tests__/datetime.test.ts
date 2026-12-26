@@ -55,9 +55,9 @@ describe("Asia/Colombo datetime utilities", () => {
     expect(withinOpeningHours(late!.time)).toBe(false);
   });
 
-  it("generates 30-min collection slots from opening to closing - 1h", () => {
+  it("generates 30-min booking slots from opening to closing", () => {
     const slots = collectionSlots();
     expect(slots[0]).toBe("06:30");
-    expect(slots[slots.length - 1]).toBe("17:30");
+    expect(slots[slots.length - 1]).toBe("18:30");
   });
 });

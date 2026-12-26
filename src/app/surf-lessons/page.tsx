@@ -145,19 +145,7 @@ export default function SurfLessonsPage() {
                       }
                     >
                       <Clock className="h-3.5 w-3.5 text-sunset" aria-hidden="true" />
-                      <span>Typical start times:</span>
-                      {session.startTimes.map((t) => (
-                        <span
-                          key={t}
-                          className={
-                            featured
-                              ? "rounded-full bg-white/12 px-2.5 py-0.5 font-semibold text-white"
-                              : "rounded-full bg-sand px-2.5 py-0.5 font-semibold text-ocean"
-                          }
-                        >
-                          {t}
-                        </span>
-                      ))}
+                      <span>Book any time · 6:30 AM – 6:30 PM daily</span>
                     </div>
 
                     <ButtonLink

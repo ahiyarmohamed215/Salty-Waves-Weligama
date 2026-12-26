@@ -102,10 +102,10 @@ export function minutesOf(time: string): number {
   return h * 60 + m;
 }
 
-/** Collection slots between opening and (closing - 1h), every 30 minutes. */
+/** Booking time slots from opening to closing, every 30 minutes. */
 export function collectionSlots(open = business.hours.open, close = business.hours.close): string[] {
   const out: string[] = [];
-  for (let m = minutesOf(open); m <= minutesOf(close) - 60; m += 30) {
+  for (let m = minutesOf(open); m <= minutesOf(close); m += 30) {
     out.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
   }
   return out;

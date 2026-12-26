@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { getLessonById, lessons } from "@/data/lessons";
+import { lessons } from "@/data/lessons";
 import { MAX_PARTICIPANTS, MAX_QUANTITY, periodConfig } from "@/data/pricing";
 import { business } from "@/data/business";
-import { addHours, expectedReturn, isPast, parseWall, withinOpeningHours } from "@/lib/datetime";
+import { expectedReturn, isPast, parseWall, withinOpeningHours } from "@/lib/datetime";
 
 const validLessonIds = new Set<string>(lessons.map((l) => l.id));
 
@@ -91,18 +91,6 @@ export function createEnquirySchema(getNow: () => Date = () => new Date()) {
               path: ["time"],
               message: `Hourly rentals must finish by closing time (${business.hours.close} Sri Lanka time)`,
             });
-          }
-        } else if (data.service === "lesson" && data.sessionId) {
-          const session = getLessonById(data.sessionId);
-          if (session) {
-            const ret = addHours(data.date, data.time, session.durationHours);
-            if (!ret || ret.date !== data.date || !withinOpeningHours(ret.time)) {
-              ctx.addIssue({
-                code: "custom",
-                path: ["time"],
-                message: `This lesson must finish by closing time (${business.hours.close} Sri Lanka time)`,
-              });
-            }
           }
         }
       }

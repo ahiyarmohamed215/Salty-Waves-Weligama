@@ -10,7 +10,6 @@ import {
   MessageCircle,
   Package,
   Sparkles,
-  Star,
   Sunrise,
   Sunset,
   Umbrella,
@@ -21,8 +20,9 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { HomeHero } from "@/components/home/HomeHero";
-import { Container, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
+import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
+import { ElfsightReviews } from "@/components/reviews/ElfsightReviews";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { OceanPulse } from "@/components/ui/OceanPulse";
@@ -30,7 +30,6 @@ import { PalmDecor } from "@/components/ui/PalmDecor";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { singleLessons, surfPackages } from "@/data/lessons";
 import { faqs } from "@/data/faqs";
-import { reviews } from "@/data/reviews";
 import { business } from "@/data/business";
 import { packageHighlights, periodConfig, RENTAL_RATES } from "@/data/pricing";
 import { formatLKR } from "@/lib/pricing";
@@ -544,52 +543,25 @@ export default function HomePage() {
 
       <WaveDivider bgClass="bg-ocean-950" fillClass="text-sand-50" midClass="text-teal/35" backClass="text-teal-400/20" />
 
-      {/* Reviews */}
+      {/* Reviews — Live Elfsight All-in-One Reviews (Google Maps + Tripadvisor) */}
       <section className="py-16 sm:py-24 lg:py-28">
         <Container>
           <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
-            <SectionHeading eyebrow="Reviews" title="Happy surfers, salty smiles" />
+            <SectionHeading
+              eyebrow="Reviews"
+              title="Happy surfers, salty smiles"
+              intro="Live verified reviews from Google Maps & Tripadvisor — or share your Weligama Bay surf story."
+            />
             <div className="flex flex-wrap gap-2.5 sm:gap-3">
               <ButtonLink href={business.social.google} external variant="light" size="sm">
-                Review us on Google
+                Review on Google <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </ButtonLink>
               <ButtonLink href={business.social.tripadvisor} external variant="light" size="sm">
-                Tripadvisor
+                Tripadvisor <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </ButtonLink>
             </div>
           </div>
-          <div className="mt-10 grid gap-6 sm:mt-12 md:grid-cols-3">
-            {reviews.map((r) => (
-              <figure
-                key={r.name}
-                className="reveal card-hover relative flex flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ocean/5 hover:shadow-lift sm:p-7"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex gap-0.5 text-sunset" role="img" aria-label={`${r.rating} out of 5 stars`}>
-                    {Array.from({ length: r.rating }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
-                    ))}
-                  </div>
-                  {!r.approved && <PlaceholderBadge label="Sample" />}
-                </div>
-                <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink/80 sm:mt-5 sm:text-lg">
-                  “{r.text}”
-                </blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 sm:mt-6">
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-teal to-ocean font-bold text-white sm:h-11 sm:w-11"
-                  >
-                    {r.name.replace("Sample — ", "")[0]}
-                  </span>
-                  <span>
-                    <span className="block font-bold text-ocean">{r.name}</span>
-                    <span className="text-xs text-ink/55 sm:text-sm">{r.origin}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <ElfsightReviews />
         </Container>
       </section>
 
@@ -646,7 +618,14 @@ export default function HomePage() {
                 <p className="text-sm text-ink/60">Times are Sri Lanka time</p>
               </div>
             </div>
-            <PlaceholderBadge className="mt-4" label="Exact GPS pin — owner to confirm" />
+            <a
+              href={business.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-teal hover:underline"
+            >
+              Open exact pin in Google Maps <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </Container>
       </section>
