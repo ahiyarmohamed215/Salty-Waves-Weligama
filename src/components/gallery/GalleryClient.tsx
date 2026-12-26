@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { m } from "motion/react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { galleryItems, type GalleryItem } from "@/data/gallery";
@@ -65,7 +66,8 @@ export function GalleryClient() {
   );
   const [eagerAll] = useState(() => typeof window !== "undefined" && galleryMountedOnce);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
   const touchStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -78,13 +80,18 @@ export function GalleryClient() {
     [cat],
   );
 
-  const openPhoto = (idx: number) => {
+  const openPhoto = (idx: number, triggerEl?: HTMLElement | null) => {
+    openerRef.current = triggerEl ?? (document.activeElement as HTMLElement | null);
     setActiveIndex(idx);
-    dialogRef.current?.showModal();
   };
 
-  const closeDialog = useCallback(() => {
-    dialogRef.current?.close();
+  const closeLightbox = useCallback(() => {
+    setActiveIndex(null);
+    const opener = openerRef.current;
+    openerRef.current = null;
+    if (opener) {
+      requestAnimationFrame(() => opener.focus({ preventScroll: true }));
+    }
   }, []);
 
   const prev = useCallback(() => {
@@ -95,50 +102,37 @@ export function GalleryClient() {
     setActiveIndex((cur) => (cur === null || visible.length === 0 ? null : (cur + 1) % visible.length));
   }, [visible.length]);
 
-  // Progressive light-dismiss click-outside fallback where closedby="any" is unsupported (Safari)
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
-    const isOutside = (e: PointerEvent) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-    };
-    let pressedOutside = false;
-    const onDown = (e: PointerEvent) => {
-      pressedOutside = isOutside(e);
-    };
-    const onUp = (e: PointerEvent) => {
-      if (pressedOutside && isOutside(e)) dialog.close();
-    };
-    dialog.addEventListener("pointerdown", onDown);
-    dialog.addEventListener("pointerup", onUp);
-    return () => {
-      dialog.removeEventListener("pointerdown", onDown);
-      dialog.removeEventListener("pointerup", onUp);
-    };
-  }, []);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const onClose = () => {
-      dialog.returnValue = "";
-      setActiveIndex(null);
-    };
-    dialog.addEventListener("close", onClose);
-    return () => dialog.removeEventListener("close", onClose);
-  }, []);
-
-  // Arrow-key navigation while modal is open (Esc is handled natively by <dialog>)
+  // Lock background page scroll cleanly without jumping scroll position, and bind Escape / Arrow keys
   useEffect(() => {
     if (activeIndex === null) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const raf = requestAnimationFrame(() => {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    });
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") prev();
-      else if (e.key === "ArrowRight") next();
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prev();
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        next();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex, prev, next]);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [activeIndex, closeLightbox, prev, next]);
 
   const current = activeIndex !== null ? visible[activeIndex] : null;
   const gridColsClass =
@@ -205,8 +199,8 @@ export function GalleryClient() {
             >
               <button
                 type="button"
-                onClick={() => openPhoto(idx)}
-                className={cn("relative block w-full overflow-hidden text-left", aspect)}
+                onClick={(e) => openPhoto(idx, e.currentTarget)}
+                className={cn("relative block w-full cursor-pointer overflow-hidden text-left", aspect)}
                 aria-label={`Open full view: ${item.caption}`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -258,81 +252,85 @@ export function GalleryClient() {
         })}
       </div>
 
-      {/* Native modal <dialog> lightbox with touch swipe support */}
-      <dialog
-        ref={dialogRef}
-        data-lenis-prevent
-        aria-labelledby={current ? "lightbox-caption" : undefined}
-        aria-label={current ? undefined : "Photo lightbox"}
-        {...({ closedby: "any" } as Record<string, string>)}
-        className="lightbox-dialog m-auto w-[min(64rem,94vw)] max-w-none overflow-hidden rounded-3xl bg-ocean-950 p-0 text-white shadow-lift"
-      >
-        {current && (
-          <div className="relative flex flex-col">
-            <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-teal-200">
-                {current.category} · {(activeIndex ?? 0) + 1} / {visible.length}
-              </p>
-              <button
-                type="button"
-                onClick={closeDialog}
-                autoFocus
-                aria-label="Close lightbox"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white/40"
+      {/* Portal full-screen lightbox rendered directly on document.body — zero scroll jump or section overlap */}
+      {current &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lightbox-caption"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) closeLightbox();
+            }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-ocean-950/90 p-3 backdrop-blur-md sm:p-6"
+          >
+            <div className="relative flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl bg-ocean-950 text-white shadow-lift ring-1 ring-white/15">
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 px-4 py-3 sm:px-5 sm:py-3.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-teal-200">
+                  {current.category} · {(activeIndex ?? 0) + 1} / {visible.length}
+                </p>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={closeLightbox}
+                  aria-label="Close lightbox"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/12 text-white transition-colors hover:bg-white/25"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div
+                className="relative flex min-h-0 flex-1 touch-pan-y items-center justify-center bg-black/55"
+                onTouchStart={(e) => {
+                  touchStartXRef.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  const startX = touchStartXRef.current;
+                  touchStartXRef.current = null;
+                  if (startX === null || visible.length <= 1) return;
+                  const endX = e.changedTouches[0]?.clientX ?? startX;
+                  const delta = endX - startX;
+                  if (delta > 45) prev();
+                  else if (delta < -45) next();
+                }}
               >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={current.src}
+                  alt={current.alt}
+                  className="max-h-[72dvh] w-auto max-w-full object-contain"
+                />
+                {visible.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={prev}
+                      aria-label="Previous photo"
+                      className="absolute left-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/85 text-white ring-1 ring-white/20 transition-colors hover:bg-sunset sm:left-3 sm:h-11 sm:w-11"
+                    >
+                      <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={next}
+                      aria-label="Next photo"
+                      className="absolute right-2.5 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/85 text-white ring-1 ring-white/20 transition-colors hover:bg-sunset sm:right-3 sm:h-11 sm:w-11"
+                    >
+                      <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                    </button>
+                  </>
+                )}
+              </div>
 
-            <div
-              className="relative flex max-h-[76dvh] touch-pan-y items-center justify-center bg-black/50"
-              onTouchStart={(e) => {
-                touchStartXRef.current = e.touches[0]?.clientX ?? null;
-              }}
-              onTouchEnd={(e) => {
-                const startX = touchStartXRef.current;
-                touchStartXRef.current = null;
-                if (startX === null || visible.length <= 1) return;
-                const endX = e.changedTouches[0]?.clientX ?? startX;
-                const delta = endX - startX;
-                if (delta > 45) prev();
-                else if (delta < -45) next();
-              }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={current.src}
-                alt={current.alt}
-                className="max-h-[76dvh] w-auto object-contain"
-              />
-              {visible.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={prev}
-                    aria-label="Previous photo"
-                    className="btn-wave btn-wave-primary absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/80 text-white"
-                  >
-                    <ChevronLeft className="h-6 w-6" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={next}
-                    aria-label="Next photo"
-                    className="btn-wave btn-wave-primary absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/80 text-white"
-                  >
-                    <ChevronRight className="h-6 w-6" aria-hidden="true" />
-                  </button>
-                </>
-              )}
+              <p id="lightbox-caption" className="px-5 py-3.5 text-sm font-medium text-white/90 sm:px-6 sm:py-4">
+                {current.caption}
+              </p>
             </div>
-
-            <h1 id="lightbox-caption" className="px-6 py-4 font-sans text-sm font-medium text-white/90">
-              {current.caption}
-            </h1>
-          </div>
+          </div>,
+          document.body,
         )}
-      </dialog>
     </div>
   );
 }
