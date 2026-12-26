@@ -30,13 +30,13 @@ export function Footer() {
             <Logo light size="lg" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">{business.description}</p>
             <div className="mt-6 flex gap-3">
-              {(["instagram", "facebook", "tripadvisor"] as const).map((k) => (
+              {(["instagram", "facebook", "tiktok", "tripadvisor"] as const).map((k) => (
                 <a
                   key={k}
                   href={business.social[k]}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Salty Waves on ${k[0].toUpperCase() + k.slice(1)}`}
+                  aria-label={`Salty Waves on ${k === "tiktok" ? "TikTok" : k[0].toUpperCase() + k.slice(1)}`}
                   className="btn-wave btn-wave-primary inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-sunset"
                 >
                   <SocialIcon name={k} className="h-5 w-5" />
@@ -75,9 +75,14 @@ export function Footer() {
                 </li>
                 <li className="flex gap-2.5">
                   <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
-                  <a href={whatsappLink(defaultWhatsappMessage)} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                    {business.phoneDisplay}
-                  </a>
+                  <div className="space-y-0.5">
+                    <a href={whatsappLink(defaultWhatsappMessage)} target="_blank" rel="noopener noreferrer" className="block hover:text-white">
+                      {business.phoneDisplay} <span className="text-xs text-white/45">(WhatsApp)</span>
+                    </a>
+                    <a href={business.secondaryPhoneHref} className="block hover:text-white">
+                      {business.secondaryPhoneDisplay}
+                    </a>
+                  </div>
                 </li>
                 <li className="flex gap-2.5">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
+import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { ButtonLink } from "@/components/ui/Button";
@@ -23,6 +23,7 @@ const address = `${business.address.street}, ${business.address.locality} ${busi
 const socials = [
   { name: "instagram" as const, label: "Instagram", href: business.social.instagram },
   { name: "facebook" as const, label: "Facebook", href: business.social.facebook },
+  { name: "tiktok" as const, label: "TikTok", href: business.social.tiktok },
   { name: "tripadvisor" as const, label: "Tripadvisor", href: business.social.tripadvisor },
 ];
 
@@ -77,7 +78,10 @@ export default function ContactPage() {
               <a href={business.phoneHref} className="font-semibold text-ocean underline-offset-4 hover:text-teal hover:underline">
                 {business.phoneDisplay}
               </a>
-              <p className="mt-1 text-xs text-ink/55">Call or WhatsApp daily</p>
+              <a href={business.secondaryPhoneHref} className="mt-1 font-semibold text-ocean underline-offset-4 hover:text-teal hover:underline">
+                {business.secondaryPhoneDisplay}
+              </a>
+              <p className="mt-1 text-xs text-ink/55">WhatsApp &amp; direct calls daily</p>
             </ContactCard>
 
             <ContactCard icon={<Mail className="h-6 w-6" aria-hidden="true" />} title="Email">
@@ -92,7 +96,14 @@ export default function ContactPage() {
 
             <ContactCard icon={<MapPin className="h-6 w-6" aria-hidden="true" />} title="Find us">
               <address className="not-italic leading-relaxed text-ink/75">{address}</address>
-              <PlaceholderBadge className="mt-2" label="Exact Maps pin to be confirmed" />
+              <a
+                href={business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1.5 text-xs font-bold text-teal hover:underline"
+              >
+                Open Google Maps pin →
+              </a>
             </ContactCard>
 
             <ContactCard icon={<Clock className="h-6 w-6" aria-hidden="true" />} title="Opening hours">
@@ -139,7 +150,6 @@ export default function ContactPage() {
                     </li>
                   ))}
                 </ul>
-                <PlaceholderBadge className="mt-3" label="Social profile links to be added" />
               </div>
             </div>
             <div className="reveal relative space-y-5">

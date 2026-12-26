@@ -1,48 +1,58 @@
+import { AlertTriangle, CheckCircle2, ClipboardCheck, ShieldAlert } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, PlaceholderBadge } from "@/components/ui/Primitives";
+import { Container } from "@/components/ui/Primitives";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { business } from "@/data/business";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Surfboard Rental & Lesson Terms & Agreement",
+  title: "Customer Agreement & Rental Terms — Salty Waves Weligama",
   description:
-    "Rental and surf lesson terms for Salty Waves Weligama covering enquiries, flat LKR pricing, on-site signed agreement, collection, damage and ocean safety.",
+    "Official Salty Waves Surf School customer agreement and rental/lesson terms covering pre-surf checks, fin/leash/board damage charges, responsibility and ocean safety.",
   path: "/rental-terms/",
 });
 
+const damageRates = [
+  { item: "Broken Fin (Red Fin)", charge: "LKR 5,000", note: "Rs. 5,000 per broken fin" },
+  { item: "Broken Leash", charge: "LKR 8,000", note: "Rs. 8,000 per broken leash" },
+  { item: "Small Board Damages", charge: "Fair repair cost", note: "Holes, cracks or dings in the board" },
+  { item: "Lost / Snapped Board", charge: "Up to USD $600", note: "New board replacement value" },
+];
+
+const agreementConditions = [
+  "If the customer breaks the fins, a fee of LKR 5,000 (Rs. 5,000 — Red Fin) applies.",
+  "If the customer breaks the leash, a fee of LKR 8,000 (Rs. 8,000) applies.",
+  "The customer is also responsible for small damages such as holes or dings in the board.",
+  "Salty Waves Surf School is not liable for any personal injury.",
+  "A new replacement surfboard can cost up to USD $600.",
+  "Please check the board and fins together with our crew before taking the board(s).",
+  "Once the board(s) have been removed from the surf school, they are the customer's responsibility.",
+];
+
 const clauses = [
   {
-    title: "1. Enquiry is not an instant confirmed booking",
-    body: "Submitting the website form or sending a WhatsApp message submits an enquiry only. Board availability, lesson times and scheduling are confirmed manually by Salty Waves.",
+    title: "1. Enquiry & Confirmation",
+    body: "Submitting the website booking form sends an enquiry to our team. We reply within a few hours via WhatsApp or email to confirm your booking.",
   },
   {
-    title: "2. Pricing & payment",
-    body: "Board rentals are LKR 1,000 per hour or LKR 4,000 per day per board. Surf lessons are LKR 6,000 per person for Beginner, Group and Intermediate lessons, and LKR 7,000 for Private 1-to-1 lessons. Multi-day surf packages are LKR 19,000 (3 days), LKR 30,000 (5 days) and LKR 43,000 (7 days). No online payment is collected — payment is settled in person on the beach.",
+    title: "2. Pricing & Payment",
+    body: "Board rentals are LKR 1,000 per hour or LKR 4,000 per day per board. Surf lessons are LKR 6,000 per person for Beginner, Group and Intermediate lessons, and LKR 7,000 for Private 1-to-1 lessons. Multi-day surf packages are LKR 19,000 (3 days), LKR 30,000 (5 days) and LKR 43,000 (7 days). No online payment is collected — payment is made in person at our beach spot.",
   },
   {
-    title: "3. Signed safety & rental agreement on-site",
-    body: "Before receiving a rental surfboard or starting any surf lesson or package, every guest must read and sign the Salty Waves on-site Rental & Lesson Agreement letter. The full verbatim agreement text will be published here once uploaded by the owners.",
+    title: "3. On-Site Customer Agreement & Identification",
+    body: "Before taking a rental board or starting a surf lesson, every guest completes and signs the Salty Waves Surf School Customer Agreement on the beach (recording Full Name, Country, Passport Number, Guest House, Contact Number, and rental/lesson details), countersigned by our staff.",
   },
   {
-    title: "4. Collection, return & late fees",
-    body: `Standard opening hours are ${business.hours.display} (${business.timezone}). Hourly rentals must be returned by the agreed finish time and before closing (${business.hours.close}). Please message us on WhatsApp ahead of time if you wish to extend — extended time is charged at our standard hourly or daily rate.`,
+    title: "4. Opening Hours & Returns",
+    body: `We are open ${business.hours.display} (${business.timezone}). You can book any time between opening and closing. Hourly rentals finish by closing time (${business.hours.close}). Please message us on WhatsApp (${business.phoneDisplay}) if you would like to extend your time.`,
   },
   {
-    title: "5. Care, damage & loss",
-    body: "Please rinse boards with fresh water after surfing, keep them out of harsh direct sunlight while parked on the sand, and inspect them with our crew before departure. Normal light wear is expected; dings, broken fins, snapped leashes, snapped boards or lost equipment are assessed fairly based on repair or replacement cost as detailed in our signed agreement.",
+    title: "5. Surf Lessons & Multi-Day Packages",
+    body: "Surf lessons include board, leash, rash vest and in-water coaching. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary fresh king coconut and water once per package. Please inform your instructor of any relevant medical conditions before entering the water.",
   },
   {
-    title: "6. Cancellations & weather",
-    body: "If your travel plans change or ocean conditions are unsuitable, let us know as early as possible on WhatsApp or email so we can reschedule your lesson or release the board for another surfer.",
-  },
-  {
-    title: "7. Safety & assumption of risk",
-    body: "Surfing carries inherent ocean risks including currents, tides, collision and marine life. Riders must be able to swim comfortably, choose conditions within their ability and always follow local surf etiquette. Never leave rented boards unattended on the beach.",
-  },
-  {
-    title: "8. Surf lessons & multi-day packages",
-    body: "Surf lessons include board, leash, rash vest and in-water coaching. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary king coconut and water once per package. Participants should disclose any relevant medical conditions before entering the water.",
+    title: "6. Cancellations & Weather",
+    body: "If your travel plans change or ocean conditions are unsuitable, let us know as early as possible on WhatsApp or email so we can reschedule your lesson or release your board.",
   },
 ];
 
@@ -50,24 +60,66 @@ export default function RentalTermsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Agreement & Terms"
-        title="Rental & Lesson Terms"
-        intro="Clear, fair guidelines for hiring surfboards and joining surf lessons in Weligama — plus our on-site agreement signed before you paddle out."
+        eyebrow="Customer Agreement & Terms"
+        title="Rental & Lesson Agreement"
+        intro="Every guest signs our official Salty Waves Surf School Customer Agreement on the beach before taking a board or starting a lesson."
         crumbs={[{ name: "Rental Terms", path: "/rental-terms/" }]}
-      >
-        <PlaceholderBadge
-          label="Full signed agreement wording — to be added once uploaded"
-          className="border-sunset/70 bg-sunset/20 text-white"
-        />
-      </PageHero>
+      />
 
       <section className="py-16 sm:py-24">
-        <Container className="max-w-4xl">
-          <div className="rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ocean/8 sm:p-12">
-            <p className="text-xs font-bold uppercase tracking-wider text-ink/55">
-              Salty Waves Weligama · Jurisdiction: Sri Lanka
+        <Container className="max-w-4xl space-y-10">
+          {/* Official Signed Agreement Summary Box */}
+          <div className="rounded-[2rem] bg-ocean p-7 text-white shadow-lift sm:p-11">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-200">
+                <ClipboardCheck className="h-4 w-4 text-sunset" aria-hidden="true" /> Signed on the beach before surfing
+              </p>
+              <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/85">
+                WhatsApp: {business.phoneDisplay} · Phone: {business.secondaryPhoneDisplay}
+              </span>
+            </div>
+            <h2 className="mt-3 text-2xl font-bold sm:text-3xl">Salty Waves Surf School — Customer Agreement</h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/75">
+              By signing this agreement at our beach hut (along with your Name, Country, Passport Number, Guest House and
+              Contact Number), the customer agrees to the following conditions:
             </p>
-            <div className="mt-8 space-y-7">
+
+            {/* Damage Rate Card */}
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              {damageRates.map((d) => (
+                <div key={d.item} className="rounded-2xl border border-white/12 bg-white/[0.07] p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-teal-200">{d.item}</p>
+                  <p className="mt-1 font-display text-2xl font-bold text-sunset">{d.charge}</p>
+                  <p className="mt-0.5 text-xs text-white/70">{d.note}</p>
+                </div>
+              ))}
+            </div>
+
+            <ul className="mt-6 space-y-2.5 border-t border-white/12 pt-6 text-sm text-white/90">
+              {agreementConditions.map((line) => (
+                <li key={line} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-6 flex items-start gap-3 rounded-2xl bg-sunset/20 p-4 text-xs leading-relaxed text-white/95 ring-1 ring-sunset/40">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
+              <p>
+                <strong>Pre-surf reminder:</strong> Always inspect your board, fins and leash with our crew before
+                heading into the water. Once a board leaves the surf school, it is the customer&apos;s responsibility.
+              </p>
+            </div>
+          </div>
+
+          {/* General Terms */}
+          <div className="rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ocean/8 sm:p-12">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-ink/55">
+              <ShieldAlert className="h-4 w-4 text-teal" aria-hidden="true" />
+              <span>Salty Waves Weligama · Jurisdiction: Sri Lanka</span>
+            </div>
+            <div className="mt-7 space-y-7">
               {clauses.map((c) => (
                 <section key={c.title}>
                   <h2 className="text-xl font-bold text-ocean sm:text-2xl">{c.title}</h2>

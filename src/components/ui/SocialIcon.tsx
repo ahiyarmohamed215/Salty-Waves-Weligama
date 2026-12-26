@@ -1,4 +1,10 @@
-export function SocialIcon({ name, className }: { name: "instagram" | "facebook" | "tripadvisor" | "whatsapp"; className?: string }) {
+export function SocialIcon({
+  name,
+  className,
+}: {
+  name: "instagram" | "facebook" | "tiktok" | "tripadvisor" | "whatsapp";
+  className?: string;
+}) {
   const common = { className, "aria-hidden": true as const, fill: "currentColor", viewBox: "0 0 24 24" };
   switch (name) {
     case "instagram":
@@ -11,6 +17,12 @@ export function SocialIcon({ name, className }: { name: "instagram" | "facebook"
       return (
         <svg {...common}>
           <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z" />
+        </svg>
+      );
+    case "tiktok":
+      return (
+        <svg {...common}>
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .594.046.88.13V9.4a6.33 6.33 0 0 0-.88-.06A6.34 6.34 0 0 0 3.15 15.7a6.34 6.34 0 0 0 10.86 4.43 6.28 6.28 0 0 0 1.81-4.45V8.7a8.28 8.28 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.13Z" />
         </svg>
       );
     case "tripadvisor":

@@ -34,7 +34,7 @@ export const faqs: Faq[] = [
   {
     category: "Payment",
     q: "Do I need to sign an agreement before surfing?",
-    a: "Yes — before we hand over a rental board or start a surf lesson, we ask every guest to sign our short safety and rental agreement on-site.",
+    a: "Yes — before we hand over a rental board or start a surf lesson, every guest completes and signs our Salty Waves Surf School Customer Agreement on the beach (with your name, country, passport number, guest house and contact number).",
   },
   {
     category: "Collection & return",
@@ -58,8 +58,8 @@ export const faqs: Faq[] = [
   },
   {
     category: "Damage",
-    q: "What if I damage the board?",
-    a: "Accidents happen. Small dings are assessed fairly on return; major damage or loss is handled according to the rental agreement you sign before paddling out.",
+    q: "What if I damage the board, fins or leash?",
+    a: "Please check the board and fins with our crew before heading out. Per our signed Customer Agreement, a broken fin (Red Fin) is LKR 5,000, a broken leash is LKR 8,000, small damages like holes/dings are charged fairly, and a new board replacement can cost up to USD $600.",
   },
   {
     category: "Surf lessons",

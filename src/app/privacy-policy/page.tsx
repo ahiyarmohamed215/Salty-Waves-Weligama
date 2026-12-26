@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, PlaceholderBadge } from "@/components/ui/Primitives";
+import { Container } from "@/components/ui/Primitives";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { business } from "@/data/business";
 import { pageMetadata } from "@/lib/seo";
@@ -57,18 +57,13 @@ export default function PrivacyPolicyPage() {
         title="Privacy Policy"
         intro="How we handle the contact details you share when enquiring about a surfboard rental or surf lesson."
         crumbs={[{ name: "Privacy Policy", path: "/privacy-policy/" }]}
-      >
-        <PlaceholderBadge
-          label="Draft — must be reviewed & approved by owner before publishing"
-          className="border-sunset/70 bg-sunset/20 text-white"
-        />
-      </PageHero>
+      />
 
       <section className="py-16 sm:py-24">
         <Container className="max-w-4xl">
           <div className="rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ocean/8 sm:p-12">
             <p className="text-xs font-bold uppercase tracking-wider text-ink/55">
-              Last updated: [Owner to insert approval date]
+              Last updated: December 2026 · Salty Waves Weligama
             </p>
             <div className="mt-8 space-y-8">
               {sections.map((s) => (

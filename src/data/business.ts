@@ -1,7 +1,5 @@
 /**
- * BUSINESS DETAILS — single source of truth.
- * Confirmed by owner: phone/WhatsApp (+94 74 150 7736), email, daily hours (06:30–18:30).
- * Still marked placeholder until confirmed: final domain, exact Maps pin, social links.
+ * BUSINESS DETAILS — single source of truth (owner-confirmed).
  */
 export const business = {
   name: "Salty Waves Weligama",
@@ -9,14 +7,14 @@ export const business = {
   tagline: "Good waves. Great boards.",
   description:
     "Surfboard rentals, surf lessons, shaded beach sun beds, and fresh cool king coconuts on Weligama Bay — enjoy sunrise surf to golden sunset chill with Salty Waves.",
-  // PLACEHOLDER — confirm final production domain (currently previewed at saltywaves.levosys.si)
   url: "https://www.saltywavesweligama.com",
-  // Owner-confirmed — international format without "+" for wa.me links
+  // Owner-confirmed WhatsApp (international format without "+" for wa.me links)
   whatsappNumber: "94741507736",
   phoneDisplay: "+94 74 150 7736",
   phoneHref: "tel:+94741507736",
+  secondaryPhoneDisplay: "+94 74 077 2834",
+  secondaryPhoneHref: "tel:+94740772834",
   email: "saltywavesweligama@gmail.com",
-  // Owner-confirmed address (update geo/mapsEmbed if owner shares an exact GPS pin)
   address: {
     street: "Beach Road",
     locality: "Weligama",
@@ -26,9 +24,9 @@ export const business = {
     countryName: "Sri Lanka",
   },
   geo: { lat: 5.9728, lng: 80.4295 },
-  mapsUrl: "https://maps.google.com/?q=Salty+Waves+Weligama,+Beach+Road,+Weligama,+Sri+Lanka",
+  mapsUrl: "https://maps.app.goo.gl/U84nDUgeU7HQnKqA8?g_st=iwb",
   mapsEmbed:
-    "https://www.google.com/maps?q=Beach%20Road%2C%20Weligama%2C%20Sri%20Lanka&z=15&output=embed",
+    "https://www.google.com/maps?q=Salty%20Waves%20Weligama%2C%20Weligama%2C%20Sri%20Lanka&z=16&output=embed",
   // Owner-confirmed daily hours (Asia/Colombo)
   hours: {
     open: "06:30",
@@ -39,16 +37,14 @@ export const business = {
   timezone: "Asia/Colombo",
   currency: "LKR",
   social: {
-    // PLACEHOLDER — add verified profile links once supplied
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    tripadvisor: "https://www.tripadvisor.com/",
-    google: "https://maps.google.com/?q=Weligama+Beach+Sri+Lanka",
+    instagram: "https://www.instagram.com/saltywavesweligama?gwpx=dHZvY3ExNDJibXd2",
+    facebook: "https://www.facebook.com/share/1Nc3tpjyuu/?mibextid=wwXIfr",
+    tiktok: "https://www.tiktok.com/@137saltywavesweligama?_r=1&_t=ZS-9CA653HMPxO",
+    tripadvisor:
+      "https://www.tripadvisor.co.uk/Attraction_Review-g612380-d34870959-Reviews-Salty_Waves_Weligama-Weligama_Matara_Southern_Province.html",
+    google: "https://maps.app.goo.gl/U84nDUgeU7HQnKqA8?g_st=iwb",
   },
 } as const;
 
-/**
- * Set to false once remaining placeholder items (board rates, lessons scope,
- * reviews, legal drafts, exact Maps pin & social links) are owner-approved.
- */
-export const SHOW_PLACEHOLDER_NOTICES = true;
+/** All core content, links, agreement terms and policies are owner-confirmed. */
+export const SHOW_PLACEHOLDER_NOTICES = false;
