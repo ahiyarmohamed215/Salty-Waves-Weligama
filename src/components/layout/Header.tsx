@@ -234,7 +234,7 @@ export function Header() {
             className={cn(
               "btn-wave inline-flex h-10 w-10 items-center justify-center rounded-full lg:hidden",
               !scrolled
-                ? "btn-wave-outline border border-white/25 bg-ocean-950/35 text-white backdrop-blur-md"
+                ? "btn-wave-outline border border-white/25 bg-ocean-950/65 text-white"
                 : "btn-wave-secondary bg-ocean text-white",
             )}
             aria-label="Open menu"

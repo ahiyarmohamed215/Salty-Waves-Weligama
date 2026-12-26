@@ -72,7 +72,7 @@ export function HeroBeachBackdrop() {
     <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden bg-ocean">
       <div
         ref={layerRef}
-        className="hero-kenburns absolute inset-0 will-change-transform lg:scale-[1.03]"
+        className="hero-kenburns absolute inset-0 lg:scale-[1.03] lg:will-change-transform"
       >
         {/* Mobile portrait backdrop (< 1024px): centered Salty Waves surfboard */}
         <span className="block h-full w-full bg-[url('/images/home/hero-mobile.webp')] bg-cover bg-[50%_54%] lg:hidden">
@@ -103,10 +103,10 @@ export function HeroBeachBackdrop() {
         </span>
       </div>
 
-      {/* Subtle warm coastal sea-spray sparkle motes */}
-      <span aria-hidden="true" className="spray-float absolute left-[18%] top-[54%] h-2 w-2 rounded-full bg-amber-100/45 blur-[1px]" />
-      <span aria-hidden="true" className="spray-float absolute left-[46%] top-[64%] h-1.5 w-1.5 rounded-full bg-teal-200/45 blur-[0.5px] [animation-delay:-2.4s]" />
-      <span aria-hidden="true" className="spray-float absolute left-[82%] top-[44%] h-2 w-2 rounded-full bg-amber-200/40 blur-[1px] [animation-delay:-4.6s]" />
+      {/* Subtle warm coastal sea-spray sparkle motes (desktop only to keep mobile hero crisp) */}
+      <span aria-hidden="true" className="spray-float hidden lg:block absolute left-[18%] top-[54%] h-2 w-2 rounded-full bg-amber-100/45 blur-[1px]" />
+      <span aria-hidden="true" className="spray-float hidden lg:block absolute left-[46%] top-[64%] h-1.5 w-1.5 rounded-full bg-teal-200/45 blur-[0.5px] [animation-delay:-2.4s]" />
+      <span aria-hidden="true" className="spray-float hidden lg:block absolute left-[82%] top-[44%] h-2 w-2 rounded-full bg-amber-200/40 blur-[1px] [animation-delay:-4.6s]" />
     </div>
   );
 }

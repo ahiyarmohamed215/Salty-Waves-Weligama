@@ -150,7 +150,7 @@ dialog::backdrop {
   }
 }
 .wave-bob {
-  @media (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
     animation: wave-bob 6s ease-in-out infinite;
   }
 }
@@ -221,19 +221,9 @@ dialog::backdrop {
   }
 }
 
-/* Gentle subtle breathing zoom for mobile/touch photographic hero */
+/* Keep mobile photographic hero completely rock-steady (no continuous scale jitter under labels/buttons) */
 .hero-kenburns {
-  @media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
-    animation: hero-breathe 22s ease-in-out infinite alternate;
-  }
-}
-@keyframes hero-breathe {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.06);
-  }
+  transform: none;
 }
 
 /* Gentle float for decorative 3D-ish elements */
@@ -329,16 +319,16 @@ dialog::backdrop {
     transform: scaleX(1);
   }
 
-  /* Snappy above-the-fold hero entrance on first visit to a page */
+  /* Snappy above-the-fold hero entrance on first visit (fill-mode: backwards releases compositor layer on finish) */
   .hero-rise {
-    animation: hero-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) * 0.45) both;
+    animation: hero-rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) * 0.45) backwards;
   }
   .hero-pop {
-    animation: hero-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) * 0.45) both;
+    animation: hero-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) * 0.45) backwards;
   }
   .hero-line-draw {
     transform-origin: left center;
-    animation: line-draw 0.44s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    animation: line-draw 0.44s cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
   }
 
   /* Never replay fade-from-0 hero animations on Back/Forward or already-visited routes */
@@ -592,67 +582,71 @@ dialog::backdrop {
   }
 }
 
-.btn-wave::before,
-.btn-wave::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 240%;
-  height: 155%;
-  z-index: -1;
-  pointer-events: none;
-  background-repeat: repeat-x;
-  background-size: 50% 100%;
-  background-position: 0 0;
-  transition: translate 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-}
+/* Liquid wave layers & hover lift run on hover-capable fine pointers only so touch buttons never stick or tremble */
+@media (hover: hover) and (pointer: fine) {
+  .btn-wave::before,
+  .btn-wave::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 240%;
+    height: 155%;
+    z-index: -1;
+    pointer-events: none;
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+    background-position: 0 0;
+    transition: translate 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
 
-/* Back foam crest (drifts right while hovering/focusing to avoid idle GPU layer bloat) */
-.btn-wave::before {
-  translate: 0 74%;
-  opacity: 0.8;
-  background-image: var(
-    --wave-back,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(255,255,255,0.24)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E")
-  );
-  @media (prefers-reduced-motion: no-preference) {
-    animation: wave-drift-rev 4.8s linear infinite paused;
+  /* Back foam crest (drifts right while hovering/focusing to avoid idle GPU layer bloat) */
+  .btn-wave::before {
+    translate: 0 74%;
+    opacity: 0.8;
+    background-image: var(
+      --wave-back,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='rgba(255,255,255,0.24)' d='M0 24c30-16 60 16 90 0s60-16 90 0 40 12 60 0v66H0Z'/%3E%3C/svg%3E")
+    );
+    @media (prefers-reduced-motion: no-preference) {
+      animation: wave-drift-rev 4.8s linear infinite paused;
+    }
+  }
+
+  /* Front liquid wave (drifts left while hovering/focusing) */
+  .btn-wave::after {
+    translate: 0 82%;
+    opacity: 0.96;
+    background-image: var(
+      --wave-front,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='%23A64F28' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E")
+    );
+    @media (prefers-reduced-motion: no-preference) {
+      animation: wave-drift 3.4s linear infinite paused;
+    }
+  }
+
+  .btn-wave:hover,
+  .btn-wave:focus-visible {
+    transform: translateY(-2px);
+  }
+  .btn-wave:hover::before,
+  .btn-wave:focus-visible::before {
+    translate: 0 6%;
+    animation-play-state: running;
+  }
+  .btn-wave:hover::after,
+  .btn-wave:focus-visible::after {
+    translate: 0 14%;
+    animation-play-state: running;
+  }
+  .btn-wave:active::after {
+    translate: 0 4%;
   }
 }
 
-/* Front liquid wave (drifts left while hovering/focusing) */
-.btn-wave::after {
-  translate: 0 82%;
-  opacity: 0.96;
-  background-image: var(
-    --wave-front,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 90' preserveAspectRatio='none'%3E%3Cpath fill='%23A64F28' d='M0 22c40 18 80-18 120 0s80 18 120 0v68H0Z'/%3E%3C/svg%3E")
-  );
-  @media (prefers-reduced-motion: no-preference) {
-    animation: wave-drift 3.4s linear infinite paused;
-  }
-}
-
-.btn-wave:hover,
-.btn-wave:focus-visible {
-  transform: translateY(-2px);
-}
-.btn-wave:hover::before,
-.btn-wave:focus-visible::before {
-  translate: 0 6%;
-  animation-play-state: running;
-}
-.btn-wave:hover::after,
-.btn-wave:focus-visible::after {
-  translate: 0 14%;
-  animation-play-state: running;
-}
 .btn-wave:active {
-  transform: translateY(0) scale(0.97);
-}
-.btn-wave:active::after {
-  translate: 0 4%;
+  transform: scale(0.98);
 }
 
 /* Colour variants for sea-wave layers */

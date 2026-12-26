@@ -16,7 +16,7 @@ const variants: Record<Variant, string> = {
   ghost: "btn-wave-ghost text-ocean",
   light: "btn-wave-light bg-white text-ocean shadow-soft hover:shadow-lift",
   "outline-light":
-    "btn-wave-outline border border-white/50 bg-ocean-950/20 text-white backdrop-blur-md hover:border-white/85",
+    "btn-wave-outline border border-white/50 bg-ocean-950/65 text-white hover:border-white/85 lg:bg-ocean-950/20 lg:backdrop-blur-md",
   whatsapp:
     "btn-wave-whatsapp bg-[#22C35E] text-white shadow-[0_12px_28px_-10px_rgb(23_143_69/0.62)] hover:shadow-[0_16px_36px_-10px_rgb(23_143_69/0.78)]",
 };

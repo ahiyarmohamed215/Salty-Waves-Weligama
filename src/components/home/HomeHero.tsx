@@ -12,7 +12,7 @@ const trust = [
   { icon: ShieldCheck, label: "Leash included" },
   { icon: Wallet, label: "Pay at collection" },
   { icon: MessageCircle, label: "Quick WhatsApp replies" },
-  { icon: Waves, label: "Lessons & multi-day packs" },
+  { icon: Waves, label: "Lessons & surf packages" },
 ];
 
 export function HomeHero() {
@@ -49,10 +49,10 @@ export function HomeHero() {
             style={{ "--d": "40ms" } as CSSProperties}
             className="hero-rise mb-3.5 flex flex-wrap items-center justify-center gap-2 sm:mb-5 lg:justify-start"
           >
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ocean-950/45 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/95 backdrop-blur-md sm:px-4 sm:py-1.5 sm:text-xs">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-ocean-950/75 px-3.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/95 sm:px-4 sm:py-1.5 sm:text-xs lg:bg-ocean-950/45 lg:backdrop-blur-md">
               <span aria-hidden="true" className="relative inline-flex h-2 w-2 shrink-0">
-                <span className="live-pulse-ring absolute inset-0 rounded-full bg-sunset" />
-                <span className="relative h-2 w-2 rounded-full bg-sunset shadow-[0_0_12px_#C96A3F]" />
+                <span className="live-pulse-ring hidden lg:block absolute inset-0 rounded-full bg-sunset" />
+                <span className="relative h-2 w-2 rounded-full bg-sunset shadow-[0_0_10px_#C96A3F]" />
               </span>
               Weligama Bay · Sri Lanka
             </p>
@@ -74,7 +74,7 @@ export function HomeHero() {
             style={{ "--d": "280ms" } as CSSProperties}
             className="hero-rise mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(9_11_13/0.58)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg"
           >
-            Surfboard rentals, coached surf lessons with Dila, and 3, 5 &amp; 7-day surf packages right on Beach Road in Weligama.
+            Surfboard rentals, surf lessons, and multi-day surf packages right on Beach Road in Weligama.
           </p>
 
           {/* Desktop CTAs & trust strip stay docked directly beneath the intro text */}
@@ -105,13 +105,13 @@ export function HomeHero() {
         <div className="mx-auto flex w-full max-w-md flex-col items-center gap-2.5 lg:hidden">
           <p
             style={{ "--d": "240ms" } as CSSProperties}
-            className="hero-rise inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-ocean-950/55 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md"
+            className="hero-rise inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-ocean-950/80 px-3.5 py-1 text-xs font-semibold text-white"
           >
             <span>Rentals from</span>
             <strong className="font-display text-sm font-bold text-amber-200">{formatLKR(RENTAL_RATES.hourly)}/hr</strong>
             <span className="text-white/75">· leash included</span>
           </p>
-          <div style={{ "--d": "330ms" } as CSSProperties} className="hero-rise grid w-full grid-cols-2 gap-2.5 pr-14 sm:pr-0">
+          <div style={{ "--d": "330ms" } as CSSProperties} className="hero-rise grid w-full grid-cols-2 gap-2.5 pr-16 sm:pr-0">
             <ButtonLink href="/booking/" size="md" className="w-full px-3.5 text-sm">
               Book Now <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </ButtonLink>
