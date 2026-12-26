@@ -30,11 +30,12 @@ describe("enquiry formatting & validation", () => {
   it("formats flat board rental enquiry and round-trips through WhatsApp URL encoding", () => {
     const ref = "SW-261215-K7Q2";
     const msg = buildEnquiryMessage(sampleRental, ref);
-    expect(msg).toContain("SALTY WAVES — RENTAL ENQUIRY");
-    expect(msg).toContain(`Reference: ${ref}`);
-    expect(msg).toContain("Rental: Surfboard Rental (Hourly) | Boards: 2");
-    expect(msg).toContain("Duration: 2 hours");
-    expect(msg).toContain("Estimated total: LKR 4,000");
+    expect(msg).toContain("*SALTY WAVES WELIGAMA*");
+    expect(msg).toContain(`Ref: \`${ref}\``);
+    expect(msg).toContain("• Type: Surfboard Rental (Hourly)");
+    expect(msg).toContain("• Boards: 2 boards");
+    expect(msg).toContain("• Duration: 2 hours");
+    expect(msg).toContain("*LKR 4,000*");
     expect(msg).toContain("Sri Lanka time");
     expect(msg).toContain("Awaiting confirmation");
 
@@ -52,32 +53,35 @@ describe("enquiry formatting & validation", () => {
       { ...sampleRental, period: "daily", duration: 3, quantity: 1 },
       "SW-261215-DAY3",
     );
-    expect(msg).toContain("Rental: Surfboard Rental (Daily) | Boards: 1");
-    expect(msg).toContain("Duration: 3 days");
-    expect(msg).toContain("Estimated total: LKR 12,000");
+    expect(msg).toContain("• Type: Surfboard Rental (Daily)");
+    expect(msg).toContain("• Boards: 1 board");
+    expect(msg).toContain("• Duration: 3 days");
+    expect(msg).toContain("*LKR 12,000*");
   });
 
-  it("formats single surf lesson enquiries", () => {
+  it("formats single surf lesson enquiries without lesson hour durations", () => {
     const msg = buildEnquiryMessage(
       { ...sampleRental, service: "lesson", sessionId: "LS-BEGIN", participants: 2, notes: "" },
       "SW-261215-ABCD",
     );
-    expect(msg).toContain("SALTY WAVES — SURF LESSON ENQUIRY");
-    expect(msg).toContain("Lesson: Beginner Lesson | Participants: 2");
+    expect(msg).toContain("• Type: Surf Lesson");
+    expect(msg).toContain("• Lesson: Beginner Lesson");
+    expect(msg).toContain("• Surfers: 2 surfers");
     expect(msg).not.toContain("1 hour");
-    expect(msg).toContain("Estimated total: LKR 12,000");
-    expect(msg).toContain("Special requests: None");
+    expect(msg).toContain("*LKR 12,000*");
+    expect(msg).toContain("• Notes: None");
   });
 
-  it("formats multi-day surf package enquiries", () => {
+  it("formats multi-day surf package enquiries with perks", () => {
     const msg = buildEnquiryMessage(
       { ...sampleRental, service: "lesson", sessionId: "PKG-3DAY", participants: 1, notes: "" },
       "SW-261215-PACK",
     );
-    expect(msg).toContain("SALTY WAVES — SURF PACKAGE ENQUIRY");
-    expect(msg).toContain("Package: 3-Day Surf Package | Participants: 1");
-    expect(msg).toContain("Duration: 3 days (1 lesson/day)");
-    expect(msg).toContain("Estimated total: LKR 19,000");
+    expect(msg).toContain("• Type: Multi-Day Surf Package");
+    expect(msg).toContain("• Package: 3-Day Surf Package");
+    expect(msg).toContain("• Duration: 3 days (1 lesson/day)");
+    expect(msg).toContain("fresh cool king coconut or water".toLowerCase().replace("fresh", "Fresh"));
+    expect(msg).toContain("*LKR 19,000*");
   });
 
   it("rejects past date, hourly return past closing, and missing terms", () => {

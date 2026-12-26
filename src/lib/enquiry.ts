@@ -62,37 +62,63 @@ export function describeSelection(data: EnquiryData) {
 }
 
 /**
- * Plain-text enquiry message reused verbatim for WhatsApp wa.me links,
- * clipboard copy and EmailJS body.
+ * Order-receipt style WhatsApp & clipboard enquiry message.
+ * Uses native WhatsApp formatting (*bold*, _italic_, `monospace`) so it reads
+ * cleanly like a booking confirmation receipt on both mobile and desktop.
  */
 export function buildEnquiryMessage(data: EnquiryData, reference: string): string {
   const s = describeSelection(data);
+  const session = data.service === "lesson" && data.sessionId ? getLessonById(data.sessionId) : undefined;
+  const isPackage = data.service === "lesson" && session?.kind === "package";
   const collection = formatWall({ date: data.date, time: data.time });
   const ret = formatWall(s.returnWall);
   const wa = data.whatsapp?.trim() || "Not provided";
   const em = data.email?.trim() || "Not provided";
   const notes = data.notes?.trim() || "None";
 
-  const scheduleLines =
+  const detailLines =
     data.service === "lesson"
       ? [
-          `Start: ${collection} Sri Lanka time`,
-          ...(s.durationText !== "Single lesson" ? [`Duration: ${s.durationText}`] : []),
+          `• Type: ${isPackage ? "Multi-Day Surf Package" : "Surf Lesson"}`,
+          `• ${isPackage ? "Package" : "Lesson"}: ${s.itemLabel}`,
+          `• Surfers: ${data.participants} ${data.participants === 1 ? "surfer" : "surfers"}`,
+          ...(isPackage
+            ? [
+                `• Duration: ${s.durationText}`,
+                `• Perks: 1 hr/day free sun bed · Fresh cool king coconut or water`,
+              ]
+            : [`• Includes: Board, leash & rash vest`]),
+          `• Start: ${collection} (Sri Lanka time)`,
         ]
       : [
-          `Collection: ${collection} Sri Lanka time`,
-          `Return: ${ret} | Duration: ${s.durationText}`,
+          `• Type: ${s.itemLabel}`,
+          `• Boards: ${data.quantity} ${data.quantity === 1 ? "board" : "boards"}`,
+          `• Duration: ${s.durationText}`,
+          `• Collection: ${collection} (Sri Lanka time)`,
+          `• Expected Return: ${ret}`,
         ];
 
   return [
-    s.heading,
-    `Reference: ${reference}`,
-    s.itemLine,
-    ...scheduleLines,
-    `Estimated total: ${s.estimateText}`,
-    `Customer: ${data.name.trim()} | WhatsApp: ${wa} | Email: ${em}`,
-    `Special requests: ${notes}`,
-    `Status: Awaiting confirmation. Please confirm availability and final price.`,
+    `*SALTY WAVES WELIGAMA*`,
+    `Booking Order Request`,
+    `────────────────────`,
+    `Ref: \`${reference}\``,
+    `Status: *Awaiting confirmation*`,
+    ``,
+    `*BOOKING DETAILS*`,
+    ...detailLines,
+    ``,
+    `*ESTIMATED TOTAL*`,
+    `• *${s.estimateText}* _(pay in person on the beach)_`,
+    ``,
+    `*GUEST DETAILS*`,
+    `• Name: ${data.name.trim()}`,
+    `• WhatsApp: ${wa}`,
+    `• Email: ${em}`,
+    `• Notes: ${notes}`,
+    ``,
+    `────────────────────`,
+    `Hi Salty Waves team! Please confirm availability & final schedule for this booking.`,
   ].join("\n");
 }
 
