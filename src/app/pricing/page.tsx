@@ -152,7 +152,7 @@ export default function PricingPage() {
                       </div>
                       <Link
                         href={`/booking/?service=lesson&session=${l.slug}`}
-                        className="btn-wave btn-wave-primary hidden rounded-full bg-sunset/15 px-3 py-1.5 text-xs font-bold text-sunset-600 transition-colors hover:bg-sunset hover:text-white sm:inline-flex"
+                        className="btn-wave btn-wave-primary inline-flex rounded-full bg-sunset/15 px-3 py-1.5 text-xs font-bold text-sunset-600 transition-colors hover:bg-sunset hover:text-white"
                       >
                         Book
                       </Link>
@@ -191,7 +191,7 @@ export default function PricingPage() {
                       </div>
                       <Link
                         href={`/booking/?service=lesson&session=${pkg.slug}`}
-                        className="btn-wave btn-wave-outline hidden rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-sunset hover:border-sunset sm:inline-flex"
+                        className="btn-wave btn-wave-outline inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:border-sunset hover:bg-sunset"
                       >
                         Book
                       </Link>
@@ -249,7 +249,7 @@ export default function PricingPage() {
 
       <CtaBand
         title="Ready to get an instant estimate?"
-        subtitle="Pick a board rental, surf lesson or surf package in our quick 4-step form."
+        subtitle="Pick a board rental, surf lesson or surf package in our quick 2-step booking form."
       />
     </>
   );

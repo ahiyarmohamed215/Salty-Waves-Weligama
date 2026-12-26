@@ -307,9 +307,24 @@ export default function HomePage() {
                   </span>
                   <span className="opacity-65"> / 3 days</span>
                 </p>
-                <ul className="mt-6 flex-1 space-y-3 text-sm sm:text-base">
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  {surfPackages.map((pkg) => (
+                    <Link
+                      key={pkg.id}
+                      href={`/booking/?service=lesson&session=${pkg.slug}`}
+                      className="rounded-xl border border-white/15 bg-white/8 px-2 py-2.5 text-center transition-colors hover:border-sunset hover:bg-sunset/20"
+                    >
+                      <span className="block text-[0.7rem] font-bold uppercase tracking-wider text-teal-200">
+                        {pkg.days} Days
+                      </span>
+                      <span className="mt-0.5 block font-display text-sm font-bold text-white">
+                        {formatLKR(pkg.pricePerPerson)}
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+                <ul className="mt-5 flex-1 space-y-2.5 text-sm sm:text-base">
                   {[
-                    "3 days LKR 19,000 · 5 days LKR 30,000 · 7 days LKR 43,000",
                     "1 coached surf lesson per day (board & rash vest)",
                     "1 hour free sun bed every day + free king coconut & water",
                   ].map((h) => (
@@ -319,7 +334,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <ButtonLink href="/booking/?service=lesson&tab=package" variant="light" className="mt-8 w-full">
+                <ButtonLink href="/booking/?service=lesson&tab=package" variant="light" className="mt-7 w-full">
                   Book a surf package
                 </ButtonLink>
               </div>

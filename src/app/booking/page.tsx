@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ShieldCheck } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/ui/Primitives";
@@ -8,7 +9,7 @@ import { business } from "@/data/business";
 export const metadata = pageMetadata({
   title: "Book a Surfboard Rental, Surf Lesson or Package",
   description:
-    "Send a quick 4-step enquiry for surfboard rentals (LKR 1,000/hr · LKR 4,000/day), surf lessons or multi-day surf packages in Weligama.",
+    "Quick 2-step booking for surfboard rentals (LKR 1,000/hr · LKR 4,000/day), surf lessons or multi-day surf packages in Weligama.",
   path: "/booking/",
 });
 
@@ -37,7 +38,9 @@ export default function BookingPage() {
 
       <section className="pb-28 pt-5 sm:py-16 lg:pb-20">
         <Container>
-          <BookingWizard />
+          <Suspense fallback={<div className="min-h-[28rem] rounded-3xl bg-white p-6 shadow-soft ring-1 ring-ocean/8" />}>
+            <BookingWizard />
+          </Suspense>
         </Container>
       </section>
     </>
