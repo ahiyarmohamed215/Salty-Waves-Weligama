@@ -28,7 +28,7 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { OceanPulse } from "@/components/ui/OceanPulse";
 import { PalmDecor } from "@/components/ui/PalmDecor";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { surfPackages } from "@/data/lessons";
+import { singleLessons, surfPackages } from "@/data/lessons";
 import { faqs } from "@/data/faqs";
 import { reviews } from "@/data/reviews";
 import { business } from "@/data/business";
@@ -86,37 +86,41 @@ const beachExperiences = [
   {
     title: "Sunrise Surf",
     tag: "From 6:30 AM",
-    text: "Glassy morning waves and pink skies across Weligama Bay before the breeze picks up.",
+    text: "Glassy dawn waves and pink skies across Weligama Bay.",
     image: "/images/gallery/beach-rack-sunrise.webp",
     alt: "Salty Waves surfboard rack overlooking Taprobane Island at pink sunrise",
     imgPos: "object-[50%_70%]",
+    span: "lg:col-span-7",
     icon: Sunrise,
   },
   {
     title: "Shaded Sun Beds",
     tag: "Beachfront",
-    text: "Stretch out on breezy sun beds right on the sand between surfs — steps from the water.",
+    text: "Breezy sun beds right on the sand, steps from the waves.",
     image: "/images/gallery/beach-sunrise-cabanas.webp",
     alt: "Turquoise shaded beach sun beds along Weligama Bay shoreline",
     imgPos: "object-[50%_68%]",
+    span: "lg:col-span-5",
     icon: Umbrella,
   },
   {
-    title: "Fresh Cool King Coconut",
-    tag: "Chilled thambili",
-    text: "Rehydrate under the beach trees with ice-cold, freshly cut Sri Lankan king coconut.",
+    title: "Cool King Coconut",
+    tag: "Fresh & chilled",
+    text: "Ice-cold Sri Lankan thambili right under the beach trees.",
     image: "/images/gallery/king-coconuts-beach.webp",
     alt: "Fresh orange Sri Lankan king coconuts hanging under coastal trees on Weligama Beach",
     imgPos: "object-center",
+    span: "lg:col-span-5",
     icon: Droplets,
   },
   {
     title: "Golden Sunset Chill",
     tag: "Until 6:30 PM",
-    text: "Catch warm golden-hour waves and unwind with Taprobane Island glowing at dusk.",
+    text: "Unwind after your last wave overlooking Taprobane Island.",
     image: "/images/gallery/post-surf-sunset-chill.webp",
     alt: "Smiling surfers relaxing with cold drinks overlooking Taprobane Island at sunset",
     imgPos: "object-center",
+    span: "lg:col-span-7",
     icon: Sunset,
   },
 ];
@@ -331,7 +335,74 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <WaveDivider bgClass="bg-ocean" fillClass="text-sand" midClass="text-teal-400/30" backClass="text-teal/40" />
+      <WaveDivider bgClass="bg-ocean" fillClass="text-sand-50" midClass="text-teal-400/30" backClass="text-teal/40" />
+
+      {/* Surf lessons */}
+      <section className="py-16 sm:py-24 lg:py-28">
+        <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="reveal reveal-left relative [perspective:1400px]">
+            <div className="relative overflow-hidden rounded-[2rem] shadow-lift transition-transform duration-700 hover:[transform:rotateY(2deg)_rotateX(1deg)] sm:rounded-[2.5rem] lg:[transform:rotateY(7deg)_rotateX(3deg)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/home/lesson-beach.webp"
+                alt="Surf instructor coaching four beginners on teal and yellow soft-top surfboards on Weligama sand at sunrise"
+                loading="eager"
+                width={1024}
+                height={576}
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+            <div className="float-slow absolute bottom-3 right-3 rounded-2xl bg-white/95 p-3.5 shadow-lift backdrop-blur sm:-bottom-6 sm:-right-4 sm:rounded-3xl sm:p-5">
+              <p className="flex items-center gap-2 text-xs font-bold text-ocean sm:text-sm">
+                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> Daily lesson times
+              </p>
+              <p className="mt-0.5 text-[0.7rem] text-ink/65 sm:mt-1 sm:text-xs">Board, leash &amp; rash vest included</p>
+            </div>
+            <div aria-hidden="true" className="absolute -left-4 -top-4 -z-10 hidden h-36 w-36 rounded-[2rem] bg-sunset/20 sm:block" />
+          </div>
+
+          <div>
+            <SectionHeading
+              eyebrow="Surf lessons"
+              title="Your first wave starts on the sand"
+              intro="Weligama Bay's gentle, sandy-bottom waves make it one of Sri Lanka's best places to learn. Join a Beginner, Group, Intermediate or Private 1-to-1 lesson — or upgrade to a multi-day surf package."
+            />
+            <ul className="mt-7 space-y-3 sm:mt-8">
+              {singleLessons.map((l) => (
+                <li key={l.id} className="reveal">
+                  <Link
+                    href={`/booking/?service=lesson&session=${l.slug}`}
+                    className="btn-wave btn-wave-light group flex items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ocean/8 hover:shadow-lift sm:p-5"
+                  >
+                    <span className="min-w-0">
+                      <span className="block truncate font-display text-base font-bold text-ocean sm:text-lg">{l.name}</span>
+                      <span className="block text-xs text-ink/60 sm:text-sm">
+                        {l.groupSize} · {l.level}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-right">
+                      <span className="block font-display text-base font-bold text-sunset sm:text-lg">
+                        {formatLKR(l.pricePerPerson)}
+                      </span>
+                      <span className="text-[0.7rem] text-ink/55 sm:text-xs">per person</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <ButtonLink href="/surf-lessons/" variant="secondary" className="w-full sm:w-auto">
+                All lessons &amp; packages <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink href="/booking/?service=lesson&tab=package" variant="ghost" className="w-full border border-ocean/15 sm:w-auto">
+                View surf packages
+              </ButtonLink>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <WaveDivider bgClass="bg-sand-50" fillClass="text-sand" midClass="text-sand-200/70" backClass="text-teal/10" />
 
       {/* Full Weligama Beach Experience: Sunrise, Sun Beds, King Coconut & Sunset */}
       <section id="experience" className="scroll-mt-24 bg-sand py-16 sm:py-24 lg:py-28">
@@ -351,31 +422,36 @@ export default function HomePage() {
             </ButtonLink>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-5 lg:grid-cols-12">
             {beachExperiences.map((item) => (
-              <TiltCard key={item.title} max={7} className="reveal rounded-[1.75rem]">
-                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-soft ring-1 ring-ocean/6 transition-shadow hover:shadow-lift">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      loading="eager"
-                      width={768}
-                      height={576}
-                      className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.imgPos}`}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ocean/60 via-transparent to-transparent" />
-                    <span className="absolute left-3.5 top-3.5 rounded-full bg-ocean-950/75 px-3 py-1 text-[0.7rem] font-bold uppercase tracking-wider text-white">
-                      {item.tag}
+              <TiltCard key={item.title} max={6} className={`reveal rounded-[1.5rem] sm:rounded-[2rem] ${item.span}`}>
+                <article className="group relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-ocean shadow-soft ring-1 ring-ocean/10 transition-shadow hover:shadow-lift sm:aspect-[4/3] sm:rounded-[2rem] lg:aspect-auto lg:h-[19rem]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="eager"
+                    width={768}
+                    height={576}
+                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${item.imgPos}`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ocean-950/92 via-ocean-950/35 to-ocean-950/15"
+                  />
+                  <span className="absolute left-2.5 top-2.5 rounded-full bg-ocean-950/75 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-wider text-white sm:left-4 sm:top-4 sm:px-3 sm:text-[0.7rem]">
+                    {item.tag}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-6">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-sunset text-white shadow-soft sm:h-10 sm:w-10">
+                      <item.icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                     </span>
-                    <span className="absolute bottom-3.5 left-3.5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-sunset shadow-soft">
-                      <item.icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h3 className="text-xl font-bold text-ocean">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/70">{item.text}</p>
+                    <h3 className="mt-2 font-display text-base font-bold leading-tight sm:mt-3 sm:text-xl lg:text-2xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-[0.72rem] leading-snug text-white/85 sm:text-sm sm:leading-relaxed">
+                      {item.text}
+                    </p>
                   </div>
                 </article>
               </TiltCard>

@@ -13,6 +13,52 @@ const CATS: Cat[] = ["All", "Our spot", "Boards & rack", "Surf lessons", "Happy 
 let lastGalleryCat: Cat = "All";
 let galleryMountedOnce = false;
 
+/**
+ * Computes responsive grid spans for a balanced editorial mosaic with zero orphan gaps
+ * on both 2-column mobile/tablet grids and 3-column desktop grids.
+ */
+function tileSpanClass(idx: number, total: number): { span: string; aspect: string; isFeature: boolean } {
+  if (total === 1) {
+    return {
+      span: "col-span-2 lg:col-span-3",
+      aspect: "aspect-[16/10] max-h-[32rem]",
+      isFeature: true,
+    };
+  }
+  if (total === 2 || total === 4) {
+    return {
+      span: "col-span-1",
+      aspect: "aspect-[4/5] sm:aspect-[4/3]",
+      isFeature: false,
+    };
+  }
+  if (total === 3) {
+    const isHero = idx === 0;
+    return {
+      span: isHero ? "col-span-2 lg:col-span-2" : "col-span-1",
+      aspect: isHero ? "aspect-[16/10] lg:aspect-auto lg:h-full" : "aspect-[4/5] lg:aspect-[4/5]",
+      isFeature: isHero,
+    };
+  }
+
+  // For 5+ photos (e.g. All = 14, Our spot = 5):
+  // Every 5th tile is a wide hero feature; if the last tile would orphan on a 2-col or 3-col row, widen it too.
+  const isHero = idx % 5 === 0;
+  const isTrailingWide = idx === total - 1 && total % 5 === 4;
+  if (isHero || isTrailingWide) {
+    return {
+      span: "col-span-2 lg:col-span-2",
+      aspect: "aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[22rem]",
+      isFeature: true,
+    };
+  }
+  return {
+    span: "col-span-1",
+    aspect: "aspect-[4/5] sm:aspect-[4/4] lg:aspect-auto lg:h-[22rem]",
+    isFeature: false,
+  };
+}
+
 export function GalleryClient() {
   const [cat, setCat] = useState<Cat>(() =>
     typeof window !== "undefined" && isReturningByPop("/gallery/") ? lastGalleryCat : "All",
@@ -20,6 +66,7 @@ export function GalleryClient() {
   const [eagerAll] = useState(() => typeof window !== "undefined" && galleryMountedOnce);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
     galleryMountedOnce = true;
@@ -94,6 +141,8 @@ export function GalleryClient() {
   }, [activeIndex, prev, next]);
 
   const current = activeIndex !== null ? visible[activeIndex] : null;
+  const gridColsClass =
+    visible.length === 2 || visible.length === 4 ? "grid-cols-2 lg:grid-cols-2" : "grid-cols-2 lg:grid-cols-3";
 
   return (
     <div>
@@ -138,50 +187,78 @@ export function GalleryClient() {
           })}
         </div>
         <p className="text-xs font-semibold text-ink/60" aria-live="polite">
-          Showing {visible.length} {visible.length === 1 ? "photo" : "photos"} · Tap any image to expand
+          Showing {visible.length} {visible.length === 1 ? "photo" : "photos"} · Tap any photo to expand
         </p>
       </div>
 
-      {/* Responsive masonry grid */}
-      <div key={cat} className="mt-8 columns-1 gap-5 space-y-5 sm:columns-2 sm:gap-6 sm:space-y-6 lg:columns-3">
-        {visible.map((item, idx) => (
-          <figure
-            key={item.id}
-            className="reveal reveal-scale card-hover break-inside-avoid overflow-hidden rounded-[1.75rem] bg-white shadow-soft ring-1 ring-ocean/8 hover:shadow-lift sm:rounded-[2rem]"
-          >
-            <button
-              type="button"
-              onClick={() => openPhoto(idx)}
-              className="group relative block w-full overflow-hidden text-left"
-              aria-label={`Open full view: ${item.caption}`}
+      {/* Editorial photo mosaic: 2-col mosaic with wide hero frames on mobile, 3-col bento on desktop */}
+      <div key={cat} className={cn("mt-7 grid gap-2.5 sm:mt-8 sm:gap-4 lg:gap-5", gridColsClass)}>
+        {visible.map((item, idx) => {
+          const { span, aspect, isFeature } = tileSpanClass(idx, visible.length);
+          return (
+            <figure
+              key={item.id}
+              className={cn(
+                "reveal reveal-scale group relative overflow-hidden rounded-[1.35rem] bg-ocean shadow-soft ring-1 ring-ocean/10 transition-shadow hover:shadow-lift sm:rounded-[1.75rem]",
+                span,
+              )}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={item.src}
-                alt={item.alt}
-                width={item.width}
-                height={item.height}
-                loading={eagerAll || idx < 9 ? "eager" : "lazy"}
-                className="h-auto w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-              />
-              <span
-                aria-hidden="true"
-                className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-ocean/75 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+              <button
+                type="button"
+                onClick={() => openPhoto(idx)}
+                className={cn("relative block w-full overflow-hidden text-left", aspect)}
+                aria-label={`Open full view: ${item.caption}`}
               >
-                <Expand className="h-4 w-4" />
-              </span>
-            </button>
-            <figcaption className="flex items-start justify-between gap-3 px-5 py-4 text-sm text-ink/75">
-              <span>{item.caption}</span>
-              <span className="shrink-0 rounded-full bg-sand px-2.5 py-0.5 text-[0.7rem] font-bold text-ocean">
-                {item.category}
-              </span>
-            </figcaption>
-          </figure>
-        ))}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading={eagerAll || idx < 8 ? "eager" : "lazy"}
+                  className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ocean-950/85 via-ocean-950/15 to-ocean-950/15 transition-opacity duration-300 group-hover:from-ocean-950/92"
+                />
+
+                {/* Top category tag + expand icon */}
+                <span className="absolute left-2.5 top-2.5 rounded-full bg-ocean-950/75 px-2.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wider text-white sm:left-3.5 sm:top-3.5 sm:px-3 sm:py-1 sm:text-[0.68rem]">
+                  {item.category}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-2.5 top-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-ocean-950/70 text-white opacity-90 transition-opacity sm:right-3.5 sm:top-3.5 sm:h-9 sm:w-9 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100"
+                >
+                  <Expand className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </span>
+              </button>
+
+              {/* Overlaid editorial caption (direct child of <figure> for valid HTML) */}
+              <figcaption
+                className={cn(
+                  "pointer-events-none absolute inset-x-0 bottom-0 p-3 text-white sm:p-5",
+                  isFeature ? "sm:max-w-xl" : "",
+                )}
+              >
+                <span
+                  className={cn(
+                    "block leading-snug text-white/95 drop-shadow-[0_1px_6px_rgb(0_0_0/0.6)]",
+                    isFeature
+                      ? "line-clamp-2 font-display text-sm font-bold sm:text-lg"
+                      : "line-clamp-2 text-[0.72rem] font-medium sm:text-sm",
+                  )}
+                >
+                  {item.caption}
+                </span>
+              </figcaption>
+            </figure>
+          );
+        })}
       </div>
 
-      {/* Native modal <dialog> lightbox (no role="dialog" / aria-modal per native spec) */}
+      {/* Native modal <dialog> lightbox with touch swipe support */}
       <dialog
         ref={dialogRef}
         data-lenis-prevent
@@ -207,7 +284,21 @@ export function GalleryClient() {
               </button>
             </div>
 
-            <div className="relative flex max-h-[76dvh] items-center justify-center bg-black/50">
+            <div
+              className="relative flex max-h-[76dvh] touch-pan-y items-center justify-center bg-black/50"
+              onTouchStart={(e) => {
+                touchStartXRef.current = e.touches[0]?.clientX ?? null;
+              }}
+              onTouchEnd={(e) => {
+                const startX = touchStartXRef.current;
+                touchStartXRef.current = null;
+                if (startX === null || visible.length <= 1) return;
+                const endX = e.changedTouches[0]?.clientX ?? startX;
+                const delta = endX - startX;
+                if (delta > 45) prev();
+                else if (delta < -45) next();
+              }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={current.src}
@@ -220,7 +311,7 @@ export function GalleryClient() {
                     type="button"
                     onClick={prev}
                     aria-label="Previous photo"
-                    className="btn-wave btn-wave-primary absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/80 text-white backdrop-blur"
+                    className="btn-wave btn-wave-primary absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/80 text-white"
                   >
                     <ChevronLeft className="h-6 w-6" aria-hidden="true" />
                   </button>
@@ -228,7 +319,7 @@ export function GalleryClient() {
                     type="button"
                     onClick={next}
                     aria-label="Next photo"
-                    className="btn-wave btn-wave-primary absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/80 text-white backdrop-blur"
+                    className="btn-wave btn-wave-primary absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ocean/80 text-white"
                   >
                     <ChevronRight className="h-6 w-6" aria-hidden="true" />
                   </button>
