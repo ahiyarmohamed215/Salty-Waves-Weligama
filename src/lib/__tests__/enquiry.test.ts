@@ -64,7 +64,7 @@ describe("enquiry formatting & validation", () => {
     );
     expect(msg).toContain("SALTY WAVES — SURF LESSON ENQUIRY");
     expect(msg).toContain("Lesson: Beginner Lesson | Participants: 2");
-    expect(msg).toContain("Duration: 1 hour");
+    expect(msg).not.toContain("1 hour");
     expect(msg).toContain("Estimated total: LKR 12,000");
     expect(msg).toContain("Special requests: None");
   });

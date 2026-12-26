@@ -37,7 +37,7 @@ const timeline = [
     title: "Coached water lesson",
     time: "Remaining lesson",
     icon: Waves,
-    text: "Head out into Weligama's warm sandy-bottom bay with hands-on tips between rides (1 hour for Beginner, 1.5 hours for Group, Intermediate & Private).",
+    text: "Head out into Weligama's warm sandy-bottom bay with hands-on coaching and tips between rides.",
   },
 ];
 
@@ -108,7 +108,7 @@ export default function SurfLessonsPage() {
                           featured ? "text-xs font-semibold text-white/75" : "text-xs font-semibold text-ink/60"
                         }
                       >
-                        {session.durationHours} {session.durationHours === 1 ? "hour" : "hours"} · {session.groupSize}
+                        {session.groupSize}
                       </span>
                     </div>
 

@@ -367,7 +367,7 @@ export default function HomePage() {
             </div>
             <div className="float-slow absolute bottom-3 right-3 rounded-2xl bg-white/95 p-3.5 shadow-lift backdrop-blur sm:-bottom-6 sm:-right-4 sm:rounded-3xl sm:p-5">
               <p className="flex items-center gap-2 text-xs font-bold text-ocean sm:text-sm">
-                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> Beginner 1h · Others 1.5h
+                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> Daily lesson times
               </p>
               <p className="mt-0.5 text-[0.7rem] text-ink/65 sm:mt-1 sm:text-xs">Board, leash &amp; rash vest included</p>
             </div>
@@ -390,7 +390,7 @@ export default function HomePage() {
                     <span className="min-w-0">
                       <span className="block truncate font-display text-base font-bold text-ocean sm:text-lg">{l.name}</span>
                       <span className="block text-xs text-ink/60 sm:text-sm">
-                        {l.durationHours}h · {l.groupSize} · {l.level}
+                        {l.groupSize} · {l.level}
                       </span>
                     </span>
                     <span className="shrink-0 text-right">

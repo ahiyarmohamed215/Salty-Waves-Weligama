@@ -73,12 +73,22 @@ export function buildEnquiryMessage(data: EnquiryData, reference: string): strin
   const em = data.email?.trim() || "Not provided";
   const notes = data.notes?.trim() || "None";
 
+  const scheduleLines =
+    data.service === "lesson"
+      ? [
+          `Start: ${collection} Sri Lanka time`,
+          ...(s.durationText !== "Single lesson" ? [`Duration: ${s.durationText}`] : []),
+        ]
+      : [
+          `Collection: ${collection} Sri Lanka time`,
+          `Return: ${ret} | Duration: ${s.durationText}`,
+        ];
+
   return [
     s.heading,
     `Reference: ${reference}`,
     s.itemLine,
-    `Collection: ${collection} Sri Lanka time`,
-    `Return: ${ret} | Duration: ${s.durationText}`,
+    ...scheduleLines,
     `Estimated total: ${s.estimateText}`,
     `Customer: ${data.name.trim()} | WhatsApp: ${wa} | Email: ${em}`,
     `Special requests: ${notes}`,

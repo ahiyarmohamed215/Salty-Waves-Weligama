@@ -18,7 +18,7 @@ const clauses = [
   },
   {
     title: "2. Pricing & payment",
-    body: "Board rentals are LKR 1,000 per hour or LKR 4,000 per day per board. Surf lessons are LKR 6,000 per person for Beginner (1 hour), Group (1.5 hours) and Intermediate (1.5 hours), and LKR 7,000 for Private 1-to-1 (1.5 hours). Multi-day surf packages are LKR 19,000 (3 days), LKR 30,000 (5 days) and LKR 43,000 (7 days). No online payment is collected — payment is settled in person on the beach.",
+    body: "Board rentals are LKR 1,000 per hour or LKR 4,000 per day per board. Surf lessons are LKR 6,000 per person for Beginner, Group and Intermediate lessons, and LKR 7,000 for Private 1-to-1 lessons. Multi-day surf packages are LKR 19,000 (3 days), LKR 30,000 (5 days) and LKR 43,000 (7 days). No online payment is collected — payment is settled in person on the beach.",
   },
   {
     title: "3. Signed safety & rental agreement on-site",

@@ -12,7 +12,7 @@ export const lessons: LessonSession[] = [
     name: "Beginner Lesson",
     short: "Your first surf — sand theory, pop-up practice and gentle whitewater.",
     description:
-      "A focused 1-hour introduction for complete beginners. Start on the sand with ocean safety, paddling and pop-up technique, then ride Weligama's gentle whitewater.",
+      "A focused introduction for complete beginners. Start on the sand with ocean safety, paddling and pop-up technique, then ride Weligama's gentle whitewater.",
     durationHours: 1,
     pricePerPerson: 6000,
     groupSize: "Small group",
@@ -28,14 +28,14 @@ export const lessons: LessonSession[] = [
     slug: "group-lesson",
     kind: "lesson",
     name: "Group Lesson",
-    short: "Learn together — fun 1.5-hour surf lesson for friends, couples and families.",
+    short: "Learn together — fun shared surf lesson for friends, couples and families.",
     description:
-      "A relaxed 1.5-hour shared surf lesson for friends, couples or fellow travellers. Everyone gets a suited board, a beach briefing and coached water time in Weligama Bay.",
+      "A relaxed shared surf lesson for friends, couples or fellow travellers. Everyone gets a suited board, a beach briefing and coached water time in Weligama Bay.",
     durationHours: 1.5,
     pricePerPerson: 6000,
     groupSize: "2–6 surfers",
     level: "Beginner",
-    includes: ["Softboard + leash", "Rash vest", "Group beach briefing", "1.5h coached water lesson"],
+    includes: ["Softboard + leash", "Rash vest", "Group beach briefing", "Coached water lesson"],
     startTimes: ["07:00", "09:00", "15:00"],
     placeholder: false,
   },
@@ -46,7 +46,7 @@ export const lessons: LessonSession[] = [
     name: "Intermediate Lesson",
     short: "Step up to unbroken green waves, positioning and smoother turns.",
     description:
-      "A 1.5-hour surf lesson for surfers already popping up in whitewater who want to paddle out back, read sets, catch clean green faces and refine bottom and top turns.",
+      "A coached surf lesson for surfers already popping up in whitewater who want to paddle out back, read sets, catch clean green faces and refine bottom and top turns.",
     durationHours: 1.5,
     pricePerPerson: 6000,
     groupSize: "Small group",
@@ -60,9 +60,9 @@ export const lessons: LessonSession[] = [
     slug: "private-lesson",
     kind: "lesson",
     name: "Private 1-to-1 Lesson",
-    short: "One instructor, one surfer — tailored 1.5-hour coaching at your pace.",
+    short: "One instructor, one surfer — tailored personal coaching at your pace.",
     description:
-      "Dedicated 1-to-1 coaching for 1.5 hours tailored entirely to your level, whether you are standing up for the first time or dialing in turns on green waves. Includes board choice from our fleet.",
+      "Dedicated 1-to-1 coaching tailored entirely to your level, whether you are standing up for the first time or dialing in turns on green waves. Includes board choice from our fleet.",
     durationHours: 1.5,
     pricePerPerson: 7000,
     groupSize: "1-to-1",
@@ -157,5 +157,5 @@ export function formatLessonDuration(session: LessonSession): string {
   if (session.days && session.days > 1) {
     return `${session.days} days (1 lesson/day)`;
   }
-  return `${session.durationHours} ${session.durationHours === 1 ? "hour" : "hours"}`;
+  return "Single lesson";
 }

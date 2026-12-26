@@ -709,7 +709,7 @@ export function BookingWizard() {
                               <span className="mt-1 inline-block text-xs font-semibold text-teal">
                                 {l.kind === "package"
                                   ? `${l.days} daily lessons · ${l.days} × 1h free sun bed · Free king coconut & water`
-                                  : `${l.durationHours} ${l.durationHours === 1 ? "hour" : "hours"} · ${l.groupSize} · ${l.level}`}
+                                  : `${l.groupSize} · ${l.level}`}
                               </span>
                             </div>
                             <div className="flex items-center gap-3 sm:text-right">
@@ -875,10 +875,16 @@ export function BookingWizard() {
                       <span className="font-semibold">Start:</span>{" "}
                       {date && time ? `${formatWall({ date, time })} Sri Lanka time` : "Choose a date & time"}
                     </p>
-                    <p className="mt-0.5 text-ink/80">
-                      <span className="font-semibold">Expected {service === "lesson" ? "finish" : "return"}:</span>{" "}
-                      {returnWall ? `${formatWall(returnWall)} Sri Lanka time` : "—"}
-                    </p>
+                    {service === "rental" ? (
+                      <p className="mt-0.5 text-ink/80">
+                        <span className="font-semibold">Expected return:</span>{" "}
+                        {returnWall ? `${formatWall(returnWall)} Sri Lanka time` : "—"}
+                      </p>
+                    ) : selectedLesson?.kind === "package" ? (
+                      <p className="mt-0.5 text-ink/80">
+                        <span className="font-semibold">Package duration:</span> {formatLessonDuration(selectedLesson)}
+                      </p>
+                    ) : null}
                     <p className="mt-2 text-xs text-ink/60">
                       Hourly rentals and daily lessons finish by closing time ({business.hours.close}). Multi-day
                       package schedules and daily return times are confirmed directly with you on WhatsApp.
@@ -1148,9 +1154,12 @@ export function BookingWizard() {
                   <div className="text-sm">
                     <p className="text-xs font-bold uppercase tracking-wider text-teal">2. Schedule (Sri Lanka time)</p>
                     <p className="mt-1 font-bold text-ocean">{formatWall({ date, time })}</p>
-                    <p className="text-ink/70">
-                      Expected {service === "lesson" ? "finish" : "return"}: {formatWall(returnWall)}
-                    </p>
+                    {service === "rental" && (
+                      <p className="text-ink/70">Expected return: {formatWall(returnWall)}</p>
+                    )}
+                    {service === "lesson" && selectedLesson?.kind === "package" && (
+                      <p className="text-ink/70">{formatLessonDuration(selectedLesson)}</p>
+                    )}
                   </div>
                   <button
                     type="button"
@@ -1392,10 +1401,18 @@ export function BookingWizard() {
                 <dt className="text-white/65">Start</dt>
                 <dd className="text-right font-semibold">{date && time ? formatWall({ date, time }) : "Not set"}</dd>
               </div>
-              <div className="flex justify-between gap-3">
-                <dt className="text-white/65">{service === "lesson" ? "Finish" : "Return"}</dt>
-                <dd className="text-right font-semibold">{returnWall ? formatWall(returnWall) : "—"}</dd>
-              </div>
+              {service === "rental" && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/65">Return</dt>
+                  <dd className="text-right font-semibold">{returnWall ? formatWall(returnWall) : "—"}</dd>
+                </div>
+              )}
+              {service === "lesson" && selectedLesson?.kind === "package" && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/65">Package</dt>
+                  <dd className="text-right font-semibold">{selectedLesson.days} days</dd>
+                </div>
+              )}
             </dl>
 
             <div className="mt-5 rounded-2xl bg-white/10 p-3.5 text-xs leading-relaxed text-white/85">

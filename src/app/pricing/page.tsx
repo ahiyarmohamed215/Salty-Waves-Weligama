@@ -142,7 +142,7 @@ export default function PricingPage() {
                     <div>
                       <p className="font-display text-lg font-bold text-ocean">{l.name}</p>
                       <p className="text-xs text-ink/60">
-                        {l.durationHours} {l.durationHours === 1 ? "hour" : "hours"} · {l.groupSize} · {l.level}
+                        {l.groupSize} · {l.level}
                       </p>
                     </div>
                     <div className="flex items-center gap-3 text-right">
