@@ -677,7 +677,7 @@ export function BookingWizard() {
                       </span>
                       <span aria-hidden="true" className="text-ocean/30">·</span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Droplets className="h-3.5 w-3.5 text-teal" aria-hidden="true" /> Free king coconut &amp; water
+                        <Droplets className="h-3.5 w-3.5 text-teal" aria-hidden="true" /> Free fresh cool king coconut or water
                       </span>
                     </div>
                   )}
@@ -719,7 +719,7 @@ export function BookingWizard() {
                               </span>
                               <span className="mt-0.5 block text-[0.7rem] font-semibold text-teal sm:text-xs">
                                 {l.kind === "package"
-                                  ? `${l.days} daily lessons · ${l.days}× 1h sun bed · king coconut`
+                                  ? `${l.days} daily lessons · ${l.days}× 1h sun bed · king coconut or water`
                                   : `${l.groupSize} · ${l.level}`}
                               </span>
                             </div>
@@ -820,7 +820,7 @@ export function BookingWizard() {
                     <p className="mt-0.5 text-xs text-ink/70">
                       {service === "lesson"
                         ? selectedLesson?.kind === "package"
-                          ? `${selectedLesson.days} daily lessons · 1h/day free sun bed · king coconut & water`
+                          ? `${selectedLesson.days} daily lessons · 1h/day free sun bed · fresh cool king coconut or water`
                           : "Board, leash & rash vest included"
                         : `${formatLKR(periodCfg.rate)} / ${periodCfg.unit} per board · Fitted on the beach`}
                     </p>
@@ -1323,7 +1323,7 @@ export function BookingWizard() {
               {service === "lesson" && selectedLesson?.kind === "package" && (
                 <div className="flex justify-between gap-3">
                   <dt className="text-white/65">Includes</dt>
-                  <dd className="text-right font-semibold">1h/day sun bed + king coconut</dd>
+                  <dd className="text-right font-semibold">1h/day sun bed + king coconut or water</dd>
                 </div>
               )}
             </dl>

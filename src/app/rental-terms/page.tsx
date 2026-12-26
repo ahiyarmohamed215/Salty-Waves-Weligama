@@ -48,7 +48,7 @@ const clauses = [
   },
   {
     title: "5. Surf Lessons & Multi-Day Packages",
-    body: "Surf lessons include board, leash, rash vest and in-water coaching. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary fresh king coconut and water once per package. Please inform your instructor of any relevant medical conditions before entering the water.",
+    body: "Surf lessons include board, leash, rash vest and in-water coaching. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary fresh cool king coconut or water once per package. Please inform your instructor of any relevant medical conditions before entering the water.",
   },
   {
     title: "6. Cancellations & Weather",

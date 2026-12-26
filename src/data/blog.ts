@@ -45,7 +45,7 @@ export const blogPosts: BlogPost[] = [
         list: [
           "Hourly (LKR 1,000/hr): ideal for a quick 1–3 hour surf or trying a new board type.",
           "Daily (LKR 4,000/day): ideal for sunrise + sunset surfs without rushing back between tides.",
-          "Multi-day surf packages: daily coached surf lessons, daily 1h free sun bed, plus a king coconut & water.",
+          "Multi-day surf packages: daily coached surf lessons, daily 1h free sun bed, plus a fresh cool king coconut or water.",
         ],
       },
       {

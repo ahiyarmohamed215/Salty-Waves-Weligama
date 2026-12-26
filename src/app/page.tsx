@@ -71,7 +71,7 @@ const services = [
   },
   {
     title: "Surf Packages",
-    text: "Daily surf lessons with free sun bed time, fresh king coconut, and water.",
+    text: "Daily surf lessons with free sun bed time plus a fresh cool king coconut or water.",
     href: "/surf-lessons/#packages",
     cta: "View packages",
     image: "/images/gallery/beach-sunrise-cabanas.webp",
@@ -326,7 +326,7 @@ export default function HomePage() {
                 <ul className="mt-5 flex-1 space-y-2.5 text-sm sm:text-base">
                   {[
                     "1 coached surf lesson per day (board & rash vest)",
-                    "1 hour free sun bed every day + free king coconut & water",
+                    "1 hour free sun bed every day + free fresh cool king coconut or water",
                   ].map((h) => (
                     <li key={h} className="flex items-start gap-3">
                       <Check className="mt-0.5 h-5 w-5 shrink-0 text-sunset" aria-hidden="true" />
@@ -479,7 +479,7 @@ export default function HomePage() {
               </span>
               <p className="text-sm leading-relaxed text-ink/80 sm:text-base">
                 <strong className="text-ocean">Free sun bed &amp; king coconut perks:</strong> Every multi-day surf
-                package includes 1 hour of free sun bed time every day plus a fresh cool king coconut &amp; water — or
+                package includes 1 hour of free sun bed time every day plus a fresh cool king coconut or water — or
                 drop by anytime from 6:30 AM to 6:30 PM.
               </p>
             </div>

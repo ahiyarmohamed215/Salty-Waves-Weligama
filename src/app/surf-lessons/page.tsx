@@ -174,14 +174,14 @@ export default function SurfLessonsPage() {
               light
               eyebrow="Multi-day surf packages"
               title="Stay longer & progress faster"
-              intro="Pick a multi-day surf package with 1 coached surf lesson every day, daily free sun bed time, plus a refreshing king coconut and water."
+              intro="Pick a multi-day surf package with 1 coached surf lesson every day, daily free sun bed time, plus a fresh cool king coconut or water."
             />
             <div className="flex flex-wrap gap-2 text-xs font-bold">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-teal-100">
                 <Umbrella className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> 1h free sun bed every day
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-teal-100">
-                <Droplets className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Free king coconut &amp; water
+                <Droplets className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Free fresh cool king coconut or water
               </span>
             </div>
           </div>

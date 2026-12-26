@@ -173,7 +173,7 @@ export default function PricingPage() {
               <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Surf Packages</h3>
               <p className="mt-2 text-sm text-white/75">
                 Every package includes 1 surf lesson/day (board &amp; rash vest), 1 hour free sun bed every day of your
-                package, plus a complimentary king coconut &amp; water.
+                package, plus a complimentary fresh cool king coconut or water.
               </p>
               <ul className="mt-5 divide-y divide-white/12">
                 {surfPackages.map((pkg) => (
@@ -204,7 +204,7 @@ export default function PricingPage() {
                   <Umbrella className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Daily 1h free sun bed
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
-                  <Droplets className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Free king coconut &amp; water
+                  <Droplets className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Free fresh cool king coconut or water
                 </span>
               </div>
               <ButtonLink href="/booking/?service=lesson&tab=package" variant="primary" className="mt-6 w-full">

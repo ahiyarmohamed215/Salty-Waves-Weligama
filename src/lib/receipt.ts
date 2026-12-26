@@ -71,7 +71,7 @@ export function buildReceiptModel(data: EnquiryData, reference: string): Receipt
   } else if (isPackage) {
     rows.push({
       label: "Package Includes",
-      value: "1 surf lesson/day · 1 hr/day free sun bed · Free king coconut & water",
+      value: "1 surf lesson/day · 1 hr/day free sun bed · Free fresh cool king coconut or water",
     });
   }
 
