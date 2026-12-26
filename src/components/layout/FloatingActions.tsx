@@ -28,8 +28,8 @@ export function FloatingActions() {
 
   return (
     <>
-      {/* Floating WhatsApp CTA with soft ripple ring */}
-      <span className="ripple-ring fixed bottom-[5.5rem] right-3.5 z-40 inline-flex rounded-full text-[#22C35E] sm:right-4 lg:bottom-6 lg:right-6">
+      {/* Floating WhatsApp CTA with soft ripple ring — clears mobile bottom nav + wave rim + iOS safe area */}
+      <span className="ripple-ring fixed bottom-[calc(6.25rem+env(safe-area-inset-bottom,0px))] right-3.5 z-40 inline-flex rounded-full text-[#22C35E] sm:right-4 lg:bottom-6 lg:right-6">
         <a
           href={whatsappLink(defaultWhatsappMessage)}
           target="_blank"

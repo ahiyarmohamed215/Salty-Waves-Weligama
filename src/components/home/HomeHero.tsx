@@ -44,7 +44,7 @@ export function HomeHero() {
       {/* Responsive layout:
           - Mobile (< lg): split top (headline in sky) & bottom (CTAs near shoreline) around the centered logo surfboard
           - Desktop (lg+): balanced left column leaving the right-side surfboard completely uncovered */}
-      <Container className="flex flex-1 flex-col justify-between pb-[5.75rem] pt-[4.9rem] sm:pt-24 lg:flex-initial lg:justify-center lg:pb-24 lg:pt-28">
+      <Container className="flex flex-1 flex-col justify-between pb-[calc(6.25rem+env(safe-area-inset-bottom,0px))] pt-[4.9rem] sm:pt-24 lg:flex-initial lg:justify-center lg:pb-24 lg:pt-28">
         <div className="mx-auto max-w-md text-center lg:mx-0 lg:max-w-xl lg:text-left">
           <div
             style={{ "--d": "40ms" } as CSSProperties}

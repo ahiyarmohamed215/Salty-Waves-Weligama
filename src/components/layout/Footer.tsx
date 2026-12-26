@@ -92,7 +92,7 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="reveal reveal-scale pointer-events-none mt-12 select-none text-center font-display text-[17vw] font-bold leading-none tracking-tighter text-white/[0.045] sm:mt-16 lg:text-[13rem]"
+          className="reveal reveal-scale pointer-events-none mt-12 select-none whitespace-nowrap text-center font-display text-[11.5vw] font-bold leading-none tracking-tighter text-white/[0.045] sm:mt-16 sm:text-[12vw] lg:text-[11.5rem]"
         >
           SALTY WAVES
         </p>
