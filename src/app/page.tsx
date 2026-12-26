@@ -6,7 +6,6 @@ import {
   ChevronDown,
   Clock,
   MapPin,
-  MessageCircle,
   Waves,
 } from "lucide-react";
 import type { Metadata } from "next";
