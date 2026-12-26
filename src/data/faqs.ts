@@ -49,7 +49,7 @@ export const faqs: Faq[] = [
   {
     category: "Equipment",
     q: "Do you have sun beds and fresh king coconuts on the beach?",
-    a: "Yes! Our beachfront spot has shaded sun beds and ice-cold fresh Sri Lankan king coconuts so you can relax between sunrise and sunset surfs. Daily 1-hour free sun bed time plus a fresh cool king coconut or water are also included with every multi-day surf package.",
+    a: "Yes! Shaded beachfront sun beds and ice-cold fresh Sri Lankan king coconuts are available right at our spot from sunrise to sunset — no need to book in advance, just ask our crew when you arrive. Daily 1-hour free sun bed time plus a fresh cool king coconut or water are also included with every multi-day surf package.",
   },
   {
     category: "Equipment",

@@ -1357,27 +1357,42 @@ export function BookingWizard() {
           </p>
 
           <div className="rounded-2xl bg-sand-50 p-4 text-left text-xs text-ink/75 ring-1 ring-ocean/8">
-            <div className="flex justify-between gap-2 py-1">
-              <span>Date &amp; time:</span>
-              <strong className="text-ocean">{date && time ? formatWall({ date, time }) : "—"}</strong>
+            <div className="flex items-center justify-between gap-2 py-1.5">
+              <span>Date &amp; time</span>
+              <strong className="text-right text-ocean">{date && time ? formatWall({ date, time }) : "—"}</strong>
             </div>
-            <div className="flex justify-between gap-2 border-t border-ocean/8 py-1">
-              <span>Estimated total:</span>
+            <div className="flex items-center justify-between gap-2 border-t border-ocean/8 py-1.5">
+              <span>Estimated total</span>
               <strong className="tabular-nums text-sunset">{estimate ? formatLKR(estimate.total) : "TBC"}</strong>
             </div>
-            <div className="flex justify-between gap-2 border-t border-ocean/8 py-1">
-              <span>Status:</span>
-              <strong className="text-teal">
-                {sending
-                  ? "Sending email…"
-                  : emailResult?.ok
-                    ? "Email sent · We'll confirm within hours"
-                    : "Ready · Open WhatsApp below for fastest reply"}
-              </strong>
+            <div className="flex items-center justify-between gap-2 border-t border-ocean/8 pt-2">
+              <span>Status</span>
+              {sending ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ocean/8 px-2.5 py-1 text-[0.7rem] font-semibold text-ocean">
+                  <Loader2 className="h-3 w-3 motion-safe:animate-spin" aria-hidden="true" />
+                  Sending request…
+                </span>
+              ) : emailResult?.ok ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#22C35E]/14 px-2.5 py-1 text-[0.7rem] font-bold text-[#147A3A]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#22C35E]" aria-hidden="true" />
+                  Request sent · Awaiting confirmation
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-sunset/14 px-2.5 py-1 text-[0.7rem] font-bold text-sunset-600">
+                  <span className="h-1.5 w-1.5 rounded-full bg-sunset" aria-hidden="true" />
+                  Awaiting confirmation
+                </span>
+              )}
             </div>
           </div>
 
-          <div className="space-y-2.5 pt-1">
+          {/* Warm WhatsApp fast-reply nudge */}
+          <div className="rounded-2xl border border-[#22C35E]/30 bg-[#22C35E]/[0.07] p-4 text-left">
+            <p className="text-xs font-bold text-[#116831]">Want the fastest confirmation?</p>
+            <p className="mt-0.5 text-xs leading-relaxed text-ink/75">
+              Tap below to send your pre-filled booking details straight to our Weligama beach crew on WhatsApp — we
+              usually reply in minutes.
+            </p>
             <a
               href={waHref}
               target="_blank"
@@ -1386,13 +1401,15 @@ export function BookingWizard() {
                 setWhatsappOpened(true);
                 track("enquiry_whatsapp_opened", { service, location: "confirm_modal" });
               }}
-              className={buttonClass("whatsapp", "md", "min-h-[3.1rem] w-full text-sm")}
+              className={buttonClass("whatsapp", "md", "mt-3 min-h-[3.1rem] w-full text-sm")}
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              {whatsappOpened ? "Open WhatsApp Again" : "Send on WhatsApp Now"}
+              {whatsappOpened ? "Open WhatsApp Again" : "Send on WhatsApp for Fast Reply"}
               <ExternalLink className="h-3.5 w-3.5 opacity-80" aria-hidden="true" />
             </a>
+          </div>
 
+          <div className="space-y-2.5">
             <div className="grid grid-cols-2 gap-2.5">
               <button
                 type="button"
