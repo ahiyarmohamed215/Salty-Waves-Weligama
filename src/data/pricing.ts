@@ -1,34 +1,45 @@
 import type { RentalPeriod } from "@/types/board";
 
 /**
- * RENTAL PRICING RULES — single source of truth for catalogue, pricing page and booking.
- * ⚠️ PLACEHOLDER values. Confirm with the owner: rates, deposits, rental-day definition,
- * return time and rounding rules. No hidden discounts are applied anywhere.
+ * RENTAL PRICING RULES — single source of truth for pricing page and booking.
+ * Owner-confirmed flat rates: LKR 1,000/hour and LKR 4,000/day per board.
+ * No board selection required online — our beach crew matches you with the right board on arrival.
  */
+export const RENTAL_RATES: Record<RentalPeriod, number> = {
+  hourly: 1000,
+  daily: 4000,
+};
+
 export const periodConfig: Record<
   RentalPeriod,
-  { label: string; unit: string; unitPlural: string; min: number; max: number; hours: number }
+  { label: string; unit: string; unitPlural: string; min: number; max: number; hours: number; rate: number }
 > = {
-  hourly: { label: "Hourly", unit: "hour", unitPlural: "hours", min: 1, max: 8, hours: 1 },
-  daily: { label: "Daily", unit: "day", unitPlural: "days", min: 1, max: 6, hours: 24 },
-  weekly: { label: "Weekly", unit: "week", unitPlural: "weeks", min: 1, max: 4, hours: 24 * 7 },
+  hourly: { label: "Hourly", unit: "hour", unitPlural: "hours", min: 1, max: 8, hours: 1, rate: RENTAL_RATES.hourly },
+  daily: { label: "Daily", unit: "day", unitPlural: "days", min: 1, max: 14, hours: 24, rate: RENTAL_RATES.daily },
 };
 
 export const MAX_QUANTITY = 6;
 export const MAX_PARTICIPANTS = 6;
 
-/** Rates shown on the pricing page "packages" (from the cheapest board) */
+/** Highlights shown on the pricing and homepage rental cards */
 export const packageHighlights: Record<RentalPeriod, string[]> = {
-  hourly: ["Perfect for a quick session", "Try different boards", "Leash included"],
-  daily: ["Surf sunrise to sunset", "Return by closing time", "Leash included"],
-  weekly: ["Best value for longer stays", "Keep your board all week", "Free board swap (subject to stock)"],
+  hourly: [
+    "LKR 1,000 per hour, per board",
+    "Matched to your level on the beach",
+    "Leash included (wax on hardboards)",
+  ],
+  daily: [
+    "LKR 4,000 per day, per board",
+    "Surf sunrise to sunset at your own pace",
+    "Leash included (wax on hardboards)",
+  ],
 };
 
 export const rentalConditions = [
-  "All prices are per board, in Sri Lankan Rupees (LKR).",
-  "Availability and the final price are confirmed manually by Salty Waves.",
-  "Payment is made in person at collection — no online payment is taken.",
-  "A refundable deposit or passport/ID may be requested (to be confirmed by the owner).",
-  "Daily rentals are returned by closing time on the final day (to be confirmed).",
-  "Boards must be returned rinsed with fresh water. Damage or loss is assessed fairly on return.",
+  "Flat board rental rates: LKR 1,000 per hour or LKR 4,000 per day, per board, in Sri Lankan Rupees (LKR).",
+  "No need to pick a board size online — our crew matches you with the best board for your level and that day's waves.",
+  "Availability and bookings are confirmed manually by Salty Waves via WhatsApp or email.",
+  "Payment is made in person on the beach — no online payment is taken.",
+  "Guests sign our short safety & rental agreement on-site before collecting a board or starting a surf lesson.",
+  "Hourly rentals finish by closing time (6:30 PM); multi-day rental return times are confirmed on collection.",
 ];

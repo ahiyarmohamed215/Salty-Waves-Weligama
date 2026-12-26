@@ -61,7 +61,7 @@ export function isPast(date: string, time: string, now: Date = new Date()): bool
   return target.getTime() < current.getTime();
 }
 
-/** Expected return time for a rental. */
+/** Expected return time for a rental (hourly or daily). */
 export function expectedReturn(
   date: string,
   time: string,
@@ -72,8 +72,7 @@ export function expectedReturn(
   if (!start) return null;
   const end = new Date(start);
   if (period === "hourly") end.setUTCHours(end.getUTCHours() + duration);
-  else if (period === "daily") end.setUTCDate(end.getUTCDate() + duration);
-  else end.setUTCDate(end.getUTCDate() + duration * 7);
+  else end.setUTCDate(end.getUTCDate() + duration);
   return toWall(end);
 }
 
@@ -82,6 +81,20 @@ export function addHours(date: string, time: string, hours: number): WallClock |
   const start = parseWall(date, time);
   if (!start) return null;
   return toWall(new Date(start.getTime() + hours * 3600_000));
+}
+
+/** Expected finish date & time for a single lesson or multi-day surf package. */
+export function expectedLessonEnd(
+  date: string,
+  time: string,
+  durationHours: number,
+  days = 1,
+): WallClock | null {
+  const start = parseWall(date, time);
+  if (!start) return null;
+  const end = new Date(start);
+  if (days > 1) end.setUTCDate(end.getUTCDate() + (days - 1));
+  return toWall(new Date(end.getTime() + durationHours * 3600_000));
 }
 
 export function minutesOf(time: string): number {

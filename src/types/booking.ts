@@ -2,32 +2,37 @@ import type { RentalPeriod } from "./board";
 
 export type EnquiryService = "rental" | "lesson";
 export type ContactChannel = "whatsapp" | "email" | "both";
+export type LessonKind = "lesson" | "package";
 
 export interface LessonSession {
   id: string;
   slug: string;
+  kind: LessonKind;
   name: string;
   short: string;
   description: string;
+  /** Hours per surf lesson session */
   durationHours: number;
+  /** Number of days for multi-day packages (omit or 1 for single lessons) */
+  days?: number;
   /** LKR per person */
   pricePerPerson: number;
   groupSize: string;
   level: string;
   includes: string[];
   startTimes: string[];
+  featured?: boolean;
   image?: string;
   placeholder: boolean;
 }
 
 export interface EnquiryData {
   service: EnquiryService;
-  // Rental
-  boardId?: string; // board id or "help-me-choose"
+  // Rental (flat rates — no board model selection needed; crew fits you on the beach)
   quantity: number;
   period: RentalPeriod;
   duration: number;
-  // Lesson
+  // Lesson or multi-day package
   sessionId?: string;
   participants: number;
   // Schedule

@@ -1,43 +1,43 @@
-import { ArrowRight, Check, Clock, Info, ShieldCheck, Sun, Users, Waves } from "lucide-react";
+import { ArrowRight, Check, Clock, Droplets, ShieldCheck, Sparkles, Sun, Umbrella, Users, Waves } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
+import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { WaveDivider } from "@/components/ui/WaveDivider";
-import { lessons } from "@/data/lessons";
+import { singleLessons, surfPackages } from "@/data/lessons";
 import { business } from "@/data/business";
 import { formatLKR } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Beach Surf Learning Sessions in Weligama",
+  title: "Surf Lessons & Multi-Day Surf Packages in Weligama",
   description:
-    "Relaxed beginner beach surf sessions on Weligama Bay, Sri Lanka. Practice pop-ups on the sand before catching gentle whitewater with board and leash included.",
+    "Beginner, Group, Intermediate and Private 1-to-1 surf lessons plus 3, 5 and 7-day surf packages on Weligama Bay with instructor Dila. Board, leash and rash vest included.",
   path: "/surf-lessons/",
 });
 
 const timeline = [
   {
     step: "01",
-    title: "Meet on the sand",
-    time: "First 15 min",
+    title: "Meet Dila on the sand",
+    time: "First 10–15 min",
     icon: Sun,
-    text: "Get fitted with the right soft-top board and leash, apply reef-safe sunscreen and walk through Weligama Bay safety basics.",
+    text: "Sign our quick beach safety agreement, get fitted with the right board, leash and rash vest, and cover Weligama Bay tide and safety basics.",
   },
   {
     step: "02",
-    title: "Beach pop-up practice",
-    time: "Next 20 min",
+    title: "Sand technique & stance",
+    time: "Next 15 min",
     icon: Users,
-    text: "Lie on your board on the sand to dial in paddling posture, standing stance and safe falling technique before touching the water.",
+    text: "Dial in paddling posture, pop-up motion and safe falling on the sand — or review wave positioning and turns for intermediate surfers.",
   },
   {
     step: "03",
-    title: "Whitewater waves",
+    title: "Coached water session",
     time: "Remaining session",
     icon: Waves,
-    text: "Head into waist-deep, sandy-bottom whitewash to catch your first rolling waves with tips between rides.",
+    text: "Head out into Weligama's warm sandy-bottom bay with hands-on tips between rides (1 hour for Beginner, 1.5 hours for Group, Intermediate & Private).",
   },
 ];
 
@@ -45,10 +45,10 @@ export default function SurfLessonsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Learn on the beach"
-        title="Beach surf sessions in Weligama"
-        intro="Travelling to Sri Lanka and hoping to stand up on your first wave? Start with calm sand practice and gentle sandy-bottom whitewater."
-        crumbs={[{ name: "Surf Sessions", path: "/surf-lessons/" }]}
+        eyebrow="Learn with Dila"
+        title="Surf lessons & packages in Weligama"
+        intro="Whether it's your very first whitewater wave or you're refining green-wave turns, our instructor Dila coaches Beginner, Group, Intermediate and Private 1-to-1 lessons right on Weligama Bay."
+        crumbs={[{ name: "Surf Lessons", path: "/surf-lessons/" }]}
         aside={
           <div className="overflow-hidden rounded-3xl border border-white/15 shadow-lift">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -64,47 +64,26 @@ export default function SurfLessonsPage() {
       >
         <div className="flex flex-wrap items-center gap-3">
           <ButtonLink href="/booking/?service=lesson" size="lg">
-            Request a session <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            Book a lesson <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </ButtonLink>
-          <PlaceholderBadge
-            label="Pending owner confirmation"
-            className="border-sunset/70 bg-sunset/20 text-white"
-          />
+          <ButtonLink href="#packages" variant="outline-light" size="lg">
+            3, 5 &amp; 7-Day Packages
+          </ButtonLink>
         </div>
       </PageHero>
 
-      {/* Owner approval transparency note honoring SRS Section 01/02 */}
-      <section className="pt-12">
-        <Container>
-          <div className="reveal flex items-start gap-3.5 rounded-3xl border border-dashed border-sunset/50 bg-sunset/8 p-5 text-sm text-ink/85 sm:p-6">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-sunset-600" aria-hidden="true" />
-            <div>
-              <p className="font-bold text-ocean">Note before publishing (SRS requirement)</p>
-              <p className="mt-1 leading-relaxed text-ink/75">
-                Salty Waves operates primarily as a surfboard rental business. The beach learning sessions below are
-                illustrative placeholders — before going live, the owner must confirm whether sessions are offered
-                directly, arranged via referred independent local instructors, or removed.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* Session cards */}
+      {/* Single Lesson Cards */}
       <section className="py-16 sm:py-24">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeading
-              eyebrow="Session options"
-              title="Pick the format that suits you"
-              intro="All session times are in Sri Lanka time (Asia/Colombo). Softboard and leash are included with every booking."
-            />
-            <PlaceholderBadge label="Example rates — owner to confirm" />
-          </div>
+          <SectionHeading
+            eyebrow="Single surf lessons"
+            title="Pick the lesson that fits your level"
+            intro="All lesson times are in Sri Lanka time (Asia/Colombo). Surfboard, leash and rash vest are included with every lesson."
+          />
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {lessons.map((session, idx) => {
-              const featured = idx === 0;
+            {singleLessons.map((session) => {
+              const featured = Boolean(session.featured);
               return (
                 <TiltCard key={session.id} max={6} className="reveal rounded-[2rem]">
                   <article
@@ -124,8 +103,12 @@ export default function SurfLessonsPage() {
                       >
                         {session.level}
                       </span>
-                      <span className={featured ? "text-xs font-semibold text-white/75" : "text-xs font-semibold text-ink/60"}>
-                        {session.durationHours}h · {session.groupSize}
+                      <span
+                        className={
+                          featured ? "text-xs font-semibold text-white/75" : "text-xs font-semibold text-ink/60"
+                        }
+                      >
+                        {session.durationHours} {session.durationHours === 1 ? "hour" : "hours"} · {session.groupSize}
                       </span>
                     </div>
 
@@ -133,7 +116,13 @@ export default function SurfLessonsPage() {
                     <p className={featured ? "mt-2 text-white/80" : "mt-2 text-ink/75"}>{session.description}</p>
 
                     <div className="mt-6 flex items-baseline gap-2">
-                      <span className={featured ? "font-display text-4xl font-bold text-sunset" : "font-display text-4xl font-bold text-ocean"}>
+                      <span
+                        className={
+                          featured
+                            ? "font-display text-4xl font-bold text-sunset"
+                            : "font-display text-4xl font-bold text-ocean"
+                        }
+                      >
                         {formatLKR(session.pricePerPerson)}
                       </span>
                       <span className={featured ? "text-sm text-white/70" : "text-sm text-ink/60"}>per person</span>
@@ -176,7 +165,7 @@ export default function SurfLessonsPage() {
                       variant={featured ? "primary" : "secondary"}
                       className="mt-7 w-full"
                     >
-                      Request this session <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      Request {session.name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </ButtonLink>
                   </article>
                 </TiltCard>
@@ -186,16 +175,104 @@ export default function SurfLessonsPage() {
         </Container>
       </section>
 
-      <WaveDivider bgClass="bg-sand-50" fillClass="text-sand" midClass="text-sand-200/70" backClass="text-teal/10" />
+      <WaveDivider bgClass="bg-sand-50" fillClass="text-ocean" midClass="text-teal/35" backClass="text-teal-400/20" />
 
-      {/* How a session flows */}
+      {/* Multi-Day Surf Packages */}
+      <section id="packages" className="grain relative scroll-mt-24 overflow-hidden bg-ocean py-16 text-white sm:py-24">
+        <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute -inset-12 opacity-50" />
+        <Container className="relative">
+          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+            <SectionHeading
+              light
+              eyebrow="Multi-day surf packages"
+              title="Stay longer & progress faster"
+              intro="Choose a 3, 5 or 7-day surf package with 1 coached surf lesson every day. Every package includes daily free sun bed time plus a refreshing king coconut and water."
+            />
+            <div className="flex flex-wrap gap-2 text-xs font-bold">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-teal-100">
+                <Umbrella className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> 1h free sun bed every day
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-teal-100">
+                <Droplets className="h-3.5 w-3.5 text-sunset" aria-hidden="true" /> Free king coconut &amp; water
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {surfPackages.map((pkg) => {
+              const popular = Boolean(pkg.featured);
+              return (
+                <TiltCard key={pkg.id} max={6} className="reveal rounded-[2rem]">
+                  <article
+                    className={
+                      popular
+                        ? "relative flex h-full flex-col rounded-[2rem] border-2 border-sunset bg-white p-8 text-ocean shadow-lift"
+                        : "relative flex h-full flex-col rounded-[2rem] border border-white/15 bg-white/[0.08] p-8 text-white backdrop-blur-md"
+                    }
+                  >
+                    {popular && (
+                      <span className="tilt-pop absolute -top-3.5 right-7 inline-flex items-center gap-1 rounded-full bg-sunset px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-soft">
+                        <Sparkles className="h-3 w-3" aria-hidden="true" /> Most popular
+                      </span>
+                    )}
+                    <p
+                      className={
+                        popular
+                          ? "text-xs font-bold uppercase tracking-[0.2em] text-teal"
+                          : "text-xs font-bold uppercase tracking-[0.2em] text-teal-200"
+                      }
+                    >
+                      {pkg.days} days · 1 lesson/day
+                    </p>
+                    <h3 className="mt-2 text-3xl font-bold">{pkg.name}</h3>
+                    <p className="mt-5 flex items-baseline gap-2">
+                      <span
+                        className={
+                          popular
+                            ? "font-display text-4xl font-bold text-ocean sm:text-5xl"
+                            : "font-display text-4xl font-bold text-sunset sm:text-5xl"
+                        }
+                      >
+                        {formatLKR(pkg.pricePerPerson)}
+                      </span>
+                      <span className={popular ? "text-xs text-ink/60" : "text-xs text-white/70"}>per person</span>
+                    </p>
+                    <p className={popular ? "mt-3 text-sm leading-relaxed text-ink/75" : "mt-3 text-sm leading-relaxed text-white/75"}>
+                      {pkg.description}
+                    </p>
+                    <ul className="mt-6 flex-1 space-y-2.5 text-sm">
+                      {pkg.includes.map((inc) => (
+                        <li key={inc} className="flex items-start gap-2.5">
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
+                          <span className={popular ? "text-ink/85" : "text-white/90"}>{inc}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <ButtonLink
+                      href={`/booking/?service=lesson&session=${pkg.slug}`}
+                      variant={popular ? "primary" : "light"}
+                      className="mt-7 w-full"
+                    >
+                      Enquire {pkg.days}-Day Package <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </ButtonLink>
+                  </article>
+                </TiltCard>
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+
+      <WaveDivider bgClass="bg-ocean" fillClass="text-sand" midClass="text-teal-400/30" backClass="text-teal/40" />
+
+      {/* How a lesson flows */}
       <section className="bg-sand py-16 sm:py-24">
         <Container>
           <SectionHeading
             center
             eyebrow="What to expect"
-            title="Inside a typical 2-hour beach session"
-            intro="No rush, no pressure — just clear pointers on the sand and plenty of water time in Weligama's forgiving bay."
+            title="Inside a Salty Waves surf lesson"
+            intro="No rush, no pressure — just clear guidance on the sand and relaxed water time in Weligama's forgiving sandy bay."
           />
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -222,22 +299,26 @@ export default function SurfLessonsPage() {
                 <ShieldCheck className="h-6 w-6 text-teal" aria-hidden="true" /> What to bring
               </h3>
               <ul className="mt-4 grid gap-2.5 text-sm text-ink/80 sm:grid-cols-2">
-                {["Swimwear & towel", "Zinc / reef-safe sunscreen", "Drinking water", "Basic swimming confidence"].map(
-                  (it) => (
-                    <li key={it} className="flex items-center gap-2">
-                      <Check className="h-4 w-4 shrink-0 text-sunset" aria-hidden="true" /> {it}
-                    </li>
-                  ),
-                )}
+                {[
+                  "Swimwear & towel",
+                  "Zinc / reef-safe sunscreen",
+                  "Drinking water (included in packages)",
+                  "Basic swimming confidence",
+                ].map((it) => (
+                  <li key={it} className="flex items-center gap-2">
+                    <Check className="h-4 w-4 shrink-0 text-sunset" aria-hidden="true" /> {it}
+                  </li>
+                ))}
               </ul>
             </div>
             <div className="rounded-2xl bg-sand-50 p-5 text-sm text-ink/75">
               <p className="font-bold text-ocean">Already comfortable paddling out?</p>
               <p className="mt-1">
-                Skip the coached session and rent a board hourly, daily or weekly right from our rack ({business.hours.display}).
+                Rent any board straight from our rack for <strong>LKR 1,000/hour</strong> or{" "}
+                <strong>LKR 4,000/day</strong> ({business.hours.display}).
               </p>
-              <ButtonLink href="/surfboard-rental-weligama/" variant="secondary" size="sm" className="mt-4">
-                Browse rental boards <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <ButtonLink href="/booking/?service=rental" variant="secondary" size="sm" className="mt-4">
+                Book a board rental <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
             </div>
           </div>
@@ -247,11 +328,11 @@ export default function SurfLessonsPage() {
       <WaveDivider bgClass="bg-sand" fillClass="text-sand-50" midClass="text-teal/10" backClass="text-sand-200/70" />
 
       <CtaBand
-        title="Ready for your first Weligama wave?"
-        subtitle="Send a session enquiry with your preferred date, start time and group size."
+        title="Ready for your Weligama wave?"
+        subtitle="Send an enquiry for a single surf lesson or 3, 5 or 7-day surf package."
         primaryHref="/booking/?service=lesson"
-        primaryLabel="Request a session"
-        whatsappText="Hi Salty Waves! 🌊 I'd like to ask about a beginner beach surf session in Weligama."
+        primaryLabel="Book a lesson or package"
+        whatsappText="Hi Salty Waves! 🌊 I'd like to enquire about surf lessons / surf packages in Weligama."
       />
     </>
   );

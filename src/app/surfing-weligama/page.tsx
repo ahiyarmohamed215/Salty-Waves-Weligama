@@ -44,12 +44,12 @@ const spots = [
 ];
 
 const sizeGuide = [
-  { exp: "First-timer / Beginner", weight: "Under 65 kg", board: "7'6\" – 8'0\" Softboard", link: "/surfboard-rental-weligama/softboard-8ft/" },
-  { exp: "First-timer / Beginner", weight: "65 – 90+ kg", board: "8'0\" – 9'0\" Softboard", link: "/surfboard-rental-weligama/softboard-9ft/" },
-  { exp: "Catching green waves", weight: "Most riders", board: "7'2\" Mid-length", link: "/surfboard-rental-weligama/midlength-7ft2/" },
-  { exp: "Trimming & cruising", weight: "Most riders", board: "9'2\" Classic Longboard", link: "/surfboard-rental-weligama/longboard-9ft2/" },
-  { exp: "Intermediate turning", weight: "Light – Medium", board: "5'8\" Twin Fish", link: "/surfboard-rental-weligama/fish-5ft8/" },
-  { exp: "Experienced surfer", weight: "Experienced", board: "6'0\" Shortboard", link: "/surfboard-rental-weligama/shortboard-6ft/" },
+  { exp: "First-timer / Beginner", weight: "Under 65 kg", board: "7'6\" – 8'0\" Softboard" },
+  { exp: "First-timer / Beginner", weight: "65 – 90+ kg", board: "8'0\" – 9'0\" Softboard" },
+  { exp: "Catching green waves", weight: "Most riders", board: "7'2\" Mid-length" },
+  { exp: "Trimming & cruising", weight: "Most riders", board: "9'0\"+ Classic Longboard" },
+  { exp: "Intermediate turning", weight: "Light – Medium", board: "5'8\" Twin Fish" },
+  { exp: "Experienced surfer", weight: "Experienced", board: "6'0\" Shortboard" },
 ];
 
 const etiquette = [
@@ -170,7 +170,7 @@ export default function SurfingWeligamaPage() {
           <p className="mt-6 text-sm text-ink/65">
             Looking to stay in one spot for your trip? A{" "}
             <Link href="/pricing/" className="font-bold text-teal underline underline-offset-4">
-              daily or weekly board rental
+              hourly or daily board rental
             </Link>{" "}
             gives you the freedom to chase the cleanest morning tide.
           </p>
@@ -186,22 +186,21 @@ export default function SurfingWeligamaPage() {
             <SectionHeading
               eyebrow="Board sizing"
               title="Quick surfboard size guide"
-              intro="A bigger, higher-volume board catches more waves and makes learning much more fun. Start with extra float if you're between sizes."
+              intro="No need to choose a size online — our crew fits you on the beach. Here is a quick reference of what works best in Weligama Bay."
             />
             <Link
-              href="/surfboard-rental-weligama/"
+              href="/booking/?service=rental"
               className="inline-flex items-center gap-1.5 font-bold text-sunset hover:underline"
             >
-              Browse all boards <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Book a board rental <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
           {/* Mobile size-guide cards */}
           <div className="mt-7 grid gap-3 sm:grid-cols-2 md:hidden">
             {sizeGuide.map((row) => (
-              <Link
+              <div
                 key={`${row.exp}-${row.weight}`}
-                href={row.link}
-                className="btn-wave btn-wave-light flex flex-col justify-between rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ocean/8"
+                className="flex flex-col justify-between rounded-2xl bg-white p-4 shadow-soft ring-1 ring-ocean/8"
               >
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-ink/55">{row.weight}</p>
@@ -209,22 +208,20 @@ export default function SurfingWeligamaPage() {
                 </div>
                 <div className="mt-3 flex items-center justify-between gap-2">
                   <span className="font-display text-base font-bold text-teal">{row.board}</span>
-                  <span className="text-xs font-bold text-sunset">View →</span>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
 
           <div className="mt-8 hidden overflow-hidden rounded-3xl bg-white shadow-soft ring-1 ring-ocean/8 md:block">
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                 <caption className="visually-hidden">Suggested surfboard size by experience and rider weight</caption>
                 <thead>
                   <tr className="bg-ocean text-white">
                     <th scope="col" className="px-6 py-4 font-display text-xs font-bold uppercase tracking-wider">Experience</th>
                     <th scope="col" className="px-4 py-4 font-display text-xs font-bold uppercase tracking-wider">Approx. weight</th>
-                    <th scope="col" className="px-4 py-4 font-display text-xs font-bold uppercase tracking-wider">Suggested board</th>
-                    <th scope="col" className="px-6 py-4 text-right font-display text-xs font-bold uppercase tracking-wider">Inspect</th>
+                    <th scope="col" className="px-6 py-4 font-display text-xs font-bold uppercase tracking-wider">Suggested board</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-ocean/8">
@@ -232,12 +229,7 @@ export default function SurfingWeligamaPage() {
                     <tr key={`${row.exp}-${row.weight}`} className="hover:bg-sand-50">
                       <td className="px-6 py-4 font-semibold text-ocean">{row.exp}</td>
                       <td className="px-4 py-4 text-ink/75">{row.weight}</td>
-                      <td className="px-4 py-4 font-bold text-teal">{row.board}</td>
-                      <td className="px-6 py-4 text-right">
-                        <Link href={row.link} className="font-bold text-sunset hover:underline">
-                          View board →
-                        </Link>
-                      </td>
+                      <td className="px-6 py-4 font-bold text-teal">{row.board}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -267,7 +259,7 @@ export default function SurfingWeligamaPage() {
             <p className="mt-6 text-sm text-ink/65">
               Never surfed before? Check our{" "}
               <Link href="/surf-lessons/" className="font-bold text-teal underline underline-offset-4">
-                beginner beach surf sessions
+                surf lessons &amp; multi-day packages
               </Link>{" "}
               for a relaxed safety briefing and sand practice first.
             </p>

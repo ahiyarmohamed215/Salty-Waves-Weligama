@@ -44,7 +44,7 @@ export function CtaBand({
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-5 sm:text-lg">{text}</p>
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-9 sm:flex-row sm:items-center">
               <ButtonLink href="/booking/" size="lg">
-                Rent a Board <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                Book Now <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </ButtonLink>
               <WhatsAppLink location={location} message={whatsappMessage} variant="outline-light" size="lg" />
             </div>

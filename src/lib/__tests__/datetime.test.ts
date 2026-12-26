@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   addHours,
   collectionSlots,
+  expectedLessonEnd,
   expectedReturn,
   isPast,
   nowInColombo,
@@ -31,14 +32,16 @@ describe("Asia/Colombo datetime utilities", () => {
     expect(isPast("2026-12-16", "07:00", fixedNow)).toBe(false);
   });
 
-  it("computes hourly, daily and weekly expected returns including month/year rollover", () => {
+  it("computes hourly and daily expected returns including month/year rollover", () => {
     expect(expectedReturn("2026-12-15", "08:00", "hourly", 2)).toEqual({ date: "2026-12-15", time: "10:00" });
     expect(expectedReturn("2026-12-30", "09:00", "daily", 3)).toEqual({ date: "2027-01-02", time: "09:00" });
-    expect(expectedReturn("2026-12-28", "08:00", "weekly", 1)).toEqual({ date: "2027-01-04", time: "08:00" });
   });
 
-  it("supports fractional hours for lessons", () => {
+  it("supports fractional hours for single lessons and multi-day surf packages", () => {
     expect(addHours("2026-12-15", "08:30", 1.5)).toEqual({ date: "2026-12-15", time: "10:00" });
+    expect(expectedLessonEnd("2026-12-15", "09:00", 1, 1)).toEqual({ date: "2026-12-15", time: "10:00" });
+    expect(expectedLessonEnd("2026-12-30", "09:00", 1.5, 3)).toEqual({ date: "2027-01-01", time: "10:30" });
+    expect(expectedLessonEnd("2026-12-15", "09:00", 1.5, 7)).toEqual({ date: "2026-12-21", time: "10:30" });
   });
 
   it("validates opening hours (06:30–18:30) and flags hourly return after closing", () => {

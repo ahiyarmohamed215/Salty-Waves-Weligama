@@ -23,30 +23,27 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { Container, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { TiltCard } from "@/components/ui/TiltCard";
-import { BoardArt } from "@/components/boards/BoardArt";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { OceanPulse } from "@/components/ui/OceanPulse";
 import { PalmDecor } from "@/components/ui/PalmDecor";
 import { CtaBand } from "@/components/ui/CtaBand";
-import { boards, categoryBlurbs, categoryLabels, minRate, stockedCategories } from "@/data/boards";
-import { lessons } from "@/data/lessons";
+import { singleLessons, surfPackages } from "@/data/lessons";
 import { faqs } from "@/data/faqs";
 import { reviews } from "@/data/reviews";
 import { business } from "@/data/business";
-import { packageHighlights, periodConfig } from "@/data/pricing";
+import { packageHighlights, periodConfig, RENTAL_RATES } from "@/data/pricing";
 import { formatLKR } from "@/lib/pricing";
-import { cn } from "@/lib/utils";
 import type { RentalPeriod } from "@/types/board";
 
 export const metadata: Metadata = {
-  title: { absolute: "Surfboard Rental Weligama, Sri Lanka | Salty Waves" },
+  title: { absolute: "Surfboard Rental & Surf Lessons Weligama, Sri Lanka | Salty Waves" },
   description:
-    "Rent a surfboard in Weligama with Salty Waves. Explore boards, flexible rental packages, beginner beach surf sessions and easy WhatsApp booking.",
+    "Rent a surfboard (LKR 1,000/hr or LKR 4,000/day), book surf lessons with Dila, or join a 3, 5 or 7-day surf package on Weligama Bay with Salty Waves.",
   alternates: { canonical: "/" },
   openGraph: {
     url: "/",
-    title: "Surfboard Rental Weligama, Sri Lanka | Salty Waves",
-    description: "Explore boards, flexible rental packages and easy WhatsApp booking on Weligama Bay.",
+    title: "Surfboard Rental & Surf Lessons Weligama, Sri Lanka | Salty Waves",
+    description: "Flat LKR board rentals, coached surf lessons and 3, 5 & 7-day surf packages on Weligama Bay.",
     images: [{ url: "/images/og/og-default.jpg", width: 1200, height: 630, alt: "Weligama Bay at sunset" }],
   },
 };
@@ -54,28 +51,28 @@ export const metadata: Metadata = {
 const services = [
   {
     title: "Surfboard Rentals",
-    text: "Softboards, mid-lengths, longboards, fish and shortboards — hourly, daily or weekly. Leash included with every board.",
-    href: "/surfboard-rental-weligama/",
-    cta: "Browse the fleet",
+    text: "Flat LKR 1,000/hour or LKR 4,000/day per board. Just tell us how many boards and hours/days — our crew fits you on the beach.",
+    href: "/booking/?service=rental",
+    cta: "Book a board rental",
     image: "/images/home/rental-rack.webp",
     alt: "Salty Waves wooden surfboard rack and rash vests under beach trees overlooking Taprobane Island at sunrise",
     imgPos: "object-[50%_74%]",
     icon: Package,
   },
   {
-    title: "Beach Surf Sessions",
-    text: "Never surfed before? Start on the sand with safety and pop-up practice, then catch whitewash with a coach close by.",
+    title: "Surf Lessons with Dila",
+    text: "Beginner (1h), Group, Intermediate and Private 1-to-1 (1.5h) lessons in Weligama Bay — board, leash and rash vest included.",
     href: "/surf-lessons/",
-    cta: "See sessions",
+    cta: "See lessons",
     image: "/images/home/lesson-beach.webp",
     alt: "Surf instructor coaching four beginner surfers standing on teal and yellow softboards on Weligama Beach at sunrise",
     imgPos: "object-center",
     icon: Users,
   },
   {
-    title: "Holiday Rental Packages",
-    text: "Staying a while? Keep a board all week at our best rate and surf Weligama, Mirissa and the south coast on your own schedule.",
-    href: "/pricing/",
+    title: "3, 5 & 7-Day Surf Packages",
+    text: "Daily coached surf lessons plus 1 hour free sun bed every day of your package, and a complimentary king coconut & water.",
+    href: "/surf-lessons/#packages",
     cta: "View packages",
     image: "/images/gallery/beach-sunrise-cabanas.webp",
     alt: "Turquoise beach cabanas and teal rental surfboards on Weligama Bay at pink sunrise",
@@ -85,23 +82,38 @@ const services = [
 ];
 
 const steps = [
-  { icon: Waves, title: "Choose your board", text: "Browse the fleet or tap “Help me choose” and we'll recommend one." },
-  { icon: CalendarDays, title: "Pick date & time", text: "Hourly, daily or weekly — see your estimated price instantly." },
-  { icon: Send, title: "Send your enquiry", text: "By WhatsApp or email. We confirm availability and the final price." },
-  { icon: Sparkles, title: "Collect & surf", text: "Pick up on Weligama Beach, pay in person and paddle out." },
+  {
+    icon: Waves,
+    title: "Choose rental or lesson",
+    text: "Pick surfboard rental (boards + hours or days) or a surf lesson / 3, 5 or 7-day package.",
+  },
+  {
+    icon: CalendarDays,
+    title: "Pick date & time",
+    text: "Choose your Sri Lanka start time and see your exact LKR total right away.",
+  },
+  {
+    icon: Send,
+    title: "Send your enquiry",
+    text: "By WhatsApp or email. We confirm availability and schedule manually.",
+  },
+  {
+    icon: Sparkles,
+    title: "Sign, collect & surf",
+    text: "Sign our quick agreement on the beach, get fitted with the right board and paddle out.",
+  },
 ];
 
 const why = [
-  { icon: BadgeCheck, title: "Well-kept boards", text: "Boards are checked, cleaned and waxed between rentals." },
-  { icon: HeartHandshake, title: "Clear, fair prices", text: "Simple per-board rates in LKR. No hidden extras or surprise fees." },
-  { icon: MapPin, title: "Right on the beach", text: "Collect your board steps away from Weligama's gentle beach break." },
-  { icon: MessageCircle, title: "Friendly local crew", text: "Ask us anything on WhatsApp — sizes, conditions or the best tide." },
+  { icon: BadgeCheck, title: "Well-kept boards", text: "Boards are rinsed, checked and matched to your level on the beach." },
+  { icon: HeartHandshake, title: "Clear, fair prices", text: "Flat LKR 1,000/hr & LKR 4,000/day board rates and transparent lesson pricing." },
+  { icon: MapPin, title: "Right on the beach", text: "Steps from Weligama Bay's gentle sandy break on Beach Road." },
+  { icon: MessageCircle, title: "Friendly local crew", text: "Tharushi, Achi, Dila & Sanji — ask us anything on WhatsApp." },
 ];
 
-const periods: RentalPeriod[] = ["hourly", "daily", "weekly"];
+const periods: RentalPeriod[] = ["hourly", "daily"];
 
 export default function HomePage() {
-  const cats = stockedCategories();
   const homeFaqs = faqs.slice(0, 5);
 
   return (
@@ -114,12 +126,12 @@ export default function HomePage() {
           {Array.from({ length: 2 }).map((_, k) => (
             <div key={k} className="flex gap-8 sm:gap-10">
               {[
-                "Surfboard rentals",
-                "Beach surf sessions",
+                "Board rentals · LKR 1,000/hr",
+                "Full day · LKR 4,000",
+                "Surf lessons with Dila",
+                "3, 5 & 7-day packages",
+                "Free sun bed & king coconut",
                 "Down South Sri Lanka",
-                "Softboards",
-                "Longboards",
-                "Weekly packages",
                 "Weligama Bay",
                 "Pay on collection",
                 "WhatsApp booking",
@@ -151,10 +163,10 @@ export default function HomePage() {
                   Everything you need to <span className="text-teal">surf Weligama</span>
                 </>
               }
-              intro="Whether you're a first-timer on holiday or an experienced surfer travelling light, we'll get you in the water fast."
+              intro="Whether you're a first-timer booking a lesson or an experienced surfer grabbing a board for a few hours or days, we'll get you in the water fast."
             />
             <ButtonLink href="/booking/" variant="secondary" className="w-full sm:w-auto lg:self-auto">
-              Start an enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Book now <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </div>
           <div className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-3">
@@ -200,12 +212,11 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Rolling ocean transition into fleet */}
       <WaveDivider bgClass="bg-sand-50" fillClass="text-ocean" midClass="text-teal/35" backClass="text-teal-400/20" />
 
-      {/* Board categories — 3D floating boards */}
+      {/* Rentals & Packages on Dark Ocean */}
       <section className="grain relative overflow-hidden bg-ocean py-16 text-white sm:py-24 lg:py-28">
-        <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute -inset-12 opacity-65" />
+        <div aria-hidden="true" className="ocean-caustics pointer-events-none absolute -inset-12 opacity-60" />
         <PalmDecor side="left" className="pointer-events-none absolute -left-14 top-10 hidden h-72 w-64 text-white/[0.05] md:block" />
         <PalmDecor side="right" className="pointer-events-none absolute -right-10 bottom-10 h-60 w-52 text-white/[0.06] sm:h-72 sm:w-64" />
 
@@ -213,142 +224,97 @@ export default function HomePage() {
           <SectionHeading
             light
             center
-            eyebrow="The fleet"
-            title="Find your perfect board"
-            intro="From soft, stable foamies for your first wave to responsive shortboards for the reef. Every board comes with a leash."
+            eyebrow="Rates & packages"
+            title="Simple, transparent LKR pricing"
+            intro="Flat hourly and daily board rental rates with zero guesswork, plus 3, 5 and 7-day coached surf packages."
           />
-          <div className="mt-12 grid grid-cols-2 gap-3.5 sm:mt-16 sm:gap-6 lg:grid-cols-5">
-            {cats.map((cat, i) => {
-              const sample = boards.find((b) => b.category === cat)!;
-              const from = Math.min(...boards.filter((b) => b.category === cat).map((b) => b.rates.hourly));
-              const isOddLast = i === cats.length - 1 && cats.length % 2 === 1;
-              return (
-                <TiltCard
-                  key={cat}
-                  max={14}
-                  className={cn("reveal rounded-[1.5rem] sm:rounded-[1.75rem]", isOddLast && "col-span-2 lg:col-span-1")}
-                >
-                  <Link
-                    href={`/surfboard-rental-weligama/?type=${cat}`}
-                    className="group relative flex h-full flex-col items-center rounded-[1.5rem] border border-white/12 bg-white/[0.07] p-3.5 pb-5 text-center backdrop-blur-md transition-colors hover:bg-white/[0.14] sm:rounded-[1.75rem] sm:p-4 sm:pb-6 lg:[transform-style:preserve-3d]"
-                  >
-                    <div
-                      className={cn(
-                        "relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-[1.1rem] bg-white/[0.04] bg-cover bg-center ring-1 ring-white/12 sm:rounded-[1.25rem] lg:[transform-style:preserve-3d]",
-                        isOddLast && "mx-auto max-w-[200px] lg:max-w-none",
-                      )}
-                      style={sample.image ? { backgroundImage: `url(${sample.image})` } : undefined}
-                    >
-                      {sample.image ? (
-                        <>
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={sample.image}
-                            alt={`${categoryLabels[cat]} surfboard rental preview — ${sample.name} on Weligama Beach`}
-                            loading="eager"
-                            className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-                          />
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ocean/35 via-transparent to-transparent"
-                          />
-                        </>
-                      ) : (
-                        <>
-                          <div aria-hidden="true" className="absolute inset-x-6 bottom-3 h-4 rounded-[50%] bg-black/35 blur-md" />
-                          <BoardArt
-                            category={cat}
-                            art={sample.art}
-                            className="tilt-pop float-slow mx-auto h-[84%] w-auto drop-shadow-[0_25px_25px_rgb(0_0_0/0.35)]"
-                          />
-                        </>
-                      )}
-                    </div>
-                    <h3 className="mt-4 text-lg font-bold sm:mt-5 sm:text-xl" style={{ animationDelay: `${i * -1.2}s` }}>
-                      {categoryLabels[cat]}
-                    </h3>
-                    <p className="mt-1 text-xs text-white/70 sm:text-sm">{categoryBlurbs[cat]}</p>
-                    <p className="mt-3 text-xs font-bold text-sunset sm:mt-4 sm:text-sm">from {formatLKR(from)}/hr</p>
-                  </Link>
-                </TiltCard>
-              );
-            })}
-          </div>
-          <div className="mt-10 flex flex-col justify-center gap-3 sm:mt-12 sm:flex-row">
-            <ButtonLink href="/surfboard-rental-weligama/" variant="light">
-              View all boards <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href="/booking/?board=help-me-choose" variant="outline-light">
-              Help me choose
-            </ButtonLink>
-          </div>
-        </Container>
-      </section>
-
-      <WaveDivider bgClass="bg-ocean" fillClass="text-sand-50" midClass="text-teal-400/30" backClass="text-teal/40" />
-
-      {/* Packages */}
-      <section className="py-16 sm:py-24 lg:py-28">
-        <Container>
-          <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
-            <SectionHeading
-              eyebrow="Rental packages"
-              title="Simple, flexible pricing"
-              intro="Per board, in Sri Lankan Rupees. Rent for an hour, a day or your whole stay."
-            />
-            <PlaceholderBadge label="Example rates — owner to confirm" />
-          </div>
           <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3">
             {periods.map((p) => {
               const popular = p === "daily";
+              const cfg = periodConfig[p];
               return (
                 <TiltCard key={p} max={6} className="reveal rounded-[2rem]">
                   <div
                     className={
                       popular
-                        ? "relative flex h-full flex-col rounded-[2rem] bg-ocean p-7 text-white shadow-lift sm:p-8"
-                        : "relative flex h-full flex-col rounded-[2rem] bg-white p-7 shadow-soft ring-1 ring-ocean/5 sm:p-8"
+                        ? "relative flex h-full flex-col rounded-[2rem] border-2 border-sunset bg-white p-7 text-ocean shadow-lift sm:p-8"
+                        : "relative flex h-full flex-col rounded-[2rem] border border-white/15 bg-white/[0.08] p-7 text-white backdrop-blur-md sm:p-8"
                     }
                   >
                     {popular && (
                       <span className="tilt-pop absolute -top-3 right-6 rounded-full bg-sunset px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-soft sm:right-8">
-                        Most popular
+                        Full day hire
                       </span>
                     )}
-                    <h3 className={popular ? "text-xl font-bold text-teal-200" : "text-xl font-bold text-teal"}>
-                      {periodConfig[p].label}
+                    <h3 className={popular ? "text-xl font-bold text-teal" : "text-xl font-bold text-teal-200"}>
+                      {cfg.label} board rental
                     </h3>
                     <p className="mt-4">
-                      <span className="text-sm opacity-65">from </span>
-                      <span className="font-display text-4xl font-bold sm:text-5xl">{formatLKR(minRate(p))}</span>
-                      <span className="opacity-65"> / {periodConfig[p].unit}</span>
+                      <span className="font-display text-4xl font-bold sm:text-5xl">{formatLKR(cfg.rate)}</span>
+                      <span className="opacity-65"> / {cfg.unit}</span>
                     </p>
                     <ul className="mt-6 flex-1 space-y-3 text-sm sm:text-base">
                       {packageHighlights[p].map((h) => (
                         <li key={h} className="flex items-start gap-3">
                           <Check className="mt-0.5 h-5 w-5 shrink-0 text-sunset" aria-hidden="true" />
-                          <span className={popular ? "text-white/90" : "text-ink/75"}>{h}</span>
+                          <span className={popular ? "text-ink/80" : "text-white/90"}>{h}</span>
                         </li>
                       ))}
                     </ul>
-                    <ButtonLink href={`/booking/?period=${p}`} variant={popular ? "primary" : "secondary"} className="mt-8 w-full">
-                      Enquire {periodConfig[p].label.toLowerCase()}
+                    <ButtonLink
+                      href={`/booking/?service=rental&period=${p}`}
+                      variant={popular ? "primary" : "light"}
+                      className="mt-8 w-full"
+                    >
+                      Book {cfg.label.toLowerCase()} rental
                     </ButtonLink>
                   </div>
                 </TiltCard>
               );
             })}
+
+            {/* Multi-day Surf Packages card */}
+            <TiltCard max={6} className="reveal rounded-[2rem]">
+              <div className="relative flex h-full flex-col rounded-[2rem] border border-white/15 bg-white/[0.08] p-7 text-white backdrop-blur-md sm:p-8">
+                <span className="tilt-pop absolute -top-3 right-6 rounded-full bg-teal px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-soft sm:right-8">
+                  Best value
+                </span>
+                <h3 className="text-xl font-bold text-teal-200">3, 5 &amp; 7-Day Surf Packages</h3>
+                <p className="mt-4">
+                  <span className="text-sm opacity-65">from </span>
+                  <span className="font-display text-4xl font-bold text-sunset sm:text-5xl">
+                    {formatLKR(surfPackages[0].pricePerPerson)}
+                  </span>
+                  <span className="opacity-65"> / 3 days</span>
+                </p>
+                <ul className="mt-6 flex-1 space-y-3 text-sm sm:text-base">
+                  {[
+                    "3 days LKR 19,000 · 5 days LKR 30,000 · 7 days LKR 43,000",
+                    "1 coached surf lesson per day (board & rash vest)",
+                    "1 hour free sun bed every day + free king coconut & water",
+                  ].map((h) => (
+                    <li key={h} className="flex items-start gap-3">
+                      <Check className="mt-0.5 h-5 w-5 shrink-0 text-sunset" aria-hidden="true" />
+                      <span className="text-white/90">{h}</span>
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink href="/booking/?service=lesson&tab=package" variant="light" className="mt-8 w-full">
+                  Book a surf package
+                </ButtonLink>
+              </div>
+            </TiltCard>
           </div>
-          <p className="mt-8 text-center text-sm text-ink/60">
-            Estimate example: 2 boards × 2 hours × {formatLKR(1000)} = {formatLKR(4000)}.{" "}
-            <Link href="/pricing/" className="font-semibold text-teal underline underline-offset-4">
+          <p className="mt-8 text-center text-sm text-white/70">
+            Example: 2 boards × 2 hours × {formatLKR(RENTAL_RATES.hourly)} = {formatLKR(4000)}.{" "}
+            <Link href="/pricing/" className="font-semibold text-teal-200 underline underline-offset-4 hover:text-white">
               See full price list
             </Link>
           </p>
         </Container>
       </section>
 
-      <WaveDivider bgClass="bg-sand-50" fillClass="text-sand" midClass="text-sand-200/70" backClass="text-teal/10" />
+      <WaveDivider bgClass="bg-ocean" fillClass="text-sand" midClass="text-teal-400/30" backClass="text-teal/40" />
 
       {/* How it works */}
       <section className="relative overflow-hidden bg-sand py-16 sm:py-24 lg:py-28">
@@ -377,14 +343,14 @@ export default function HomePage() {
             ))}
           </ol>
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink/60 sm:mt-10">
-            An enquiry is not a confirmed reservation — we check availability and confirm the final price manually. No online payment required.
+            An enquiry is not an instant confirmed reservation — we check availability and confirm manually. No online payment required.
           </p>
         </Container>
       </section>
 
       <WaveDivider bgClass="bg-sand" fillClass="text-sand-50" midClass="text-teal/10" backClass="text-sand-200/70" />
 
-      {/* Surf sessions */}
+      {/* Surf lessons */}
       <section className="py-16 sm:py-24 lg:py-28">
         <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="reveal reveal-left relative [perspective:1400px]">
@@ -401,21 +367,21 @@ export default function HomePage() {
             </div>
             <div className="float-slow absolute bottom-3 right-3 rounded-2xl bg-white/95 p-3.5 shadow-lift backdrop-blur sm:-bottom-6 sm:-right-4 sm:rounded-3xl sm:p-5">
               <p className="flex items-center gap-2 text-xs font-bold text-ocean sm:text-sm">
-                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> Sessions from 2 hours
+                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> Beginner 1h · Others 1.5h
               </p>
-              <p className="mt-0.5 text-[0.7rem] text-ink/65 sm:mt-1 sm:text-xs">Softboard, leash &amp; rash vest included</p>
+              <p className="mt-0.5 text-[0.7rem] text-ink/65 sm:mt-1 sm:text-xs">Board, leash &amp; rash vest included</p>
             </div>
             <div aria-hidden="true" className="absolute -left-4 -top-4 -z-10 hidden h-36 w-36 rounded-[2rem] bg-sunset/20 sm:block" />
           </div>
 
           <div>
             <SectionHeading
-              eyebrow="Learn on the beach"
+              eyebrow="Surf lessons with Dila"
               title="Your first wave starts on the sand"
-              intro="Weligama Bay's gentle, sandy-bottom waves make it one of Sri Lanka's best places to learn. Our relaxed beach sessions cover safety, paddling and pop-ups before you head into the whitewater."
+              intro="Weligama Bay's gentle, sandy-bottom waves make it one of Sri Lanka's best places to learn. Join a Beginner, Group, Intermediate or Private 1-to-1 lesson — or book a 3, 5 or 7-day surf package."
             />
             <ul className="mt-7 space-y-3 sm:mt-8">
-              {lessons.slice(0, 3).map((l) => (
+              {singleLessons.map((l) => (
                 <li key={l.id} className="reveal">
                   <Link
                     href={`/booking/?service=lesson&session=${l.slug}`}
@@ -439,9 +405,11 @@ export default function HomePage() {
             </ul>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <ButtonLink href="/surf-lessons/" variant="secondary" className="w-full sm:w-auto">
-                All surf sessions <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                All lessons &amp; packages <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
-              <PlaceholderBadge label="Sessions & prices — owner to confirm" />
+              <ButtonLink href="/booking/?service=lesson&tab=package" variant="ghost" className="w-full border border-ocean/15 sm:w-auto">
+                3, 5 &amp; 7-day packs
+              </ButtonLink>
             </div>
           </div>
         </Container>

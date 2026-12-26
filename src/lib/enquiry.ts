@@ -1,8 +1,8 @@
 import type { EnquiryData } from "@/types/booking";
-import { getBoardById, HELP_ME_CHOOSE } from "@/data/boards";
-import { getLessonById } from "@/data/lessons";
+import { formatLessonDuration, getLessonById } from "@/data/lessons";
+import { periodConfig } from "@/data/pricing";
 import { durationLabel, formatLKR, lessonEstimate, rentalEstimate } from "@/lib/pricing";
-import { addHours, expectedReturn, formatWall, nowInColombo } from "@/lib/datetime";
+import { expectedLessonEnd, expectedReturn, formatWall, nowInColombo } from "@/lib/datetime";
 
 // Unambiguous alphabet (excludes 0/O, 1/I/L)
 const ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
@@ -30,41 +30,40 @@ export function describeSelection(data: EnquiryData) {
   if (data.service === "lesson") {
     const session = data.sessionId ? getLessonById(data.sessionId) : undefined;
     const est = lessonEstimate(data.sessionId, data.participants);
-    const ret = session ? addHours(data.date, data.time, session.durationHours) : null;
+    const ret = session
+      ? expectedLessonEnd(data.date, data.time, session.durationHours, session.days ?? 1)
+      : null;
+    const isPackage = session?.kind === "package";
     return {
-      heading: "SALTY WAVES — SURF SESSION ENQUIRY",
-      itemLabel: session ? session.name : "Beach surf session",
-      itemLine: `Session: ${session ? session.name : "Beach surf session"} | Participants: ${data.participants}`,
-      durationText: session ? `${session.durationHours} ${session.durationHours === 1 ? "hour" : "hours"}` : "—",
+      heading: isPackage ? "SALTY WAVES — SURF PACKAGE ENQUIRY" : "SALTY WAVES — SURF LESSON ENQUIRY",
+      itemLabel: session ? session.name : "Surf lesson",
+      itemLine: `${isPackage ? "Package" : "Lesson"}: ${session ? session.name : "Surf lesson"} | Participants: ${data.participants}`,
+      durationText: session ? formatLessonDuration(session) : "—",
       returnWall: ret,
       estimateText: est ? formatLKR(est.total) : "To be confirmed",
       estimateNumeric: est?.total ?? 0,
-      isFromPrice: false,
     };
   }
 
-  const isHelp = data.boardId === HELP_ME_CHOOSE;
-  const board = data.boardId && !isHelp ? getBoardById(data.boardId) : undefined;
-  const boardName = isHelp ? "Help me choose" : board ? `${board.name} (${board.id})` : "Selected board";
-  const est = rentalEstimate(data.boardId, data.period, data.duration, data.quantity);
+  const periodLabel = periodConfig[data.period].label;
+  const est = rentalEstimate(data.period, data.duration, data.quantity);
   const ret = expectedReturn(data.date, data.time, data.period, data.duration);
-  const estimateText = est ? `${est.isFromPrice ? "From " : ""}${formatLKR(est.total)}` : "To be confirmed";
+  const estimateText = est ? formatLKR(est.total) : "To be confirmed";
 
   return {
     heading: "SALTY WAVES — RENTAL ENQUIRY",
-    itemLabel: boardName,
-    itemLine: `Board: ${boardName} | Quantity: ${data.quantity}`,
+    itemLabel: `Surfboard Rental (${periodLabel})`,
+    itemLine: `Rental: Surfboard Rental (${periodLabel}) | Boards: ${data.quantity}`,
     durationText: durationLabel(data.period, data.duration),
     returnWall: ret,
     estimateText,
     estimateNumeric: est?.total ?? 0,
-    isFromPrice: est?.isFromPrice ?? false,
   };
 }
 
 /**
- * Plain-text enquiry message matching SRS Section 06B format.
- * Reused verbatim for WhatsApp wa.me links, clipboard copy and EmailJS body.
+ * Plain-text enquiry message reused verbatim for WhatsApp wa.me links,
+ * clipboard copy and EmailJS body.
  */
 export function buildEnquiryMessage(data: EnquiryData, reference: string): string {
   const s = describeSelection(data);
@@ -90,9 +89,15 @@ export function buildEnquiryMessage(data: EnquiryData, reference: string): strin
 /** Flat template parameters for the fixed owner-approved EmailJS template. */
 export function buildEmailParams(data: EnquiryData, reference: string): Record<string, string> {
   const s = describeSelection(data);
+  const session = data.service === "lesson" && data.sessionId ? getLessonById(data.sessionId) : undefined;
   return {
     reference,
-    service_type: data.service === "lesson" ? "Beach Surf Session" : "Surfboard Rental",
+    service_type:
+      data.service === "lesson"
+        ? session?.kind === "package"
+          ? "Multi-Day Surf Package"
+          : "Surf Lesson"
+        : "Surfboard Rental",
     item_summary: s.itemLine,
     item_name: s.itemLabel,
     quantity: String(data.service === "lesson" ? data.participants : data.quantity),

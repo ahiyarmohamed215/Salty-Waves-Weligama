@@ -8,7 +8,7 @@ export function CtaBand({
   title = "The waves are calling. Grab a board.",
   subtitle = "Send an enquiry in under a minute — we'll confirm availability and the final price on WhatsApp or email.",
   primaryHref = "/booking/",
-  primaryLabel = "Rent a Board",
+  primaryLabel = "Book Now",
   whatsappText = defaultWhatsappMessage,
 }: {
   title?: string;

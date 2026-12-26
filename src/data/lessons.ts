@@ -1,78 +1,162 @@
 import type { LessonSession } from "@/types/booking";
 
 /**
- * BEACH SURF SESSIONS — ⚠️ PLACEHOLDER.
- * The SRS lists Salty Waves as rental-first. Only publish these once the owner
- * confirms the sessions are offered (or delivered by referred independent,
- * qualified instructors) and approves the prices.
+ * SURF LESSONS & MULTI-DAY PACKAGES — owner-confirmed offerings & LKR prices.
+ * Led by Salty Waves instructor Dila on Weligama Bay.
  */
 export const lessons: LessonSession[] = [
+  // Single surf lessons
   {
     id: "LS-BEGIN",
-    slug: "beginner-beach-session",
-    name: "First Wave Session",
-    short: "Your very first surf — on the sand, then in the whitewater.",
+    slug: "beginner-lesson",
+    kind: "lesson",
+    name: "Beginner Lesson",
+    short: "Your first surf — sand theory, pop-up practice and gentle whitewater.",
     description:
-      "A relaxed 2-hour introduction for complete beginners. Start on the beach with safety, paddling and pop-up practice, then head into gentle whitewater with a coach close by.",
-    durationHours: 2,
+      "A focused 1-hour introduction for complete beginners with our instructor Dila. Start on the sand with ocean safety, paddling and pop-up technique, then ride Weligama's gentle whitewater.",
+    durationHours: 1,
     pricePerPerson: 6000,
-    groupSize: "Max 4 per coach",
+    groupSize: "Small group",
     level: "Complete beginner",
     includes: ["Softboard + leash", "Rash vest", "Beach theory & safety", "In-water coaching"],
     startTimes: ["07:00", "09:00", "15:00"],
+    featured: true,
     image: "/images/home/lesson-beach.webp",
-    placeholder: true,
-  },
-  {
-    id: "LS-PRIVATE",
-    slug: "private-coaching",
-    name: "Private 1:1 Coaching",
-    short: "One coach, one surfer — the fastest way to progress.",
-    description:
-      "Personal coaching tailored to your level, from catching your first green wave to improving your bottom turn. Includes board choice from the fleet.",
-    durationHours: 1.5,
-    pricePerPerson: 9000,
-    groupSize: "1 surfer",
-    level: "All levels",
-    includes: ["Any rental board", "Personal coach", "Wave selection tips", "Progress feedback"],
-    startTimes: ["07:00", "08:30", "15:30"],
-    placeholder: true,
+    placeholder: false,
   },
   {
     id: "LS-GROUP",
-    slug: "friends-group-session",
-    name: "Friends & Family Session",
-    short: "Learn together — great for couples, families and groups.",
+    slug: "group-lesson",
+    kind: "lesson",
+    name: "Group Lesson",
+    short: "Learn together — fun 1.5-hour session for friends, couples and families.",
     description:
-      "A fun shared session for 2–6 people. Everyone gets a softboard, a quick beach briefing and coached time in the waves — memories guaranteed.",
-    durationHours: 2,
-    pricePerPerson: 5000,
-    groupSize: "2–6 people",
+      "A relaxed 1.5-hour shared surf lesson for friends, couples or fellow travellers. Everyone gets a suited board, a beach briefing and coached water time in Weligama Bay.",
+    durationHours: 1.5,
+    pricePerPerson: 6000,
+    groupSize: "2–6 surfers",
     level: "Beginner",
-    includes: ["Softboard + leash", "Group beach briefing", "In-water coaching", "Photos on request"],
+    includes: ["Softboard + leash", "Rash vest", "Group beach briefing", "1.5h coached water session"],
     startTimes: ["07:00", "09:00", "15:00"],
-    placeholder: true,
+    placeholder: false,
   },
   {
-    id: "LS-3DAY",
-    slug: "three-day-starter-pack",
-    name: "3-Day Starter Pack",
-    short: "Three coached sessions plus free board time between them.",
+    id: "LS-INTER",
+    slug: "intermediate-lesson",
+    kind: "lesson",
+    name: "Intermediate Lesson",
+    short: "Step up to unbroken green waves, positioning and smoother turns.",
     description:
-      "Three 2-hour coached sessions over three days, with a softboard to keep practising between sessions. The best value way to really learn to surf in Weligama.",
-    durationHours: 2,
-    pricePerPerson: 16000,
-    groupSize: "Max 4 per coach",
-    level: "Beginner",
-    includes: ["3 × 2h coached sessions", "Softboard for 3 days", "Rash vest", "Video tips (on request)"],
+      "A 1.5-hour coaching session for surfers already popping up in whitewater who want to paddle out back, read sets, catch clean green faces and refine bottom and top turns.",
+    durationHours: 1.5,
+    pricePerPerson: 6000,
+    groupSize: "Small group",
+    level: "Intermediate",
+    includes: ["Board matched to your level", "Rash vest", "Lineup & wave selection", "Green-wave & turn coaching"],
+    startTimes: ["07:00", "08:30", "15:30"],
+    placeholder: false,
+  },
+  {
+    id: "LS-PRIVATE",
+    slug: "private-lesson",
+    kind: "lesson",
+    name: "Private 1-to-1 Lesson",
+    short: "One instructor, one surfer — tailored 1.5-hour coaching at your pace.",
+    description:
+      "Dedicated 1-to-1 coaching for 1.5 hours tailored entirely to your level, whether you are standing up for the first time or dialing in turns on green waves. Includes board choice from our fleet.",
+    durationHours: 1.5,
+    pricePerPerson: 7000,
+    groupSize: "1-to-1",
+    level: "All levels",
+    includes: ["Any board from the fleet", "Rash vest", "Dedicated 1-to-1 instructor", "Personal wave & stance feedback"],
+    startTimes: ["07:00", "08:30", "15:30"],
+    placeholder: false,
+  },
+
+  // Multi-day surf packages
+  {
+    id: "PKG-3DAY",
+    slug: "3-day-surf-package",
+    kind: "package",
+    name: "3-Day Surf Package",
+    short: "3 daily surf lessons + 1h free sun bed every day + king coconut & water.",
+    description:
+      "Build real confidence across three consecutive days in Weligama Bay. Includes one coached surf lesson per day with board and rash vest, 1 hour of free sun bed use each day (3 days), plus a complimentary king coconut and water.",
+    durationHours: 1.5,
+    days: 3,
+    pricePerPerson: 19000,
+    groupSize: "Per person · 3 days",
+    level: "All levels",
+    includes: [
+      "1 surf lesson per day (3 lessons total)",
+      "Surfboard, leash & rash vest",
+      "1 hour free sun bed each day (3 days)",
+      "Free king coconut & water (once per package)",
+    ],
     startTimes: ["07:00", "09:00", "15:00"],
-    placeholder: true,
+    placeholder: false,
+  },
+  {
+    id: "PKG-5DAY",
+    slug: "5-day-surf-package",
+    kind: "package",
+    name: "5-Day Surf Package",
+    short: "5 daily surf lessons + 1h free sun bed every day + king coconut & water.",
+    description:
+      "Our sweet-spot surf progression week. Five daily coached lessons tailored as you improve, 1 hour of free sun bed relaxation every day (5 days), plus a complimentary king coconut and water.",
+    durationHours: 1.5,
+    days: 5,
+    pricePerPerson: 30000,
+    groupSize: "Per person · 5 days",
+    level: "All levels",
+    includes: [
+      "1 surf lesson per day (5 lessons total)",
+      "Surfboard, leash & rash vest",
+      "1 hour free sun bed each day (5 days)",
+      "Free king coconut & water (once per package)",
+    ],
+    startTimes: ["07:00", "09:00", "15:00"],
+    featured: true,
+    placeholder: false,
+  },
+  {
+    id: "PKG-7DAY",
+    slug: "7-day-surf-package",
+    kind: "package",
+    name: "7-Day Surf Package",
+    short: "7 daily surf lessons + 1h free sun bed every day + king coconut & water.",
+    description:
+      "A full week of daily coaching on Weligama Bay to take you from first pop-ups to comfortable green-wave riding. Includes one surf lesson per day, 1 hour free sun bed every day (7 days), plus a complimentary king coconut and water.",
+    durationHours: 1.5,
+    days: 7,
+    pricePerPerson: 43000,
+    groupSize: "Per person · 7 days",
+    level: "All levels",
+    includes: [
+      "1 surf lesson per day (7 lessons total)",
+      "Surfboard, leash & rash vest",
+      "1 hour free sun bed each day (7 days)",
+      "Free king coconut & water (once per package)",
+    ],
+    startTimes: ["07:00", "09:00", "15:00"],
+    placeholder: false,
   },
 ];
+
+export const singleLessons = lessons.filter((l) => l.kind === "lesson");
+export const surfPackages = lessons.filter((l) => l.kind === "package");
 
 export function getLessonById(id: string) {
   return lessons.find((l) => l.id === id);
 }
+
 export function getLessonBySlug(slug: string) {
   return lessons.find((l) => l.slug === slug);
+}
+
+export function formatLessonDuration(session: LessonSession): string {
+  if (session.days && session.days > 1) {
+    return `${session.days} days (1 lesson/day)`;
+  }
+  return `${session.durationHours} ${session.durationHours === 1 ? "hour" : "hours"}`;
 }

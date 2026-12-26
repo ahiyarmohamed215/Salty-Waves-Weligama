@@ -6,13 +6,13 @@ import { Container } from "@/components/ui/Primitives";
 import { OceanPulse } from "@/components/ui/OceanPulse";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { formatLKR } from "@/lib/pricing";
-import { minRate } from "@/data/boards";
+import { RENTAL_RATES } from "@/data/pricing";
 
 const trust = [
   { icon: ShieldCheck, label: "Leash included" },
   { icon: Wallet, label: "Pay at collection" },
   { icon: MessageCircle, label: "Quick WhatsApp replies" },
-  { icon: Waves, label: "Beginner surf sessions" },
+  { icon: Waves, label: "Lessons & multi-day packs" },
 ];
 
 export function HomeHero() {
@@ -74,17 +74,17 @@ export function HomeHero() {
             style={{ "--d": "280ms" } as CSSProperties}
             className="hero-rise mt-3 text-sm leading-relaxed text-white/90 [text-shadow:0_2px_14px_rgb(9_11_13/0.58)] sm:mt-4 sm:text-base lg:mt-6 lg:max-w-lg lg:text-lg"
           >
-            Surfboard rentals and beginner-friendly beach surf sessions, right on Beach Road in Weligama.
+            Surfboard rentals, coached surf lessons with Dila, and 3, 5 &amp; 7-day surf packages right on Beach Road in Weligama.
           </p>
 
           {/* Desktop CTAs & trust strip stay docked directly beneath the intro text */}
           <div className="hidden lg:block">
             <div style={{ "--d": "360ms" } as CSSProperties} className="hero-rise mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/booking/" size="lg">
-                Rent a Board <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                Book Now <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </ButtonLink>
-              <ButtonLink href="/surfboard-rental-weligama/" variant="outline-light" size="lg">
-                Explore Boards
+              <ButtonLink href="/pricing/" variant="outline-light" size="lg">
+                Prices &amp; Packages
               </ButtonLink>
             </div>
             <ul
@@ -108,15 +108,15 @@ export function HomeHero() {
             className="hero-rise inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/25 bg-ocean-950/55 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur-md"
           >
             <span>Rentals from</span>
-            <strong className="font-display text-sm font-bold text-amber-200">{formatLKR(minRate("hourly"))}/hr</strong>
+            <strong className="font-display text-sm font-bold text-amber-200">{formatLKR(RENTAL_RATES.hourly)}/hr</strong>
             <span className="text-white/75">· leash included</span>
           </p>
           <div style={{ "--d": "330ms" } as CSSProperties} className="hero-rise grid w-full grid-cols-2 gap-2.5 pr-14 sm:pr-0">
             <ButtonLink href="/booking/" size="md" className="w-full px-3.5 text-sm">
-              Rent a Board <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              Book Now <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/surfboard-rental-weligama/" variant="outline-light" size="md" className="w-full px-3 text-sm">
-              Explore Boards
+            <ButtonLink href="/pricing/" variant="outline-light" size="md" className="w-full px-3 text-sm">
+              Prices
             </ButtonLink>
           </div>
         </div>
@@ -128,7 +128,7 @@ export function HomeHero() {
         className="hero-pop absolute bottom-20 right-6 hidden rounded-3xl border border-white/25 bg-ocean-950/50 p-4 shadow-lift backdrop-blur-xl xl:block xl:right-8 xl:p-5"
       >
         <p className="text-[0.68rem] font-bold uppercase tracking-[0.2em] text-teal-200">Rentals from</p>
-        <p className="mt-0.5 font-display text-3xl font-bold xl:text-4xl">{formatLKR(minRate("hourly"))}</p>
+        <p className="mt-0.5 font-display text-3xl font-bold xl:text-4xl">{formatLKR(RENTAL_RATES.hourly)}</p>
         <p className="text-xs text-white/80">per board · per hour</p>
       </div>
 

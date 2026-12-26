@@ -2,15 +2,13 @@ export type BoardCategory = "softboard" | "longboard" | "midlength" | "shortboar
 
 export type SkillLevel = "beginner" | "intermediate" | "advanced";
 
-export type RentalPeriod = "hourly" | "daily" | "weekly";
+export type RentalPeriod = "hourly" | "daily";
 
 export interface RentalRates {
   /** LKR per board per hour */
   hourly: number;
   /** LKR per board per day */
   daily: number;
-  /** LKR per board per week */
-  weekly: number;
 }
 
 export interface BoardArtStyle {
@@ -43,6 +41,6 @@ export interface Board {
   /** Optional real photograph path (public/). Falls back to illustrated board art. */
   image?: string;
   art: BoardArtStyle;
-  /** true until the owner confirms stock + rates */
+  /** true only while stock/rates await owner approval */
   placeholder: boolean;
 }

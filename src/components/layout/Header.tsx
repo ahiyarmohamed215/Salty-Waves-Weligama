@@ -16,7 +16,6 @@ import {
   MessageCircle,
   Sun,
   Tag,
-  Waves,
   X,
 } from "lucide-react";
 import { Logo } from "./Logo";
@@ -34,8 +33,7 @@ import { business } from "@/data/business";
 
 const drawerLinks = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/surfboard-rental-weligama/", label: "Surfboard Fleet", icon: Waves },
-  { href: "/surf-lessons/", label: "Beach Surf Sessions", icon: Sun },
+  { href: "/surf-lessons/", label: "Surf Lessons & Packages", icon: Sun },
   { href: "/pricing/", label: "Prices & Packages", icon: Tag },
   { href: "/surfing-weligama/", label: "Weligama Guide", icon: Compass },
   { href: "/gallery/", label: "Photo Gallery", icon: Images },
@@ -225,7 +223,7 @@ export function Header() {
           {/* Primary Wave CTA button (desktop) */}
           <span className="hidden lg:inline-flex">
             <Link href="/booking/" className={buttonClass("primary", "sm", "px-5")}>
-              Rent a Board <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Book Now <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </span>
 
@@ -326,7 +324,7 @@ export function Header() {
 
         <div className="safe-bottom relative grid grid-cols-2 gap-2.5 border-t border-white/12 bg-ocean-950/55 p-4 backdrop-blur-md sm:grid-cols-1 sm:p-5">
           <Link href="/booking/" onClick={() => dialogRef.current?.close()} className={buttonClass("primary", "md", "w-full")}>
-            Rent a Board
+            Book Now
           </Link>
           <a
             href={whatsappLink(defaultWhatsappMessage)}

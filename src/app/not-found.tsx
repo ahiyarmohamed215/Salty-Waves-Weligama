@@ -26,11 +26,11 @@ export default function NotFound() {
         <p className="font-mono text-sm font-bold uppercase tracking-[0.3em] text-teal-200">Error 404</p>
         <h1 className="mt-3 text-5xl font-bold sm:text-7xl">Wiped out!</h1>
         <p className="mx-auto mt-5 max-w-lg text-lg text-white/80">
-          That page drifted out past the reef. Paddle back to the homepage, browse our board rack or drop us a message.
+          That page drifted out past the reef. Paddle back to the homepage, book a board or lesson, or drop us a message.
         </p>
         <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <ButtonLink href="/surfboard-rental-weligama/" size="lg">
-            <Compass className="h-5 w-5" aria-hidden="true" /> Browse boards <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ButtonLink href="/booking/" size="lg">
+            <Compass className="h-5 w-5" aria-hidden="true" /> Book now <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </ButtonLink>
           <ButtonLink href="/" variant="light" size="lg">
             <Home className="h-5 w-5" aria-hidden="true" /> Home

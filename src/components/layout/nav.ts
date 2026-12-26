@@ -1,6 +1,5 @@
 export const mainNav = [
-  { href: "/surfboard-rental-weligama/", label: "Boards" },
-  { href: "/surf-lessons/", label: "Surf Sessions" },
+  { href: "/surf-lessons/", label: "Surf Lessons" },
   { href: "/pricing/", label: "Pricing" },
   { href: "/surfing-weligama/", label: "Weligama Guide" },
   { href: "/gallery/", label: "Gallery" },
@@ -9,22 +8,22 @@ export const mainNav = [
 ] as const;
 
 export const footerNav = {
-  Rent: [
-    { href: "/surfboard-rental-weligama/", label: "All boards" },
-    { href: "/pricing/", label: "Rental prices" },
-    { href: "/booking/", label: "Send an enquiry" },
-    { href: "/rental-terms/", label: "Rental terms" },
+  Book: [
+    { href: "/booking/?service=rental", label: "Rent a surfboard" },
+    { href: "/surf-lessons/", label: "Surf lessons" },
+    { href: "/surf-lessons/#packages", label: "3, 5 & 7-day packages" },
+    { href: "/pricing/", label: "Prices" },
   ],
   Explore: [
-    { href: "/surf-lessons/", label: "Beach surf sessions" },
     { href: "/surfing-weligama/", label: "Surfing in Weligama" },
     { href: "/blog/", label: "Surf blog" },
     { href: "/gallery/", label: "Gallery" },
+    { href: "/faq/", label: "FAQ" },
   ],
   Company: [
-    { href: "/about/", label: "About us" },
-    { href: "/faq/", label: "FAQ" },
+    { href: "/about/", label: "About & crew" },
     { href: "/contact/", label: "Contact" },
+    { href: "/rental-terms/", label: "Rental terms" },
     { href: "/privacy-policy/", label: "Privacy policy" },
   ],
 } as const;

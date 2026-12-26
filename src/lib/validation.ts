@@ -1,11 +1,9 @@
 import { z } from "zod";
-import { boards, HELP_ME_CHOOSE } from "@/data/boards";
 import { getLessonById, lessons } from "@/data/lessons";
 import { MAX_PARTICIPANTS, MAX_QUANTITY, periodConfig } from "@/data/pricing";
 import { business } from "@/data/business";
 import { addHours, expectedReturn, isPast, parseWall, withinOpeningHours } from "@/lib/datetime";
 
-const validBoardIds = new Set<string>([HELP_ME_CHOOSE, ...boards.map((b) => b.id)]);
 const validLessonIds = new Set<string>(lessons.map((l) => l.id));
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -22,9 +20,8 @@ export function createEnquirySchema(getNow: () => Date = () => new Date()) {
   return z
     .object({
       service: z.enum(["rental", "lesson"]),
-      boardId: z.string().optional(),
       quantity: z.number().int().min(1, "Select at least 1 board").max(MAX_QUANTITY, `Maximum ${MAX_QUANTITY} boards per enquiry`),
-      period: z.enum(["hourly", "daily", "weekly"]),
+      period: z.enum(["hourly", "daily"]),
       duration: z.number().int().min(1, "Duration must be at least 1"),
       sessionId: z.string().optional(),
       participants: z
@@ -32,7 +29,7 @@ export function createEnquirySchema(getNow: () => Date = () => new Date()) {
         .int()
         .min(1, "Select at least 1 surfer")
         .max(MAX_PARTICIPANTS, `Maximum ${MAX_PARTICIPANTS} surfers per enquiry`),
-      date: z.string().min(1, "Choose a collection date"),
+      date: z.string().min(1, "Choose a date"),
       time: z.string().min(1, "Choose a start time"),
       name: z.string().trim().min(2, "Please enter your name").max(100, "Name is too long"),
       channel: z.enum(["whatsapp", "email", "both"]),
@@ -46,13 +43,6 @@ export function createEnquirySchema(getNow: () => Date = () => new Date()) {
     .superRefine((data, ctx) => {
       // Step 1 checks
       if (data.service === "rental") {
-        if (!data.boardId || !validBoardIds.has(data.boardId)) {
-          ctx.addIssue({
-            code: "custom",
-            path: ["boardId"],
-            message: "Choose a board or select “Help me choose”",
-          });
-        }
         const cfg = periodConfig[data.period];
         if (data.duration < cfg.min || data.duration > cfg.max) {
           ctx.addIssue({
@@ -66,7 +56,7 @@ export function createEnquirySchema(getNow: () => Date = () => new Date()) {
           ctx.addIssue({
             code: "custom",
             path: ["sessionId"],
-            message: "Choose a beach surf session",
+            message: "Choose a surf lesson or multi-day package",
           });
         }
       }
@@ -110,7 +100,7 @@ export function createEnquirySchema(getNow: () => Date = () => new Date()) {
               ctx.addIssue({
                 code: "custom",
                 path: ["time"],
-                message: `This session must finish by closing time (${business.hours.close} Sri Lanka time)`,
+                message: `This lesson must finish by closing time (${business.hours.close} Sri Lanka time)`,
               });
             }
           }
@@ -159,7 +149,7 @@ export const enquirySchema = createEnquirySchema();
 export type EnquiryFormValues = z.infer<typeof enquirySchema>;
 
 export const STEP_FIELDS: Record<1 | 2 | 3, Array<keyof EnquiryFormValues>> = {
-  1: ["service", "boardId", "quantity", "period", "duration", "sessionId", "participants"],
+  1: ["service", "quantity", "period", "duration", "sessionId", "participants"],
   2: ["date", "time"],
   3: ["name", "channel", "email", "whatsapp", "notes", "acceptTerms"],
 };

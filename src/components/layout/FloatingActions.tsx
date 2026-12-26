@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck2, Home, Menu, Sun, Waves } from "lucide-react";
+import { CalendarCheck2, Home, Menu, Sun, Tag } from "lucide-react";
 import { whatsappLink, defaultWhatsappMessage } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 import { SocialIcon } from "@/components/ui/SocialIcon";
@@ -17,10 +17,10 @@ import { cn } from "@/lib/utils";
 export function FloatingActions() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isBoards = pathname.startsWith("/surfboard-rental-weligama");
+  const isPricing = pathname.startsWith("/pricing");
   const isBooking = pathname.startsWith("/booking");
-  const isSessions = pathname.startsWith("/surf-lessons");
-  const isMoreActive = !isHome && !isBoards && !isBooking && !isSessions;
+  const isLessons = pathname.startsWith("/surf-lessons");
+  const isMoreActive = !isHome && !isPricing && !isBooking && !isLessons;
 
   function openMenuSheet() {
     window.dispatchEvent(new Event(OPEN_MENU_EVENT));
@@ -67,8 +67,8 @@ export function FloatingActions() {
             </TabLink>
           </li>
           <li>
-            <TabLink href="/surfboard-rental-weligama/" active={isBoards} label="Boards">
-              <Waves className="h-5 w-5" aria-hidden="true" />
+            <TabLink href="/pricing/" active={isPricing} label="Prices">
+              <Tag className="h-5 w-5" aria-hidden="true" />
             </TabLink>
           </li>
 
@@ -82,7 +82,7 @@ export function FloatingActions() {
                   "btn-wave btn-wave-primary inline-flex h-13 w-13 items-center justify-center rounded-full bg-sunset text-white shadow-[0_12px_28px_-6px_rgb(166_79_40/0.78)] ring-4 ring-sand-50",
                   isBooking && "ring-sunset/25",
                 )}
-                aria-label="Rent a Board — open booking enquiry"
+                aria-label="Book a board rental or surf lesson"
               >
                 <CalendarCheck2 className="h-6 w-6" aria-hidden="true" />
               </Link>
@@ -98,7 +98,7 @@ export function FloatingActions() {
           </li>
 
           <li>
-            <TabLink href="/surf-lessons/" active={isSessions} label="Sessions">
+            <TabLink href="/surf-lessons/" active={isLessons} label="Lessons">
               <Sun className="h-5 w-5" aria-hidden="true" />
             </TabLink>
           </li>

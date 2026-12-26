@@ -1,7 +1,6 @@
 import type { RentalPeriod } from "@/types/board";
-import { getBoardById, boards, HELP_ME_CHOOSE } from "@/data/boards";
 import { getLessonById } from "@/data/lessons";
-import { periodConfig } from "@/data/pricing";
+import { periodConfig, RENTAL_RATES } from "@/data/pricing";
 
 const lkr = new Intl.NumberFormat("en-LK", { maximumFractionDigits: 0 });
 
@@ -22,33 +21,23 @@ export function isValidDuration(period: RentalPeriod, duration: number): boolean
 }
 
 /**
- * Rental estimate: duration × rate × quantity.
- * Rates are NEVER silently combined (e.g. 8 days is not converted into week + day).
- * "help-me-choose" uses the lowest rate in the fleet for an indicative "from" price.
+ * Flat-rate rental estimate: duration × rate × quantity.
+ * Hourly: LKR 1,000/hr · Daily: LKR 4,000/day.
+ * Rates are never silently converted between hourly and daily.
  */
 export function rentalEstimate(
-  boardId: string | undefined,
   period: RentalPeriod,
   duration: number,
   quantity: number,
-): { rate: number; total: number; isFromPrice: boolean } | null {
-  if (!boardId || !isValidDuration(period, duration)) return null;
+): { rate: number; total: number } | null {
+  if (!isValidDuration(period, duration)) return null;
   if (!Number.isInteger(quantity) || quantity < 1) return null;
 
-  let rate: number;
-  let isFromPrice = false;
-  if (boardId === HELP_ME_CHOOSE) {
-    rate = Math.min(...boards.map((b) => b.rates[period]));
-    isFromPrice = true;
-  } else {
-    const board = getBoardById(boardId);
-    if (!board) return null;
-    rate = board.rates[period];
-  }
-  return { rate, total: rate * duration * quantity, isFromPrice };
+  const rate = RENTAL_RATES[period];
+  return { rate, total: rate * duration * quantity };
 }
 
-/** Lesson estimate: price per person × participants. */
+/** Lesson or multi-day package estimate: price per person × participants. */
 export function lessonEstimate(
   sessionId: string | undefined,
   participants: number,
