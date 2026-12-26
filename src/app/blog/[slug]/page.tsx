@@ -108,11 +108,11 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
             ))}
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-ocean/10 pt-8 text-sm">
-              <Link href="/surfboard-rental-weligama/" className="font-bold text-teal hover:underline">
-                Browse our rental boards →
+              <Link href="/pricing/" className="font-bold text-teal hover:underline">
+                View rental &amp; lesson prices →
               </Link>
-              <Link href="/booking/?board=help-me-choose" className="font-bold text-sunset hover:underline">
-                Not sure? Help me choose →
+              <Link href="/booking/" className="font-bold text-sunset hover:underline">
+                Book a board or lesson →
               </Link>
             </div>
           </div>

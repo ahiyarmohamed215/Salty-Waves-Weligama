@@ -32,9 +32,9 @@ Because this website is deployed as a static export (no backend or Node.js serve
 | Variable | Example value |
 | --- | --- |
 | `reference` | `SW-261215-K7Q2` |
-| `service_type` | `Surfboard Rental` or `Beach Surf Session` |
-| `item_summary` | `Board: Foamie 8'0" (SW-SOFT-80) \| Quantity: 2` |
-| `item_name` | `Foamie 8'0" (SW-SOFT-80)` |
+| `service_type` | `Surfboard Rental`, `Surf Lesson`, or `Multi-Day Surf Package` |
+| `item_summary` | `Rental: Surfboard Rental (Hourly) \| Boards: 2` |
+| `item_name` | `Surfboard Rental (Hourly)` |
 | `quantity` | `2` |
 | `collection_time` | `Tue, 15 Dec 2026, 08:00 Sri Lanka time` |
 | `return_time` | `Tue, 15 Dec 2026, 10:00` |

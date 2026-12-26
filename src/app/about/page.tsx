@@ -1,17 +1,18 @@
 import { HeartHandshake, Leaf, ShieldCheck, Sparkles, UserRound, Waves } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, PlaceholderBadge, SectionHeading } from "@/components/ui/Primitives";
+import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { WaveDivider } from "@/components/ui/WaveDivider";
 import { ButtonLink } from "@/components/ui/Button";
 import { business } from "@/data/business";
+import { teamMembers } from "@/data/team";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "About Salty Waves Weligama",
   description:
-    "Meet Salty Waves — a rental-first surfboard hire spot on Weligama Bay, Sri Lanka. Honest LKR pricing, cared-for boards and local wave knowledge.",
+    "Meet Tharushi, Achi, Dila and Sanji at Salty Waves Weligama — surfboard rentals, coached surf lessons and multi-day surf packages right on Weligama Bay, Sri Lanka.",
   path: "/about/",
 });
 
@@ -23,13 +24,13 @@ const values = [
   },
   {
     icon: HeartHandshake,
-    title: "Honest, clear terms",
-    text: "Straightforward hourly, daily and weekly prices in LKR. Manual confirmation with zero hidden deposits or online fees.",
+    title: "Honest, clear LKR rates",
+    text: "Flat hourly (LKR 1,000) and daily (LKR 4,000) board rentals, clear lesson rates and zero online booking fees.",
   },
   {
     icon: Waves,
     title: "Matched to the bay",
-    text: "Weligama is famous for mellow, sandy-bottom peaks. Our fleet focuses on boards that actually catch waves here.",
+    text: "Weligama is famous for mellow, sandy-bottom peaks. Our fleet and lessons are tailored to the waves right out front.",
   },
   {
     icon: Leaf,
@@ -38,20 +39,13 @@ const values = [
   },
 ];
 
-// Placeholder slots — NEVER invent real-sounding names, years in business or awards before owner approval.
-const teamPlaceholders = [
-  { role: "Owner / Founder", name: "Owner name — to be supplied", bio: "Short personal story and genuine portrait photograph to be approved by the owner." },
-  { role: "Beach & Board Crew", name: "Crew member — to be supplied", bio: "Helps visitors pick board sizes, checks leashes/fins and shares daily tide tips." },
-  { role: "Surf Session Partner (Optional)", name: "Instructor details — to be confirmed", bio: "Confirm whether beach sessions are delivered in-house or via referred independent local instructors." },
-];
-
 export default function AboutPage() {
   return (
     <>
       <PageHero
         eyebrow="Our story"
-        title="Rental-first, right on Weligama Bay"
-        intro="Built for travellers who want a clean, reliable surfboard on the sand without the hassle — plus honest local tips on tides, board sizes and south-coast breaks."
+        title="Boards, lessons & good vibes on Weligama Bay"
+        intro="Founded by Tharushi and Achi right on Beach Road — built for travellers who want a well-kept board, supportive surf coaching and honest local advice."
         crumbs={[{ name: "About", path: "/about/" }]}
         aside={
           <div className="overflow-hidden rounded-3xl border border-white/15 shadow-lift">
@@ -71,35 +65,29 @@ export default function AboutPage() {
       <section className="py-16 sm:py-24">
         <Container className="grid items-center gap-12 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <div className="mb-4">
-              <PlaceholderBadge label="Draft business story — owner to approve" />
-            </div>
             <SectionHeading
               eyebrow="Who we are"
-              title="Simple surfboard hire, made for every level"
+              title="Simple surfboard hire & lessons for every level"
             />
             <div className="reveal mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
               <p>
-                {business.name} focuses on what most visiting surfers in Weligama actually need: a good board at a fair
-                LKR rate, a quick WhatsApp message to check what&apos;s ready, and friendly advice when choosing the
-                right length and volume.
+                Founded by <strong>Tharushi</strong> and <strong>Achi</strong>, {business.name} focuses on what
+                visiting surfers in Weligama actually need: well-cared-for boards at clear flat LKR rates, friendly
+                guidance when choosing the right length and volume, and relaxed surf lessons led by our instructor{" "}
+                <strong>Dila</strong>.
               </p>
               <p>
-                Whether you&apos;re catching your very first whitewater waves on a soft-top foamie, trimming a classic
-                longboard at sunrise, or travelling light with a twin fish or shortboard for the nearby reefs, we keep
-                the pickup process relaxed and transparent.
-              </p>
-              <p className="text-base text-ink/60">
-                Note: Replace these paragraphs with the owner&apos;s verified story, founding year and genuine beach
-                photographs before launching to production.
+                Whether you&apos;re catching your very first whitewater waves on a soft-top foamie, signing up for a
+                3, 5 or 7-day surf package with daily free sun bed time and a cold king coconut, or grabbing a classic
+                longboard or fish for sunrise — our crew keeps everything easy, safe and welcoming.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/surfboard-rental-weligama/" variant="secondary">
-                Explore the boards
+              <ButtonLink href="/booking/" variant="secondary">
+                Book a board or lesson
               </ButtonLink>
-              <ButtonLink href="/contact/" variant="ghost" className="border border-ocean/15">
-                Find us on the beach
+              <ButtonLink href="/surf-lessons/" variant="ghost" className="border border-ocean/15">
+                Lessons &amp; packages
               </ButtonLink>
             </div>
           </div>
@@ -156,30 +144,43 @@ export default function AboutPage() {
 
       <WaveDivider bgClass="bg-sand" fillClass="text-sand-50" midClass="text-teal/10" backClass="text-sand-200/70" />
 
-      {/* Team placeholders */}
+      {/* Meet the crew */}
       <section className="py-16 sm:py-24">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <SectionHeading
-              eyebrow="The crew"
-              title="Meet the people on the beach"
-              intro="Real names, bios and portrait photographs will be added here once provided and approved by the owner."
-            />
-            <PlaceholderBadge label="Placeholder team profiles" />
-          </div>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {teamPlaceholders.map((m) => (
-              <article
-                key={m.role}
-                className="flex flex-col rounded-[2rem] border border-dashed border-ocean/20 bg-white p-7 shadow-soft"
-              >
-                <div className="flex aspect-[4/3] items-center justify-center rounded-2xl bg-sand text-teal/60">
-                  <UserRound className="h-14 w-14" aria-hidden="true" />
-                </div>
-                <p className="mt-5 text-xs font-bold uppercase tracking-wider text-sunset">{m.role}</p>
-                <h3 className="mt-1 text-xl font-bold text-ocean">{m.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/65">{m.bio}</p>
-              </article>
+          <SectionHeading
+            eyebrow="The crew"
+            title="Meet the people on the beach"
+            intro="Say hi to Tharushi, Achi, Dila and Sanji when you walk down Beach Road — we're on the sand every day."
+          />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {teamMembers.map((member) => (
+              <TiltCard key={member.id} max={7} className="reveal rounded-[2rem]">
+                <article className="flex h-full flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ocean/8">
+                  <div className="relative flex aspect-[4/4] items-center justify-center overflow-hidden rounded-2xl bg-sand text-teal/65">
+                    {member.photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={member.photo}
+                        alt={member.photoAlt ?? `${member.name} — ${member.role} at Salty Waves Weligama`}
+                        loading="eager"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    ) : (
+                      <div className="flex flex-col items-center gap-2 text-center">
+                        <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-ocean/8 text-ocean">
+                          <UserRound className="h-8 w-8" aria-hidden="true" />
+                        </span>
+                        <span className="text-[0.7rem] font-semibold uppercase tracking-wider text-ink/45">
+                          Photo coming soon
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="mt-5 text-xs font-bold uppercase tracking-wider text-sunset">{member.role}</p>
+                  <h3 className="mt-1 text-xl font-bold text-ocean">{member.name}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{member.bio}</p>
+                </article>
+              </TiltCard>
             ))}
           </div>
         </Container>

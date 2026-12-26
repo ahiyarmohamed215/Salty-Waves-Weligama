@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MessageCircleQuestion } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
-import { Container, PlaceholderBadge } from "@/components/ui/Primitives";
+import { Container } from "@/components/ui/Primitives";
 import { FaqList, faqJsonLd } from "@/components/ui/FaqList";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CtaBand } from "@/components/content/CtaBand";
@@ -22,7 +22,7 @@ const order: Faq["category"][] = [
   "Collection & return",
   "Equipment",
   "Damage",
-  "Surf sessions",
+  "Surf lessons",
 ];
 
 const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -61,7 +61,9 @@ export default function FaqPage() {
                 ))}
               </ul>
               <div className="mt-6">
-                <PlaceholderBadge label="Answers pending owner approval" />
+                <Link href="/rental-terms/" className="text-xs font-bold text-teal hover:underline">
+                  Read rental &amp; lesson terms →
+                </Link>
               </div>
             </nav>
           </aside>

@@ -1,63 +1,68 @@
 export interface Faq {
   q: string;
   a: string;
-  category: "Rental" | "Payment" | "Collection & return" | "Equipment" | "Damage" | "Surf sessions";
+  category: "Rental" | "Payment" | "Collection & return" | "Equipment" | "Damage" | "Surf lessons";
 }
 
-/** ⚠️ Answers must be confirmed by the owner before launch. */
+/** Updated with owner-confirmed rates, lessons, packages and on-site agreement flow. */
 export const faqs: Faq[] = [
   {
     category: "Rental",
+    q: "How much does surfboard rental cost?",
+    a: "Board rentals are a simple flat rate across our fleet: LKR 1,000 per hour or LKR 4,000 per day, per board. Every board comes with a leash, and hardboards include wax.",
+  },
+  {
+    category: "Rental",
     q: "Do I need to book in advance?",
-    a: "Walk-ins are welcome when boards are available, but sending an enquiry first is the best way to make sure your preferred board is ready — especially during the peak season (November to April).",
+    a: "Walk-ins are welcome when boards are available, but sending an enquiry first is the best way to make sure your preferred board or lesson time is ready — especially during peak season (November to April).",
   },
   {
     category: "Rental",
     q: "Is my booking confirmed when I send the form?",
-    a: "No. The form sends an enquiry. We check availability and reply on WhatsApp or email to confirm your board and the final price.",
+    a: "No. The form sends an enquiry. We check availability and reply on WhatsApp or email to confirm your board or lesson slot.",
   },
   {
     category: "Rental",
-    q: "Which board should I choose?",
-    a: "Beginners should start on an 8'0\" or 9'0\" softboard. If you can already catch and ride green waves, try the mid-length or longboard. Not sure? Choose “Help me choose” in the booking form and we'll recommend one.",
+    q: "Do I need to pick a board type or size when booking?",
+    a: "No — you just choose how many boards and how many hours or days you need. When you arrive on Weligama Beach, our crew matches you with the right board for your height, experience level and that day's waves.",
   },
   {
     category: "Payment",
     q: "How do I pay?",
-    a: "Payment is made in person when you collect your board. We do not take online payments. Accepted payment methods will be confirmed by the owner (cash LKR is usually accepted).",
+    a: "Payment is made in person on the beach when you collect your board or arrive for your lesson. We do not take online payments.",
   },
   {
     category: "Payment",
-    q: "Is there a deposit?",
-    a: "A refundable deposit or ID may be requested for longer rentals. The exact policy will be confirmed when we reply to your enquiry.",
+    q: "Do I need to sign an agreement before surfing?",
+    a: "Yes — before we hand over a rental board or start a surf lesson, we ask every guest to sign our short safety and rental agreement on-site.",
   },
   {
     category: "Collection & return",
     q: "Where do I collect the board?",
-    a: "Boards are collected from our spot on Weligama Beach. You'll find directions on the contact page and we'll send a Google Maps pin when we confirm.",
+    a: "Boards are collected from our spot on Beach Road, Weligama Bay (open daily 6:30 AM – 6:30 PM). You'll find directions on the contact page and we'll share a pin when we confirm.",
   },
   {
     category: "Collection & return",
     q: "What happens if I return the board late?",
-    a: "Please let us know on WhatsApp if you'd like more time. Late returns may be charged at the hourly rate (policy to be confirmed by the owner).",
+    a: "Please let us know on WhatsApp if you'd like extra time. Hourly rentals must finish by closing time (6:30 PM), and extended sessions are charged at our standard hourly or daily rate.",
   },
   {
     category: "Equipment",
-    q: "What is included with the rental?",
-    a: "Every board comes with a leash. Hard boards also include wax. Rash vests may be available on request.",
+    q: "What is included with a rental or lesson?",
+    a: "Every rental board comes with a leash (plus wax on hardboards). Surf lessons include your board, leash, rash vest and coaching. Multi-day packages (3, 5 or 7 days) also include 1 hour free sun bed every day of your package, plus a complimentary king coconut and water.",
   },
   {
     category: "Damage",
     q: "What if I damage the board?",
-    a: "Accidents happen. Small dings are assessed fairly on return; major damage or loss is charged according to our rental terms.",
+    a: "Accidents happen. Small dings are assessed fairly on return; major damage or loss is handled according to the rental agreement you sign before paddling out.",
   },
   {
-    category: "Surf sessions",
-    q: "Do you offer beach surf sessions for beginners?",
-    a: "Yes — beginner-friendly beach sessions with a qualified coach can be requested from the Surf Sessions page (availability and pricing to be confirmed by the owner).",
+    category: "Surf lessons",
+    q: "What surf lessons and packages do you offer?",
+    a: "Our instructor Dila leads Beginner Lessons (1 hour, LKR 6,000), Group Lessons (1.5 hours, LKR 6,000), Intermediate Lessons (1.5 hours, LKR 6,000) and Private 1-to-1 Lessons (1.5 hours, LKR 7,000). We also offer 3-day (LKR 19,000), 5-day (LKR 30,000) and 7-day (LKR 43,000) surf packages.",
   },
   {
-    category: "Surf sessions",
+    category: "Surf lessons",
     q: "When is the best time to surf in Weligama?",
     a: "The main season on the south coast runs from November to April with clean, offshore mornings. Weligama Bay has gentle waves most of the year, which makes it one of Sri Lanka's best places to learn.",
   },

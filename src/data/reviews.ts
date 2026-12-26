@@ -25,7 +25,7 @@ export const reviews: Review[] = [
   {
     name: "Sample — James",
     origin: "United Kingdom",
-    text: "Took the weekly rental on a mid-length and it was perfect for Weligama's waves. Friendly crew and fair prices.",
+    text: "Took a multi-day daily rental on a mid-length and it was perfect for Weligama's waves. Friendly crew and fair prices.",
     rating: 5,
     source: "Direct",
     approved: false,

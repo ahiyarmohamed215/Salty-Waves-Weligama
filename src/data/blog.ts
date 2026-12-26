@@ -21,7 +21,7 @@ export const blogPosts: BlogPost[] = [
     slug: "how-to-rent-a-surfboard-in-weligama",
     title: "How to rent a surfboard in Weligama (quick visitor guide)",
     excerpt:
-      "Flying without a board bag? Here is what to check before hiring a surfboard on Weligama Beach — from hourly vs weekly value to leashes, fins and return times.",
+      "Flying without a board bag? Here is what to check before hiring a surfboard on Weligama Beach — from hourly vs daily value to leashes, fins and return times.",
     category: "Rental tips",
     date: "2026-12-03",
     readMinutes: 4,
@@ -37,15 +37,15 @@ export const blogPosts: BlogPost[] = [
           ],
       },
       {
-        heading: "Hourly, daily or weekly hire?",
+        heading: "Hourly or daily hire?",
         paragraphs:
           [
-            "Choose hourly hire if you only plan one quick morning or sunset session, or if you want to test a different shape before committing. Daily hire works well when you plan both a dawn patrol and a late-afternoon surf. If you are staying four or more days, a weekly rate usually gives the best value and lets you head out whenever the wind drops.",
+            "Choose hourly hire (LKR 1,000/hour) if you only plan one quick morning or sunset session, or if you want to test a different shape before committing. Daily hire (LKR 4,000/day) works best when you plan both a dawn patrol and a late-afternoon surf — and if you want structured coaching over several days, check our 3, 5 and 7-day surf packages.",
           ],
         list: [
-          "Hourly: ideal for single 1–3 hour sessions or trying a new board type.",
-          "Daily: ideal for sunrise + sunset sessions without rushing back between tides.",
-          "Weekly: simplest choice for longer stays or exploring nearby south-coast breaks.",
+          "Hourly (LKR 1,000/hr): ideal for single 1–3 hour sessions or trying a new board type.",
+          "Daily (LKR 4,000/day): ideal for sunrise + sunset sessions without rushing back between tides.",
+          "3, 5 & 7-day surf packages: daily lessons with Dila, daily 1h free sun bed, plus a king coconut & water.",
         ],
       },
       {
@@ -65,7 +65,7 @@ export const blogPosts: BlogPost[] = [
         heading: "How booking works at Salty Waves",
         paragraphs:
           [
-            "Sending an online enquiry takes under a minute: pick a board (or select “Help me choose”), set your preferred date and time, see your estimated LKR total, and send via WhatsApp or email. Because availability depends on what is currently on the rack, we confirm every request manually — no online card payment is required, and you settle in person when collecting your board.",
+            "Sending an online enquiry takes under a minute: choose Surfboard Rental (number of boards and hours or days) or a surf lesson / package, set your preferred date and time, see your LKR total, and send via WhatsApp or email. Our crew matches you with the right board on the beach, and you settle in person when collecting — no online card payment is required.",
           ],
       },
     ],
@@ -162,7 +162,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Still unsure? Ask before you commit",
         paragraphs:
           [
-            "Select “Help me choose” in our booking enquiry form and jot down your height, approximate weight and how many times you have surfed. We will suggest a board matched to both your level and that week's swell.",
+            "You don't need to pick a board size online — just book the number of boards and hours or days you need, and share your height or experience level in the notes if you like. Our crew on the beach will match you with the right board for the day's swell.",
           ],
       },
     ],
