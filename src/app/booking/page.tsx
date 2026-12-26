@@ -16,7 +16,8 @@ export default function BookingPage() {
   return (
     <>
       <PageHero
-        eyebrow="4-step enquiry"
+        compactMobile
+        eyebrow="Quick booking"
         title="Book a rental or surf lesson"
         intro="Pick surfboard rental (boards + hours or days), a surf lesson, or a multi-day surf package, choose your date in Sri Lanka time, and see your instant LKR estimate."
         crumbs={[{ name: "Booking", path: "/booking/" }]}
@@ -34,7 +35,7 @@ export default function BookingPage() {
         }
       />
 
-      <section className="py-12 sm:py-20">
+      <section className="pb-28 pt-5 sm:py-16 lg:pb-20">
         <Container>
           <BookingWizard />
         </Container>

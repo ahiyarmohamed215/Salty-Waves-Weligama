@@ -18,6 +18,7 @@ export function PageHero({
   crumbs,
   children,
   aside,
+  compactMobile = false,
 }: {
   eyebrow?: string;
   title: ReactNode;
@@ -25,10 +26,17 @@ export function PageHero({
   crumbs: { name: string; path: string }[];
   children?: ReactNode;
   aside?: ReactNode;
+  compactMobile?: boolean;
 }) {
   const all = [{ name: "Home", path: "/" }, ...crumbs];
   return (
-    <section className="grain relative isolate overflow-hidden bg-ocean pb-24 pt-24 text-white sm:pb-28 sm:pt-36 lg:pb-32">
+    <section
+      className={
+        compactMobile
+          ? "grain relative isolate overflow-hidden bg-ocean pb-12 pt-20 text-white sm:pb-28 sm:pt-36 lg:pb-32"
+          : "grain relative isolate overflow-hidden bg-ocean pb-24 pt-24 text-white sm:pb-28 sm:pt-36 lg:pb-32"
+      }
+    >
       <JsonLd data={breadcrumbJsonLd(all)} />
 
       {/* Living ocean caustic depth layers + golden-hour sun glow */}
@@ -70,14 +78,22 @@ export function PageHero({
             )}
             <h1
               style={{ "--d": "135ms" } as CSSProperties}
-              className="hero-rise text-4xl font-bold leading-[1.0] sm:text-5xl md:text-6xl lg:text-7xl"
+              className={
+                compactMobile
+                  ? "hero-rise text-3xl font-bold leading-[1.05] sm:text-5xl md:text-6xl lg:text-7xl"
+                  : "hero-rise text-4xl font-bold leading-[1.0] sm:text-5xl md:text-6xl lg:text-7xl"
+              }
             >
               {title}
             </h1>
             {intro && (
               <p
                 style={{ "--d": "210ms" } as CSSProperties}
-                className="hero-rise mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-6 sm:text-lg"
+                className={
+                  compactMobile
+                    ? "hero-rise mt-2.5 hidden max-w-2xl text-base leading-relaxed text-white/80 sm:mt-6 sm:block sm:text-lg"
+                    : "hero-rise mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:mt-6 sm:text-lg"
+                }
               >
                 {intro}
               </p>
@@ -89,7 +105,10 @@ export function PageHero({
             )}
           </div>
           {aside && (
-            <div style={{ "--d": "220ms" } as CSSProperties} className="hero-pop min-w-0">
+            <div
+              style={{ "--d": "220ms" } as CSSProperties}
+              className={compactMobile ? "hero-pop hidden min-w-0 lg:block" : "hero-pop min-w-0"}
+            >
               {aside}
             </div>
           )}

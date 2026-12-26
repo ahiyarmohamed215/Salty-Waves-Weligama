@@ -42,7 +42,8 @@ export function FloatingActions() {
         </a>
       </span>
 
-      {/* Mobile app-style bottom tab navigation bar */}
+      {/* Mobile app-style bottom tab navigation bar (hidden on /booking/ so the sticky checkout bar owns the bottom edge) */}
+      {!isBooking && (
       <nav
         aria-label="App navigation"
         className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-ocean/10 bg-sand-50/94 shadow-[0_-10px_34px_-12px_rgb(9_11_13/0.2)] backdrop-blur-2xl lg:hidden"
@@ -126,6 +127,7 @@ export function FloatingActions() {
           </li>
         </ul>
       </nav>
+      )}
     </>
   );
 }

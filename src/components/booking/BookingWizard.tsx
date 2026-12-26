@@ -77,6 +77,7 @@ const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffec
 
 export function BookingWizard() {
   const baseId = useId();
+  const wizardTopRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const confirmDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -201,7 +202,10 @@ export function BookingWizard() {
 
   function focusHeading(next: Step) {
     setAnnouncement(`Step ${next} of 4: ${STEPS[next - 1].label}`);
-    requestAnimationFrame(() => headingRef.current?.focus());
+    requestAnimationFrame(() => {
+      wizardTopRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      headingRef.current?.focus({ preventScroll: true });
+    });
   }
 
   function changePeriod(next: RentalPeriod) {
@@ -388,14 +392,14 @@ export function BookingWizard() {
   const visibleSessions = lessonTab === "package" ? surfPackages : singleLessons;
 
   return (
-    <div>
+    <div ref={wizardTopRef} className="scroll-mt-20">
       {/* Single polite live region for step changes & status announcements */}
       <div aria-live="polite" aria-atomic="true" className="visually-hidden">
         {announcement}
       </div>
 
       {/* Step progress bar */}
-      <nav aria-label="Enquiry progress" className="mb-6 sm:mb-8">
+      <nav aria-label="Enquiry progress" className="mb-4 sm:mb-8">
         <ol className="grid grid-cols-4 gap-1.5 sm:gap-4">
           {STEPS.map((s) => {
             const done = step > s.id;
@@ -409,7 +413,7 @@ export function BookingWizard() {
                   onClick={() => clickable && goToStep(s.id)}
                   aria-current={current ? "step" : undefined}
                   className={cn(
-                    "flex w-full flex-col items-center gap-1 rounded-2xl border px-1.5 py-2.5 text-center transition-colors sm:flex-row sm:gap-2.5 sm:px-4 sm:py-3.5 sm:text-left",
+                    "flex w-full flex-col items-center gap-1 rounded-xl border px-1 py-2 text-center transition-colors sm:flex-row sm:gap-2.5 sm:rounded-2xl sm:px-4 sm:py-3.5 sm:text-left",
                     current && "border-ocean bg-ocean text-white shadow-soft",
                     done && "cursor-pointer border-teal/30 bg-white text-ocean hover:border-teal",
                     !current && !done && "cursor-default border-ocean/10 bg-white/60 text-ink/45",
@@ -417,13 +421,13 @@ export function BookingWizard() {
                 >
                   <span
                     className={cn(
-                      "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold sm:h-8 sm:w-8",
+                      "inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-bold sm:h-8 sm:w-8 sm:text-xs",
                       current && "bg-sunset text-white",
                       done && "bg-teal text-white",
                       !current && !done && "bg-sand text-ink/50",
                     )}
                   >
-                    {done ? <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" /> : s.id}
+                    {done ? <Check className="h-3 w-3 sm:h-4 sm:w-4" aria-hidden="true" /> : s.id}
                   </span>
                   <span className="min-w-0 max-w-full">
                     <span className="hidden truncate font-display text-sm font-bold sm:block">{s.label}</span>
@@ -444,37 +448,41 @@ export function BookingWizard() {
             e.preventDefault();
             if (step < 4) void goNext();
           }}
-          className="rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ocean/8 sm:p-9"
+          className="rounded-3xl bg-white p-4 shadow-soft ring-1 ring-ocean/8 sm:rounded-[2rem] sm:p-9"
         >
           {/* ================= STEP 1: SERVICE & OPTIONS ================= */}
           {step === 1 && (
             <section aria-labelledby={`${baseId}-s1`} className="step-enter">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 1 of 4</p>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-teal sm:text-xs">Step 1 of 4</p>
               <h2
                 id={`${baseId}-s1`}
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-2 text-3xl font-bold text-ocean outline-none sm:text-4xl"
+                className="mt-1 text-2xl font-bold text-ocean outline-none sm:mt-2 sm:text-4xl"
               >
-                Choose surfboard rental or surf lesson
+                Choose rental or surf lesson
               </h2>
 
-              {/* Primary service switch */}
-              <fieldset className="mt-6">
-                <legend className="mb-2.5 text-sm font-bold text-ocean">What would you like to book?</legend>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {/* Primary service switch — compact 2-col on mobile */}
+              <fieldset className="mt-4 sm:mt-6">
+                <legend className="mb-2 text-xs font-bold text-ocean sm:mb-2.5 sm:text-sm">
+                  What would you like to book?
+                </legend>
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                   {[
                     {
                       value: "rental" as const,
                       icon: Waves,
-                      title: "Surfboard Rental",
+                      title: "Board Rental",
+                      desktopTitle: "Surfboard Rental",
                       desc: `${formatLKR(RENTAL_RATES.hourly)}/hr · ${formatLKR(RENTAL_RATES.daily)}/day`,
                     },
                     {
                       value: "lesson" as const,
                       icon: Sun,
-                      title: "Surf Lessons & Packages",
-                      desc: "Single lessons or multi-day packages",
+                      title: "Lessons & Packs",
+                      desktopTitle: "Surf Lessons & Packages",
+                      desc: "Single or multi-day",
                     },
                   ].map((opt) => {
                     const active = service === opt.value;
@@ -485,26 +493,38 @@ export function BookingWizard() {
                         onClick={() => changeService(opt.value)}
                         aria-pressed={active}
                         className={cn(
-                          "flex min-h-[4.75rem] items-start gap-3.5 rounded-2xl border-2 p-4 text-left transition-all",
+                          "relative flex flex-col items-start gap-2 rounded-2xl border-2 p-3 text-left transition-all sm:min-h-[4.75rem] sm:flex-row sm:gap-3.5 sm:p-4",
                           active
                             ? "border-sunset bg-sunset/[0.06] text-ocean shadow-sm"
                             : "border-ocean/12 bg-sand-50/70 text-ink/75 hover:border-ocean/25",
                         )}
                       >
-                        <span
-                          className={cn(
-                            "mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
-                            active ? "bg-sunset text-white" : "bg-white text-ocean ring-1 ring-ocean/10",
+                        <div className="flex w-full items-center justify-between sm:w-auto">
+                          <span
+                            className={cn(
+                              "inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl sm:mt-0.5 sm:h-10 sm:w-10",
+                              active ? "bg-sunset text-white" : "bg-white text-ocean ring-1 ring-ocean/10",
+                            )}
+                          >
+                            <opt.icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                          </span>
+                          {active && (
+                            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sunset text-white sm:hidden">
+                              <Check className="h-3 w-3" aria-hidden="true" />
+                            </span>
                           )}
-                        >
-                          <opt.icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
+                        </div>
                         <span className="min-w-0 flex-1">
-                          <span className="block font-display text-base font-bold text-ocean">{opt.title}</span>
-                          <span className="mt-0.5 block text-xs text-ink/65">{opt.desc}</span>
+                          <span className="block font-display text-sm font-bold text-ocean sm:hidden">{opt.title}</span>
+                          <span className="hidden font-display text-base font-bold text-ocean sm:block">
+                            {opt.desktopTitle}
+                          </span>
+                          <span className="mt-0.5 block text-[0.7rem] leading-snug text-ink/65 sm:text-xs">
+                            {opt.desc}
+                          </span>
                         </span>
                         {active && (
-                          <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sunset text-white">
+                          <span className="hidden h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sunset text-white sm:inline-flex">
                             <Check className="h-3.5 w-3.5" aria-hidden="true" />
                           </span>
                         )}
@@ -516,10 +536,12 @@ export function BookingWizard() {
 
               {service === "rental" ? (
                 <>
-                  {/* Hourly vs Daily rate cards */}
-                  <fieldset className="mt-8">
-                    <legend className="mb-2.5 text-sm font-bold text-ocean">Choose hourly or daily rental</legend>
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {/* Hourly vs Daily rate cards — 2-col side by side on mobile */}
+                  <fieldset className="mt-4 sm:mt-7">
+                    <legend className="mb-2 text-xs font-bold text-ocean sm:mb-2.5 sm:text-sm">
+                      Hourly or daily rental
+                    </legend>
+                    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
                       {PERIODS.map((p) => {
                         const cfg = periodConfig[p];
                         const active = period === p;
@@ -530,23 +552,41 @@ export function BookingWizard() {
                             onClick={() => changePeriod(p)}
                             aria-pressed={active}
                             className={cn(
-                              "flex items-center justify-between gap-3 rounded-2xl border-2 p-4 text-left transition-all",
+                              "flex flex-col justify-between gap-1.5 rounded-2xl border-2 p-3 text-left transition-all sm:flex-row sm:items-center sm:gap-3 sm:p-4",
                               active
                                 ? "border-ocean bg-ocean text-white shadow-soft"
                                 : "border-ocean/12 bg-white text-ocean hover:border-ocean/30",
                             )}
                           >
                             <div>
-                              <span className="block font-display text-lg font-bold">{cfg.label} rental</span>
-                              <span className={cn("mt-0.5 block text-xs", active ? "text-white/75" : "text-ink/60")}>
-                                {cfg.min} to {cfg.max} {cfg.unitPlural} per booking
+                              <span className="block font-display text-sm font-bold sm:text-lg">
+                                {cfg.label}
+                                <span className="hidden sm:inline"> rental</span>
+                              </span>
+                              <span
+                                className={cn(
+                                  "mt-0.5 block text-[0.7rem] sm:text-xs",
+                                  active ? "text-white/75" : "text-ink/60",
+                                )}
+                              >
+                                {cfg.min}–{cfg.max} {cfg.unitPlural}
                               </span>
                             </div>
-                            <div className="text-right">
-                              <span className={cn("block font-display text-xl font-bold", active ? "text-sunset" : "text-ocean")}>
+                            <div className="sm:text-right">
+                              <span
+                                className={cn(
+                                  "font-display text-base font-bold sm:block sm:text-xl",
+                                  active ? "text-sunset" : "text-ocean",
+                                )}
+                              >
                                 {formatLKR(cfg.rate)}
                               </span>
-                              <span className={cn("text-xs", active ? "text-white/70" : "text-ink/55")}>
+                              <span
+                                className={cn(
+                                  "ml-1 text-[0.7rem] sm:ml-0 sm:text-xs",
+                                  active ? "text-white/70" : "text-ink/55",
+                                )}
+                              >
                                 / {cfg.unit}
                               </span>
                             </div>
@@ -556,25 +596,26 @@ export function BookingWizard() {
                     </div>
                   </fieldset>
 
-                  {/* Quantity & duration steppers */}
-                  <div className="mt-7 grid gap-5 sm:grid-cols-2">
-                    <div className="rounded-2xl bg-sand-50 p-5 ring-1 ring-ocean/8">
-                      <label htmlFor={`${baseId}-qty`} className="block text-sm font-bold text-ocean">
-                        Number of boards
+                  {/* Quantity & duration steppers — compact 2-col side by side on mobile */}
+                  <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-7 sm:gap-5">
+                    <div className="rounded-2xl bg-sand-50 p-3 ring-1 ring-ocean/8 sm:p-5">
+                      <label htmlFor={`${baseId}-qty`} className="block text-xs font-bold text-ocean sm:text-sm">
+                        Boards
                       </label>
-                      <p className="text-xs text-ink/60">1 to {MAX_QUANTITY} boards</p>
-                      <div className="mt-3.5 flex items-center justify-between gap-3">
+                      <p className="hidden text-xs text-ink/60 sm:block">1 to {MAX_QUANTITY} boards</p>
+                      <div className="mt-2.5 flex items-center justify-between gap-1.5 sm:mt-3.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() => setValue("quantity", Math.max(1, quantity - 1), { shouldValidate: true })}
                           disabled={quantity <= 1}
                           aria-label="Decrease board quantity"
-                          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40 sm:h-12 sm:w-12"
                         >
-                          <Minus className="h-4 w-4" aria-hidden="true" />
+                          <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                         </button>
-                        <output id={`${baseId}-qty`} className="font-display text-2xl font-bold text-ocean">
-                          {quantity} {quantity === 1 ? "board" : "boards"}
+                        <output id={`${baseId}-qty`} className="text-center font-display text-lg font-bold text-ocean sm:text-2xl">
+                          {quantity}
+                          <span className="hidden sm:inline"> {quantity === 1 ? "board" : "boards"}</span>
                         </output>
                         <button
                           type="button"
@@ -583,21 +624,21 @@ export function BookingWizard() {
                           }
                           disabled={quantity >= MAX_QUANTITY}
                           aria-label="Increase board quantity"
-                          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40 sm:h-12 sm:w-12"
                         >
-                          <Plus className="h-4 w-4" aria-hidden="true" />
+                          <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl bg-sand-50 p-5 ring-1 ring-ocean/8">
-                      <label htmlFor={`${baseId}-dur`} className="block text-sm font-bold text-ocean">
+                    <div className="rounded-2xl bg-sand-50 p-3 ring-1 ring-ocean/8 sm:p-5">
+                      <label htmlFor={`${baseId}-dur`} className="block text-xs font-bold text-ocean sm:text-sm">
                         How many {periodCfg.unitPlural}?
                       </label>
-                      <p className="text-xs text-ink/60">
+                      <p className="hidden text-xs text-ink/60 sm:block">
                         {periodCfg.min} to {periodCfg.max} {periodCfg.unitPlural} ({formatLKR(periodCfg.rate)}/{periodCfg.unit})
                       </p>
-                      <div className="mt-3.5 flex items-center justify-between gap-3">
+                      <div className="mt-2.5 flex items-center justify-between gap-1.5 sm:mt-3.5 sm:gap-3">
                         <button
                           type="button"
                           onClick={() =>
@@ -605,12 +646,19 @@ export function BookingWizard() {
                           }
                           disabled={duration <= periodCfg.min}
                           aria-label={`Decrease ${periodCfg.unitPlural}`}
-                          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40 sm:h-12 sm:w-12"
                         >
-                          <Minus className="h-4 w-4" aria-hidden="true" />
+                          <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                         </button>
-                        <output id={`${baseId}-dur`} className="font-display text-2xl font-bold text-ocean">
-                          {durationLabel(period, duration)}
+                        <output id={`${baseId}-dur`} className="text-center font-display text-lg font-bold text-ocean sm:text-2xl">
+                          {duration}
+                          <span className="ml-1 text-xs font-semibold text-ink/65 sm:hidden">
+                            {duration === 1 ? periodCfg.unit : periodCfg.unitPlural}
+                          </span>
+                          <span className="hidden sm:inline">
+                            {" "}
+                            {duration === 1 ? periodCfg.unit : periodCfg.unitPlural}
+                          </span>
                         </output>
                         <button
                           type="button"
@@ -619,9 +667,9 @@ export function BookingWizard() {
                           }
                           disabled={duration >= periodCfg.max}
                           aria-label={`Increase ${periodCfg.unitPlural}`}
-                          className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40 sm:h-12 sm:w-12"
                         >
-                          <Plus className="h-4 w-4" aria-hidden="true" />
+                          <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                         </button>
                       </div>
                       {errors.duration && (
@@ -631,38 +679,46 @@ export function BookingWizard() {
                   </div>
 
                   {/* Beach fitting reassurance */}
-                  <div className="mt-6 flex items-start gap-3 rounded-2xl bg-teal/8 p-4 text-sm text-ocean ring-1 ring-teal/20">
-                    <Info className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
+                  <div className="mt-4 flex items-start gap-2.5 rounded-2xl bg-teal/8 p-3 text-xs text-ocean ring-1 ring-teal/20 sm:mt-6 sm:gap-3 sm:p-4 sm:text-sm">
+                    <Info className="mt-0.5 h-4 w-4 shrink-0 text-teal sm:h-5 sm:w-5" aria-hidden="true" />
                     <p className="leading-relaxed text-ink/80">
-                      <strong>No need to pick a board type or size online.</strong> When you arrive on Weligama Beach,
-                      our crew matches you with the right board for your height, level and the day&apos;s waves. Leash
-                      included (wax on hardboards).
+                      <strong>We fit your board on Weligama Beach</strong> for your height, level &amp; waves. Leash
+                      included.
                     </p>
                   </div>
                 </>
               ) : (
                 <>
-                  {/* Single Lessons vs Multi-Day Packages tab switcher */}
-                  <div className="mt-7">
-                    <p className="mb-2.5 text-sm font-bold text-ocean">Single lesson or multi-day surf package?</p>
+                  {/* Single Lessons vs Multi-Day Packages tab switcher — 2-col on mobile */}
+                  <div className="mt-4 sm:mt-7">
+                    <p className="mb-2 text-xs font-bold text-ocean sm:mb-2.5 sm:text-sm">
+                      Single lesson or surf package?
+                    </p>
                     <div
                       role="group"
                       aria-label="Lesson format"
-                      className="grid grid-cols-1 gap-2 rounded-2xl bg-sand p-1.5 sm:grid-cols-2"
+                      className="grid grid-cols-2 gap-1.5 rounded-2xl bg-sand p-1.5"
                     >
                       <button
                         type="button"
                         onClick={() => switchLessonTab("lesson")}
                         aria-pressed={lessonTab === "lesson"}
                         className={cn(
-                          "flex min-h-[3.25rem] flex-col items-center justify-center rounded-xl px-4 py-2 text-center transition-colors",
+                          "flex min-h-[2.75rem] flex-col items-center justify-center rounded-xl px-2.5 py-2 text-center transition-colors sm:min-h-[3.25rem] sm:px-4",
                           lessonTab === "lesson"
                             ? "bg-ocean text-white shadow-sm"
                             : "text-ocean/80 hover:bg-white/60 hover:text-ocean",
                         )}
                       >
-                        <span className="font-display text-sm font-bold">Single Surf Lessons ({singleLessons.length})</span>
-                        <span className={cn("text-[0.7rem]", lessonTab === "lesson" ? "text-white/75" : "text-ink/55")}>
+                        <span className="font-display text-xs font-bold sm:text-sm">
+                          Single Lessons ({singleLessons.length})
+                        </span>
+                        <span
+                          className={cn(
+                            "hidden text-[0.7rem] sm:block",
+                            lessonTab === "lesson" ? "text-white/75" : "text-ink/55",
+                          )}
+                        >
                           Beginner · Group · Intermediate · Private 1-to-1
                         </span>
                       </button>
@@ -672,17 +728,22 @@ export function BookingWizard() {
                         onClick={() => switchLessonTab("package")}
                         aria-pressed={lessonTab === "package"}
                         className={cn(
-                          "flex min-h-[3.25rem] flex-col items-center justify-center rounded-xl px-4 py-2 text-center transition-colors",
+                          "flex min-h-[2.75rem] flex-col items-center justify-center rounded-xl px-2.5 py-2 text-center transition-colors sm:min-h-[3.25rem] sm:px-4",
                           lessonTab === "package"
                             ? "bg-ocean text-white shadow-sm"
                             : "text-ocean/80 hover:bg-white/60 hover:text-ocean",
                         )}
                       >
-                        <span className="inline-flex items-center gap-1.5 font-display text-sm font-bold">
+                        <span className="inline-flex items-center gap-1 font-display text-xs font-bold sm:gap-1.5 sm:text-sm">
                           <Sparkles className="h-3.5 w-3.5 text-sunset" aria-hidden="true" />
                           Surf Packages ({surfPackages.length})
                         </span>
-                        <span className={cn("text-[0.7rem]", lessonTab === "package" ? "text-white/75" : "text-ink/55")}>
+                        <span
+                          className={cn(
+                            "hidden text-[0.7rem] sm:block",
+                            lessonTab === "package" ? "text-white/75" : "text-ink/55",
+                          )}
+                        >
                           Daily lesson + 1h free sun bed + king coconut &amp; water
                         </span>
                       </button>
@@ -691,31 +752,31 @@ export function BookingWizard() {
 
                   {/* Package perks callout when Packages tab is active */}
                   {lessonTab === "package" && (
-                    <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl bg-ocean/5 px-4 py-3 text-xs font-semibold text-ocean ring-1 ring-ocean/10">
+                    <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl bg-ocean/5 px-3.5 py-2.5 text-[0.7rem] font-semibold text-ocean ring-1 ring-ocean/10 sm:mt-4 sm:px-4 sm:py-3 sm:text-xs">
                       <span className="inline-flex items-center gap-1.5">
-                        <Umbrella className="h-4 w-4 text-sunset" aria-hidden="true" /> 1h free sun bed every day of your package
+                        <Umbrella className="h-3.5 w-3.5 text-sunset sm:h-4 sm:w-4" aria-hidden="true" /> 1h/day free sun bed
                       </span>
                       <span aria-hidden="true" className="text-ocean/30">·</span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Droplets className="h-4 w-4 text-teal" aria-hidden="true" /> Free king coconut &amp; water included
+                        <Droplets className="h-3.5 w-3.5 text-teal sm:h-4 sm:w-4" aria-hidden="true" /> Free king coconut &amp; water
                       </span>
                     </div>
                   )}
 
-                  {/* Session / Package choice cards */}
-                  <fieldset className="mt-5">
-                    <legend className="mb-3 text-sm font-bold text-ocean">
-                      {lessonTab === "package" ? "Select a multi-day surf package" : "Select a surf lesson"}{" "}
-                      <span className="font-normal text-ink/60">(board, leash &amp; rash vest included)</span>
+                  {/* Session / Package choice cards — compact horizontal rows on mobile */}
+                  <fieldset className="mt-4 sm:mt-5">
+                    <legend className="mb-2 text-xs font-bold text-ocean sm:mb-3 sm:text-sm">
+                      {lessonTab === "package" ? "Select a surf package" : "Select a surf lesson"}{" "}
+                      <span className="hidden font-normal text-ink/60 sm:inline">(board, leash &amp; rash vest included)</span>
                     </legend>
-                    <div className="space-y-3">
+                    <div className="space-y-2 sm:space-y-3">
                       {visibleSessions.map((l) => {
                         const active = sessionId === l.id;
                         return (
                           <label
                             key={l.id}
                             className={cn(
-                              "flex cursor-pointer flex-col justify-between gap-3 rounded-2xl border-2 p-4 transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal has-[:focus-visible]:ring-offset-2 sm:flex-row sm:items-center",
+                              "flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border-2 p-3 transition-all has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-teal has-[:focus-visible]:ring-offset-2 sm:gap-3 sm:p-4",
                               active
                                 ? "border-sunset bg-sunset/[0.06] shadow-sm"
                                 : "border-ocean/10 bg-white hover:border-ocean/25",
@@ -731,32 +792,32 @@ export function BookingWizard() {
                               }}
                               className="visually-hidden"
                             />
-                            <div>
-                              <span className="flex flex-wrap items-center gap-2 font-display text-lg font-bold text-ocean">
+                            <div className="min-w-0 flex-1">
+                              <span className="flex flex-wrap items-center gap-1.5 font-display text-sm font-bold text-ocean sm:gap-2 sm:text-lg">
                                 {l.name}
                                 {l.featured && (
-                                  <span className="rounded-full bg-teal/12 px-2 py-0.5 text-[0.65rem] font-bold uppercase tracking-wider text-teal">
+                                  <span className="rounded-full bg-teal/12 px-2 py-0.5 text-[0.6rem] font-bold uppercase tracking-wider text-teal sm:text-[0.65rem]">
                                     Popular
                                   </span>
                                 )}
                               </span>
-                              <span className="mt-0.5 block text-xs text-ink/65">{l.short}</span>
-                              <span className="mt-1 inline-block text-xs font-semibold text-teal">
+                              <span className="mt-0.5 hidden text-xs text-ink/65 sm:block">{l.short}</span>
+                              <span className="mt-0.5 block text-[0.7rem] font-semibold text-teal sm:mt-1 sm:text-xs">
                                 {l.kind === "package"
-                                  ? `${l.days} daily lessons · ${l.days} × 1h free sun bed · Free king coconut & water`
+                                  ? `${l.days} lessons · ${l.days}× 1h sun bed · king coconut`
                                   : `${l.groupSize} · ${l.level}`}
                               </span>
                             </div>
-                            <div className="flex items-center gap-3 sm:text-right">
+                            <div className="flex shrink-0 items-center gap-2 text-right sm:gap-3">
                               <div>
-                                <span className="block font-display text-lg font-bold text-sunset">
+                                <span className="block font-display text-sm font-bold text-sunset sm:text-lg">
                                   {formatLKR(l.pricePerPerson)}
                                 </span>
-                                <span className="text-xs text-ink/55">per person</span>
+                                <span className="text-[0.65rem] text-ink/55 sm:text-xs">/ person</span>
                               </div>
                               {active && (
-                                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sunset text-white">
-                                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-sunset text-white sm:h-6 sm:w-6">
+                                  <Check className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                                 </span>
                               )}
                             </div>
@@ -766,40 +827,15 @@ export function BookingWizard() {
                     </div>
                   </fieldset>
 
-                  {/* Quick cross-link nudge to the other lesson tab */}
-                  <div className="mt-4 flex items-center justify-between rounded-2xl bg-sand-50 px-4 py-3 text-xs text-ink/75 ring-1 ring-ocean/8">
-                    {lessonTab === "lesson" ? (
-                      <>
-                        <span>Staying a few days? Explore our multi-day surf packages with daily free sun beds &amp; king coconut.</span>
-                        <button
-                          type="button"
-                          onClick={() => switchLessonTab("package")}
-                          className="ml-3 shrink-0 font-bold text-teal hover:underline"
-                        >
-                          See packages →
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <span>Just looking for a single Beginner, Group, Intermediate or Private lesson?</span>
-                        <button
-                          type="button"
-                          onClick={() => switchLessonTab("lesson")}
-                          className="ml-3 shrink-0 font-bold text-teal hover:underline"
-                        >
-                          Single lessons →
-                        </button>
-                      </>
-                    )}
-                  </div>
-
-                  {/* Participants stepper */}
-                  <div className="mt-6 rounded-2xl bg-sand-50 p-5 ring-1 ring-ocean/8 sm:max-w-xs">
-                    <label htmlFor={`${baseId}-pax`} className="block text-sm font-bold text-ocean">
-                      Number of surfers
-                    </label>
-                    <p className="text-xs text-ink/60">1 to {MAX_PARTICIPANTS} participants</p>
-                    <div className="mt-3.5 flex items-center justify-between gap-3">
+                  {/* Participants stepper — compact single row on mobile */}
+                  <div className="mt-4 flex items-center justify-between gap-3 rounded-2xl bg-sand-50 px-3.5 py-3 ring-1 ring-ocean/8 sm:mt-6 sm:block sm:max-w-xs sm:p-5">
+                    <div>
+                      <label htmlFor={`${baseId}-pax`} className="block text-xs font-bold text-ocean sm:text-sm">
+                        Number of surfers
+                      </label>
+                      <p className="text-[0.7rem] text-ink/60 sm:text-xs">1 to {MAX_PARTICIPANTS} participants</p>
+                    </div>
+                    <div className="flex items-center gap-2.5 sm:mt-3.5 sm:justify-between sm:gap-3">
                       <button
                         type="button"
                         onClick={() =>
@@ -807,11 +843,11 @@ export function BookingWizard() {
                         }
                         disabled={participants <= 1}
                         aria-label="Decrease participants"
-                        className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40 sm:h-12 sm:w-12"
                       >
-                        <Minus className="h-4 w-4" aria-hidden="true" />
+                        <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                       </button>
-                      <output id={`${baseId}-pax`} className="font-display text-2xl font-bold text-ocean">
+                      <output id={`${baseId}-pax`} className="min-w-[1.75rem] text-center font-display text-xl font-bold text-ocean sm:text-2xl">
                         {participants}
                       </output>
                       <button
@@ -823,9 +859,9 @@ export function BookingWizard() {
                         }
                         disabled={participants >= MAX_PARTICIPANTS}
                         aria-label="Increase participants"
-                        className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-ocean shadow-sm ring-1 ring-ocean/15 hover:bg-sand disabled:opacity-40 sm:h-12 sm:w-12"
                       >
-                        <Plus className="h-4 w-4" aria-hidden="true" />
+                        <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -837,20 +873,20 @@ export function BookingWizard() {
           {/* ================= STEP 2: SCHEDULE ================= */}
           {step === 2 && (
             <section aria-labelledby={`${baseId}-s2`} className="step-enter">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 2 of 4</p>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-teal sm:text-xs">Step 2 of 4</p>
               <h2
                 id={`${baseId}-s2`}
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-2 text-3xl font-bold text-ocean outline-none sm:text-4xl"
+                className="mt-1 text-2xl font-bold text-ocean outline-none sm:mt-2 sm:text-4xl"
               >
                 Pick your date &amp; time
               </h2>
-              <p className="mt-2 text-sm text-ink/70">
-                All times are in <strong>Sri Lanka time (Asia/Colombo, UTC+05:30)</strong>. {business.hours.display}.
+              <p className="mt-1.5 text-xs text-ink/70 sm:mt-2 sm:text-sm">
+                All times are in <strong>Sri Lanka time (UTC+05:30)</strong>. {business.hours.display}.
               </p>
 
-              <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              <div className="mt-4 grid gap-3.5 sm:mt-7 sm:grid-cols-2 sm:gap-5">
                 <div>
                   <label htmlFor={`${baseId}-date`} className="mb-1.5 block text-sm font-bold text-ocean">
                     {service === "lesson"
@@ -901,7 +937,7 @@ export function BookingWizard() {
               </div>
 
               {/* Calculated return preview */}
-              <div className="mt-7 rounded-2xl bg-sand p-5 ring-1 ring-ocean/8">
+              <div className="mt-4 rounded-2xl bg-sand p-3.5 ring-1 ring-ocean/8 sm:mt-7 sm:p-5">
                 <div className="flex items-start gap-3">
                   <Clock className="mt-0.5 h-5 w-5 shrink-0 text-teal" aria-hidden="true" />
                   <div className="text-sm">
@@ -933,20 +969,20 @@ export function BookingWizard() {
           {/* ================= STEP 3: CUSTOMER DETAILS ================= */}
           {step === 3 && (
             <section aria-labelledby={`${baseId}-s3`} className="step-enter">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 3 of 4</p>
+              <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-teal sm:text-xs">Step 3 of 4</p>
               <h2
                 id={`${baseId}-s3`}
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-2 text-3xl font-bold text-ocean outline-none sm:text-4xl"
+                className="mt-1 text-2xl font-bold text-ocean outline-none sm:mt-2 sm:text-4xl"
               >
                 Your contact details
               </h2>
-              <p className="mt-2 text-sm text-ink/70">
-                No account or payment needed. We only use these details to confirm availability and reply to you.
+              <p className="mt-1.5 text-xs text-ink/70 sm:mt-2 sm:text-sm">
+                No account or payment needed — just how we can confirm your booking.
               </p>
 
-              <div className="mt-7 space-y-5">
+              <div className="mt-4 space-y-3.5 sm:mt-7 sm:space-y-5">
                 <div>
                   <label htmlFor={`${baseId}-name`} className="mb-1.5 block text-sm font-bold text-ocean">
                     Full name <span className="text-sunset">*</span>
@@ -968,7 +1004,7 @@ export function BookingWizard() {
                   )}
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
+                <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5">
                   <div>
                     <label htmlFor={`${baseId}-wa`} className="mb-1.5 block text-sm font-bold text-ocean">
                       WhatsApp number <span className="text-sunset">*</span>
@@ -1026,9 +1062,9 @@ export function BookingWizard() {
                   </div>
                   <textarea
                     id={`${baseId}-notes`}
-                    rows={3}
+                    rows={2}
                     maxLength={500}
-                    placeholder="Surf experience (beginner/intermediate), rash vest size, preferred lesson times, or any questions…"
+                    placeholder="Surf experience, rash vest size, or any questions…"
                     aria-invalid={errors.notes ? "true" : "false"}
                     aria-describedby={errors.notes ? `${baseId}-notes-err` : undefined}
                     className="field-input resize-y"
@@ -1089,8 +1125,8 @@ export function BookingWizard() {
           {step === 4 && (
             <section aria-labelledby={`${baseId}-s4`} className="step-enter">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Step 4 of 4</p>
-                <span className="rounded-full bg-ocean px-3.5 py-1 font-mono text-xs font-bold text-white">
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-teal sm:text-xs">Step 4 of 4</p>
+                <span className="rounded-full bg-ocean px-3 py-1 font-mono text-[0.7rem] font-bold text-white sm:px-3.5 sm:text-xs">
                   Ref: {activeRef}
                 </span>
               </div>
@@ -1098,7 +1134,7 @@ export function BookingWizard() {
                 id={`${baseId}-s4`}
                 ref={headingRef}
                 tabIndex={-1}
-                className="mt-2 text-3xl font-bold text-ocean outline-none sm:text-4xl"
+                className="mt-1 text-2xl font-bold text-ocean outline-none sm:mt-2 sm:text-4xl"
               >
                 Review &amp; send your enquiry
               </h2>
@@ -1298,23 +1334,8 @@ export function BookingWizard() {
             </section>
           )}
 
-          {/* Compact mobile estimate bar */}
-          <div className="mt-8 flex items-center justify-between rounded-2xl bg-sand px-4 py-3 lg:hidden">
-            <div>
-              <p className="text-[0.65rem] font-bold uppercase tracking-wider text-ink/55">Estimated total</p>
-              <p className="font-display text-xl font-bold text-ocean">
-                {estimate ? formatLKR(estimate.total) : "TBC"}
-              </p>
-            </div>
-            <span className="text-right text-[0.7rem] text-ink/60">
-              Pay in person
-              <br />
-              on the beach
-            </span>
-          </div>
-
-          {/* Step navigation footer */}
-          <div className="mt-6 flex items-center justify-between gap-3 border-t border-ocean/10 pt-6">
+          {/* Step navigation footer (desktop only — mobile uses the sticky bottom bar below) */}
+          <div className="mt-6 hidden items-center justify-between gap-3 border-t border-ocean/10 pt-6 lg:flex">
             {step > 1 ? (
               <button
                 type="button"
@@ -1335,8 +1356,8 @@ export function BookingWizard() {
           </div>
         </form>
 
-        {/* Sticky desktop estimate & reassurance sidebar */}
-        <aside className="space-y-5 lg:sticky lg:top-28" aria-label="Enquiry summary">
+        {/* Sticky desktop estimate & reassurance sidebar (hidden on mobile; live estimate is in the sticky bottom bar) */}
+        <aside className="hidden space-y-5 lg:sticky lg:top-28 lg:block" aria-label="Enquiry summary">
           <div className="rounded-[2rem] bg-ocean p-7 text-white shadow-lift">
             <div className="flex items-center justify-between gap-2">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-200">Live estimate</p>
@@ -1410,6 +1431,62 @@ export function BookingWizard() {
             </ul>
           </div>
         </aside>
+      </div>
+
+      {/* Sticky mobile checkout bar — instant thumb access without scrolling */}
+      <div className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-ocean/12 bg-white/96 px-4 pt-3 shadow-[0_-10px_30px_-10px_rgb(9_11_13/0.2)] backdrop-blur-xl lg:hidden">
+        <div className="mx-auto flex max-w-lg items-center justify-between gap-2.5 pb-1">
+          <div className="flex min-w-0 items-center gap-2.5">
+            {step > 1 && (
+              <button
+                type="button"
+                onClick={() => goToStep((step - 1) as Step)}
+                aria-label="Go to previous step"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ocean/15 bg-sand-50 text-ocean active:scale-95"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+            <div className="min-w-0">
+              <p className="text-[0.65rem] font-bold uppercase tracking-wider text-ink/55">
+                Est. total · Step {step}/4
+              </p>
+              <p className="truncate font-display text-lg font-bold leading-tight text-ocean">
+                {estimate ? formatLKR(estimate.total) : "TBC"}
+              </p>
+            </div>
+          </div>
+
+          {step < 4 ? (
+            <button
+              type="button"
+              onClick={() => void goNext()}
+              className={buttonClass("primary", "md", "min-h-[2.9rem] shrink-0 px-5 text-sm")}
+            >
+              {step === 3 ? "Review" : "Continue"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => void handleConfirmBooking()}
+              disabled={sending}
+              className={buttonClass("primary", "md", "min-h-[2.9rem] shrink-0 px-5 text-sm")}
+            >
+              {sending ? (
+                <>
+                  <Loader2 className="h-4 w-4 motion-safe:animate-spin" aria-hidden="true" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  Confirm &amp; Book
+                </>
+              )}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Confirmation Popup Modal */}
