@@ -81,6 +81,13 @@
 dialog:modal {
   overscroll-behavior: contain;
 }
+
+/* Keep mobile /booking/ focused like a checkout screen without the full site footer */
+@media (width < 64rem) {
+  body:has([data-booking-page]) footer {
+    display: none;
+  }
+}
 dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;

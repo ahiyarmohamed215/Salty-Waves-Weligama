@@ -36,7 +36,7 @@ export default function BookingPage() {
         }
       />
 
-      <section className="pb-28 pt-5 sm:py-16 lg:pb-20">
+      <section data-booking-page className="pb-28 pt-5 sm:pb-32 sm:pt-12 lg:py-16">
         <Container>
           <Suspense fallback={<div className="min-h-[28rem] rounded-3xl bg-white p-6 shadow-soft ring-1 ring-ocean/8" />}>
             <BookingWizard />

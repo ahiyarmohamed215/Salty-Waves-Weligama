@@ -1106,8 +1106,8 @@ export function BookingWizard() {
                 </div>
               </div>
 
-              {/* Clean submit footer */}
-              <div className="mt-7 border-t border-ocean/10 pt-6">
+              {/* Desktop submit footer (mobile uses the single sticky bottom checkout bar) */}
+              <div className="mt-7 hidden border-t border-ocean/10 pt-6 lg:block">
                 <div className="mb-4 flex items-baseline justify-between gap-2">
                   <div>
                     <p className="text-xs font-semibold text-ink/60">Estimated total</p>
@@ -1312,7 +1312,10 @@ export function BookingWizard() {
                   Sending…
                 </>
               ) : (
-                <>Confirm &amp; Book</>
+                <>
+                  Confirm &amp; Book
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </>
               )}
             </button>
           )}
