@@ -43,7 +43,8 @@ export function localBusinessJsonLd() {
     logo: `${business.url}/logo/logo-badge.png`,
     image: `${business.url}/images/og/og-default.jpg`,
     priceRange: "LKR",
-    currenciesAccepted: "LKR",
+    paymentAccepted: "Cash",
+    currenciesAccepted: "LKR, USD, EUR, INR",
     address: {
       "@type": "PostalAddress",
       streetAddress: business.address.street,
@@ -61,7 +62,7 @@ export function localBusinessJsonLd() {
         closes: business.hours.close,
       },
     ],
-    sameAs: [business.social.instagram, business.social.facebook, business.social.tripadvisor],
+    sameAs: [business.social.instagram, business.social.facebook, business.social.tiktok, business.social.tripadvisor],
   };
 }
 

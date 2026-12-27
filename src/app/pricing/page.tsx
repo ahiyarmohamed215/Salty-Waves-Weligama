@@ -39,7 +39,8 @@ export default function PricingPage() {
               <span className="text-sunset">{formatLKR(RENTAL_RATES.daily)} / day</span>
             </p>
             <p className="mt-2 text-xs text-white/75">
-              Same flat rate for every board — no need to pick sizes online. Pay in person on the beach.
+              Same flat rate for every board — no need to pick sizes online. Pay in cash on the beach (LKR, USD, EUR,
+              INR &amp; other currencies).
             </p>
           </div>
         }

@@ -29,7 +29,7 @@ export const faqs: Faq[] = [
   {
     category: "Payment",
     q: "How do I pay?",
-    a: "Payment is made in person on the beach when you collect your board or arrive for your lesson. We do not take online payments.",
+    a: "Pay in cash on the beach when you collect your board or arrive for your lesson — we accept LKR, USD, EUR, INR, and other major international currencies in cash. No online payment or deposit required.",
   },
   {
     category: "Payment",

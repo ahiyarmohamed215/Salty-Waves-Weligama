@@ -1116,7 +1116,9 @@ export function BookingWizard() {
                 <div className="mb-4 flex items-baseline justify-between gap-2">
                   <div>
                     <p className="text-xs font-semibold text-ink/60">Estimated total</p>
-                    <p className="text-[0.7rem] text-ink/50">Pay in person on the beach · No deposit required</p>
+                    <p className="text-[0.7rem] text-ink/50">
+                      Pay in cash on the beach (LKR, USD, EUR, INR &amp; other currencies) · No deposit required
+                    </p>
                   </div>
                   <p className="font-display text-2xl font-bold tabular-nums text-ocean sm:text-3xl">
                     {estimate ? formatLKR(estimate.total) : "TBC"}
@@ -1267,7 +1269,7 @@ export function BookingWizard() {
 
             <p className="mt-6 border-t border-white/12 pt-4 text-xs leading-relaxed text-white/70">
               No online payment required. Our team confirms within a few hours — sign our quick beach agreement and pay
-              in person.
+              in cash on the beach (LKR, USD, EUR, INR &amp; other major currencies accepted).
             </p>
           </div>
         </aside>

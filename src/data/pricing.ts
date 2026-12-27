@@ -39,7 +39,7 @@ export const rentalConditions = [
   "Flat board rental rates: LKR 1,000 per hour or LKR 4,000 per day, per board, in Sri Lankan Rupees (LKR).",
   "No need to pick a board size online — our crew matches you with the best board for your level and that day's waves.",
   "Availability and bookings are confirmed manually by Salty Waves via WhatsApp or email.",
-  "Payment is made in person on the beach — no online payment is taken.",
+  "Pay in cash on the beach (LKR, USD, EUR, INR & other major currencies accepted) — no online payment.",
   "Guests sign our short safety & rental agreement on-site before collecting a board or starting a surf lesson.",
   "Hourly rentals finish by closing time (6:30 PM); multi-day rental return times are confirmed on collection.",
 ];
