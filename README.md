@@ -1,48 +1,85 @@
 # Salty Waves Weligama — Website
 
-Static **Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS v4** website built for **Salty Waves Weligama** (Weligama Bay, Sri Lanka). Configured with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }` for zero-backend deployment on ordinary Apache / cPanel shared hosting (e.g. LankaHost SMBIZ).
+Static **Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS v4** website built for **Salty Waves Weligama** (Beach Road, Weligama Bay, Sri Lanka).
+
+Configured with `output: "export"`, `trailingSlash: true`, and `images: { unoptimized: true }` for zero-backend static hosting on **Vercel** (`vercel.json`) or **Apache / cPanel shared hosting** (`public/.htaccess`).
 
 ## Key features
 
-- **Interactive 3D Hero & Board Viewer** — Real-time Three.js / React Three Fiber golden-hour ocean shader with floating surfboards that bob on the analytic wave surface (`src/components/three/OceanScene.tsx`), plus drag-to-spin 360° 3D board previews on every board detail page (`BoardViewer3D.tsx`). Graceful WebP poster fallback when WebGL is unavailable, `prefers-reduced-motion` support, automatic offscreen/hidden-tab pause, and a visible Pause/Play motion button.
-- **Filterable Board Catalogue & Static Detail Pages** — `/surfboard-rental-weligama/` filters by stocked board type, skill level, and length, sorts by price or length, toggles hourly/daily/weekly rates, and includes a **Help me choose** option. Individual detail routes (`/surfboard-rental-weligama/[slug]/`) are generated at build time via `generateStaticParams()`.
-- **Single Source of Truth for Data & Pricing** — `src/data/{boards,lessons,pricing,business,faqs,reviews,gallery,blog}.ts` and `src/lib/pricing.ts` power the catalogue, pricing sheet, and booking estimator with no silent cross-period combinations or unapproved discounts.
-- **4-Step Rental & Surf Session Enquiry Wizard** (`/booking/`) — Built with React Hook Form + Zod v4 validation in **Asia/Colombo (UTC+05:30)** time. Generates one client-side reference (`SW-YYMMDD-XXXX`) shared across **EmailJS** (fixed owner template), **WhatsApp Click to Chat** (`wa.me` with URL-encoded message), and **Copy summary** fallback. Clearly marks all enquiries as *awaiting manual confirmation* (no online payment, no fake instant confirmation).
-- **Beach Surf Sessions** (`/surf-lessons/`) — Included per client request for tourist beach learning sessions, clearly badged as pending owner confirmation to respect the SRS rental-first assumption.
-- **Content, SEO & Legal Pages** — `/pricing/`, `/about/`, `/gallery/` (accessible native `<dialog>` lightbox), `/surfing-weligama/` local guide, `/blog/` + 4 statically generated `/blog/[slug]/` articles, `/faq/` (with `FAQPage` JSON-LD), `/contact/` (Google Maps embed), `/privacy-policy/`, `/rental-terms/`, custom `404.html`, `sitemap.xml`, `robots.txt`, canonical URLs, Open Graph tags, and `LocalBusiness` / `BreadcrumbList` / `Article` / `Product` JSON-LD (no fabricated review rating schema).
+- **Editorial Beach Hero & Responsive Experience** — Full-viewport Weligama Beach hero (`src/components/home/HomeHero.tsx`) with dedicated mobile/desktop WebP photography, live Weligama surf pulse indicator, smooth scrolling (Lenis), and subtle scroll-reveal motion.
+- **Single Source of Truth for Data & Pricing** — `src/data/{business,pricing,lessons,team,gallery,faqs,blog}.ts` and `src/lib/pricing.ts` drive every page and calculator consistently:
+  - **Flat-rate surfboard rentals:** LKR 1,000/hour or LKR 4,000/day per board (matched to the surfer on arrival; leash included, wax on hardboards).
+  - **Surf lessons & multi-day packages:** Beginner, Group, Intermediate (LKR 6,000), Private 1-to-1 (LKR 7,000), and 3-day (LKR 19,000), 5-day (LKR 30,000), and 7-day (LKR 43,000) surf packages with daily 1-hour free sun bed use and a fresh cool king coconut or water.
+- **Interactive Booking Enquiry Flow (`/booking/`)** — Built with React Hook Form + Zod v4 validation in **Asia/Colombo (UTC+05:30)** time (`src/components/booking/BookingWizard.tsx`). Generates a unique enquiry reference (`SW-YYMMDD-XXXX`) shared across:
+  - **WhatsApp Click to Chat** (`wa.me` with structured order-confirmation receipt formatting),
+  - **EmailJS** (browser-safe fixed-recipient email delivery), and
+  - **Copy summary** fallback.
+  - Clearly communicates manual confirmation and cash-on-the-beach payment (LKR, USD, EUR, INR & major currencies accepted; no online payments).
+- **Live Reviews & Visual Gallery** — Live Google Maps & Tripadvisor reviews via Elfsight (`src/components/reviews/ElfsightReviews.tsx`) and a filterable photo gallery (`/gallery/`) with an accessible native `<dialog>` lightbox.
+- **SEO, Local Content & Legal Pages** — `/pricing/`, `/surf-lessons/`, `/surfing-weligama/`, `/blog/` + 4 statically generated `/blog/[slug]/` guides, `/about/` (crew profiles), `/faq/` (with `FAQPage` JSON-LD), `/contact/` (Google Maps embed), `/privacy-policy/`, `/rental-terms/` (official Customer Agreement & damage fee schedule), custom `404.html`, `sitemap.xml`, `robots.txt`, canonical URLs, Open Graph tags, and `SportingGoodsStore` / `BreadcrumbList` / `Article` JSON-LD.
+
+## Project structure
+
+```text
+salty-waves/
+├── assets-src/             # Original source photography (input for `npm run images`)
+├── docs/                   # Setup documentation (EmailJS template variables & security)
+├── public/                 # Static assets, optimised WebP images, logos, .htaccess
+├── scripts/                # Image optimisation pipeline (sharp -> WebP)
+├── src/
+│   ├── app/                # Next.js App Router pages, sitemap.ts, robots.ts
+│   ├── components/         # UI primitives, layout, home, booking, gallery, reviews, SEO
+│   ├── data/               # Owner-confirmed business info, pricing, lessons, crew, FAQs, blog
+│   ├── lib/                # Pricing, Asia/Colombo datetime, EmailJS, WhatsApp, receipts & tests
+│   └── types/              # Shared TypeScript definitions
+├── .env.example            # Public environment variable template
+├── next.config.ts          # Static export configuration (`output: "export"`)
+└── vercel.json             # Vercel static deployment & security/cache headers
+```
 
 ## Local development & scripts
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in EmailJS / GA4 public IDs
+cp .env.example .env.local   # fill in EmailJS (and optional GA4) public IDs
 npm run dev                  # local dev server (http://localhost:3000)
-npm test                     # Vitest unit tests (pricing, Asia/Colombo dates, enquiry formatter)
+npm test                     # Vitest unit tests (pricing, Asia/Colombo dates, enquiry & receipt)
 npm run lint                 # ESLint check
 npm run images               # convert assets-src/**/*.(jpg|png) -> optimised WebP in public/images/
-npm run build                # static export -> ./out
+npm run build                # production static export -> ./out
 ```
 
-## Deploying to Apache / cPanel (e.g. LankaHost)
+## Environment variables
 
-1. Confirm all placeholder data (see checklist below) has been replaced with owner-approved details.
-2. Add client-owned public identifiers in `.env.local` (see `.env.example` and `docs/emailjs-template.md`).
-3. Run `npm ci && npm test && npm run build`.
-4. Inspect the generated `out/` folder (includes `.htaccess`, `sitemap.xml`, `robots.txt`, `404.html`, and directory `index.html` files for every trailing-slash route).
-5. Upload the **contents** of `out/` into `public_html/` via cPanel File Manager or FTP. **Do not** upload `node_modules/` or attempt to run `npm start` on shared hosting.
-6. Verify SSL/HTTPS is active, then uncomment the HTTPS redirect lines inside `public_html/.htaccess`.
-7. Test every direct nested URL (e.g. `/surfboard-rental-weligama/softboard-8ft/`), custom 404 page, real EmailJS submission (and failure state), and WhatsApp prefilled message on desktop and mobile.
-8. Verify the domain in Google Search Console and submit `/sitemap.xml`.
+Copy `.env.example` to `.env.local` (or configure these in Vercel Project Settings). Only browser-safe public identifiers are used — never store private keys or SMTP credentials in this repo.
 
-## Pre-launch owner approval checklist (SRS Section 09)
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_EMAILJS_SERVICE_ID` | Yes (for email enquiries) | EmailJS Service ID |
+| `NEXT_PUBLIC_EMAILJS_TEMPLATE_ID` | Yes (for email enquiries) | EmailJS fixed-recipient Template ID (see `docs/emailjs-template.md`) |
+| `NEXT_PUBLIC_EMAILJS_PUBLIC_KEY` | Yes (for email enquiries) | EmailJS Public Key |
+| `NEXT_PUBLIC_GA_ID` | Optional | Google Analytics 4 Measurement ID (`G-XXXXXXXXXX`); omitted disables GA4 |
 
-Once every item below is approved and updated, set `SHOW_PLACEHOLDER_NOTICES = false` in `src/data/business.ts`.
+## Deployment
 
-- [ ] **Official business details** (`src/data/business.ts`): final brand name, domain URL, exact Weligama Beach address, Google Maps pin & embed URL, opening hours, phone/WhatsApp number (`9477...`), email address, and social links (Instagram, Facebook, Tripadvisor, Google Business Profile).
-- [ ] **Board inventory & approved rates** (`src/data/boards.ts`, `src/data/pricing.ts`): stocked board types, IDs, sizes, volumes, brands, included equipment (leash/wax), and owner-approved hourly/daily/weekly LKR rates (`placeholder: false`).
-- [ ] **Beach surf sessions scope** (`src/data/lessons.ts`, `src/app/surf-lessons/`): confirm whether sessions are offered directly, referred to independent local instructors, or should be removed (SRS Section 02 assumption notes Salty Waves is not a surf school unless confirmed).
-- [ ] **Genuine photography** (`assets-src/` → `npm run images`, `src/data/gallery.ts`, `src/data/boards.ts`): replace the 3 AI-generated illustrative preview images and "photo coming soon" gallery slots with 20–40 real client photographs (front/back/side board photos, beach rack, team portraits) with usage permission.
-- [ ] **Authentic testimonials** (`src/data/reviews.ts`): replace sample reviews with genuine, owner-approved testimonials (set `approved: true`) or hide the section until available.
-- [ ] **Policies & legal text** (`src/app/rental-terms/page.tsx`, `src/app/privacy-policy/page.tsx`, `src/data/faqs.ts`): approve collection/return rules, rental-day cutoff, late return rounding, accepted payment methods, deposit/ID policy, damage/loss terms, and cancellation policy; insert approval date.
-- [ ] **Client-owned accounts** (`.env.local`): create EmailJS account with fixed recipient template, domain allow-list, and CAPTCHA/rate limit (`docs/emailjs-template.md`); optionally connect GA4 measurement ID.
-- [ ] **Hosting & domain**: confirm LankaHost plan storage, bandwidth, renewal pricing, mailboxes, DNS, and SSL certificate.
+### Option A: Vercel (recommended)
+1. Connect the repository to Vercel (`vercel.json` automatically sets `buildCommand: "npm run build"`, `outputDirectory: "out"`, `trailingSlash: true`, and security/cache headers).
+2. Add the `NEXT_PUBLIC_EMAILJS_*` (and optional `NEXT_PUBLIC_GA_ID`) variables in **Vercel → Project Settings → Environment Variables**.
+3. Attach the custom domain (`www.saltywavesweligama.com`) and verify HTTPS.
+
+### Option B: Apache / cPanel shared hosting
+1. Ensure `.env.local` contains the production `NEXT_PUBLIC_*` values.
+2. Run `npm ci && npm test && npm run build`.
+3. Upload the **contents** of `out/` into `public_html/` via cPanel File Manager or FTP (do **not** upload `node_modules/`).
+4. Once SSL/HTTPS is active, uncomment the HTTPS redirect lines inside `public_html/.htaccess`.
+
+## Updating content after handover
+
+- **Contact details, hours, social links, map pin:** `src/data/business.ts`
+- **Rental rates & conditions:** `src/data/pricing.ts`
+- **Surf lessons & multi-day packages:** `src/data/lessons.ts`
+- **Crew profiles & portraits:** `src/data/team.ts` (images in `public/images/team/`)
+- **Gallery photos:** add originals to `assets-src/gallery/`, run `npm run images`, and register in `src/data/gallery.ts`
+- **FAQs & blog posts:** `src/data/faqs.ts` and `src/data/blog.ts`
+- **Reviews widget:** managed directly in Elfsight (App ID in `src/components/reviews/ElfsightReviews.tsx`)
+- **Email template & spam rules:** managed in the EmailJS dashboard (variable reference in `docs/emailjs-template.md`)
