@@ -66,11 +66,16 @@ function RadioDot({ active }: { active: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        "mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors",
+        "mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-all duration-200",
         active ? "border-ocean bg-ocean" : "border-ocean/30 bg-white",
       )}
     >
-      {active && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
+      <span
+        className={cn(
+          "h-1.5 w-1.5 rounded-full bg-white transition-transform duration-200",
+          active ? "scale-100" : "scale-0",
+        )}
+      />
     </span>
   );
 }
@@ -395,7 +400,7 @@ export function BookingWizard() {
 
   return (
     <div ref={wizardTopRef} className="scroll-mt-20">
-      <div aria-live="polite" aria-atomic="true" className="visually-hidden">
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
         {announcement}
       </div>
 
@@ -655,7 +660,7 @@ export function BookingWizard() {
                               value={l.id}
                               checked={active}
                               onChange={() => setValue("sessionId", l.id, { shouldValidate: true })}
-                              className="visually-hidden"
+                              className="sr-only"
                             />
                             <div className="flex min-w-0 flex-1 items-start gap-3">
                               <RadioDot active={active} />
