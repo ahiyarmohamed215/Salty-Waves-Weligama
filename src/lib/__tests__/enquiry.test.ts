@@ -48,12 +48,12 @@ describe("enquiry formatting & validation", () => {
     expect(emailParams.full_message).toBe(msg);
   });
 
-  it("formats daily board rental enquiries", () => {
+  it("formats full-day board rental enquiries", () => {
     const msg = buildEnquiryMessage(
       { ...sampleRental, period: "daily", duration: 3, quantity: 1 },
       "SW-261215-DAY3",
     );
-    expect(msg).toContain("• Type: Surfboard Rental (Daily)");
+    expect(msg).toContain("• Type: Surfboard Rental (Full Day)");
     expect(msg).toContain("• Boards: 1 board");
     expect(msg).toContain("• Duration: 3 days");
     expect(msg).toContain("*LKR 15,000*");

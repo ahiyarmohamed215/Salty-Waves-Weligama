@@ -15,7 +15,7 @@ export const periodConfig: Record<
   { label: string; unit: string; unitPlural: string; min: number; max: number; hours: number; rate: number }
 > = {
   hourly: { label: "Hourly", unit: "hour", unitPlural: "hours", min: 1, max: 8, hours: 1, rate: RENTAL_RATES.hourly },
-  daily: { label: "Daily", unit: "day", unitPlural: "days", min: 1, max: 14, hours: 24, rate: RENTAL_RATES.daily },
+  daily: { label: "Full Day", unit: "day", unitPlural: "days", min: 1, max: 14, hours: 24, rate: RENTAL_RATES.daily },
 };
 
 export const MAX_QUANTITY = 6;

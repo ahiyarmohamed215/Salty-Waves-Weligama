@@ -44,7 +44,7 @@ export const faqs: Faq[] = [
   {
     category: "Collection & return",
     q: "What happens if I return the board late?",
-    a: "Please let us know on WhatsApp if you'd like extra time. Hourly rentals must finish by closing time (6:30 PM), and extended rentals are charged at our standard hourly or daily rate.",
+    a: "Please let us know on WhatsApp if you'd like extra time. Hourly rentals must finish by closing time (6:30 PM), and extended rentals are charged at our standard hourly or full-day rate.",
   },
   {
     category: "Equipment",

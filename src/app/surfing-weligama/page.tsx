@@ -170,7 +170,7 @@ export default function SurfingWeligamaPage() {
           <p className="mt-6 text-sm text-ink/65">
             Looking to stay in one spot for your trip? A{" "}
             <Link href="/pricing/" className="font-bold text-teal underline underline-offset-4">
-              hourly or daily board rental
+              hourly or full-day board rental
             </Link>{" "}
             gives you the freedom to chase the cleanest morning tide.
           </p>

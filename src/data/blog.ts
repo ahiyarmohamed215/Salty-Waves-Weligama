@@ -21,7 +21,7 @@ export const blogPosts: BlogPost[] = [
     slug: "how-to-rent-a-surfboard-in-weligama",
     title: "How to rent a surfboard in Weligama (quick visitor guide)",
     excerpt:
-      "Flying without a board bag? Here is what to check before hiring a surfboard on Weligama Beach — from hourly vs daily value to leashes, fins and return times.",
+      "Flying without a board bag? Here is what to check before hiring a surfboard on Weligama Beach — from hourly vs full-day value to leashes, fins and return times.",
     category: "Rental tips",
     date: "2026-12-03",
     readMinutes: 4,
@@ -37,14 +37,14 @@ export const blogPosts: BlogPost[] = [
           ],
       },
       {
-        heading: "Hourly or daily hire?",
+        heading: "Hourly or full-day hire?",
         paragraphs:
           [
-            "Choose hourly hire (LKR 1,000/hour) if you only plan one quick morning or sunset surf, or if you want to test a different shape before committing. Daily hire (LKR 5,000/day) works best when you plan both a dawn patrol and a late-afternoon surf — and if you want structured coaching over several days, check our multi-day surf packages.",
+            "Choose hourly hire (LKR 1,000/hour) if you only plan one quick morning or sunset surf, or if you want to test a different shape before committing. Full-day hire (LKR 5,000/day) works best when you plan both a dawn patrol and a late-afternoon surf — and if you want structured coaching over several days, check our multi-day surf packages.",
           ],
         list: [
           "Hourly (LKR 1,000/hr): ideal for a quick 1–3 hour surf or trying a new board type.",
-          "Daily (LKR 5,000/day): ideal for sunrise + sunset surfs without rushing back between tides.",
+          "Full Day (LKR 5,000/day): ideal for sunrise + sunset surfs without rushing back between tides.",
           "Multi-day surf packages: daily coached surf lessons, daily 1h free sun bed, plus a fresh cool king coconut or water.",
         ],
       },

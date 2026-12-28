@@ -26,7 +26,7 @@ const values = [
   {
     num: "02",
     title: "Honest, clear LKR rates",
-    text: "Flat hourly (LKR 1,000) and daily (LKR 5,000) board rentals, clear lesson rates and zero online booking fees.",
+    text: "Flat hourly (LKR 1,000) and full-day (LKR 5,000) board rentals, clear lesson rates and zero online booking fees.",
   },
   {
     num: "03",

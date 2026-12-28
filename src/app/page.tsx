@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 const services = [
   {
     title: "Surfboard Rentals",
-    text: "Hourly or daily board hire with leash included — matched to your level on the sand.",
+    text: "Hourly or full-day board hire with leash included — matched to your level on the sand.",
     href: "/booking/?service=rental",
     cta: "Book a board",
     image: "/images/home/rental-rack.webp",
@@ -228,7 +228,7 @@ export default function HomePage() {
             center
             eyebrow="Rates & packages"
             title="Simple, transparent LKR pricing"
-            intro="Flat hourly and daily board rental rates with zero guesswork, plus multi-day surf packages."
+            intro="Flat hourly and full-day board rental rates with zero guesswork, plus multi-day surf packages."
           />
           <div className="mt-10 grid gap-6 sm:mt-14 lg:grid-cols-3">
             {periods.map((p) => {
@@ -245,7 +245,7 @@ export default function HomePage() {
                   >
                     {popular && (
                       <span className="tilt-pop absolute -top-3 right-6 rounded-full bg-sunset px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-soft sm:right-8">
-                        Full day hire
+                        Most popular
                       </span>
                     )}
                     <h3 className={popular ? "text-xl font-bold text-teal" : "text-xl font-bold text-teal-200"}>

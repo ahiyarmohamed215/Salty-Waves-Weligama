@@ -27,7 +27,7 @@ export default function PricingPage() {
       <PageHero
         eyebrow="Transparent rates"
         title="Rental, lesson & package prices"
-        intro="Simple, honest rates in Sri Lankan Rupees (LKR). Book hourly or daily surfboard rentals, join a surf lesson, or save with a multi-day surf package."
+        intro="Simple, honest rates in Sri Lankan Rupees (LKR). Book hourly or full-day surfboard rentals, join a surf lesson, or save with a multi-day surf package."
         crumbs={[{ name: "Pricing", path: "/pricing/" }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-6 backdrop-blur-md">
@@ -51,7 +51,7 @@ export default function PricingPage() {
         <Container>
           <SectionHeading
             eyebrow="Board rentals"
-            title="Hourly or daily surfboard hire"
+            title="Hourly or full-day surfboard hire"
             intro="Just pick how many boards and how many hours or days you need — our crew matches you with the right board when you walk onto the beach."
           />
 
@@ -70,7 +70,7 @@ export default function PricingPage() {
                   >
                     {popular && (
                       <span className="tilt-pop absolute -top-3 right-8 rounded-full bg-sunset px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-soft">
-                        Full day hire
+                        Most popular
                       </span>
                     )}
                     <h3 className={popular ? "text-xl font-bold text-teal-200" : "text-xl font-bold text-teal"}>
