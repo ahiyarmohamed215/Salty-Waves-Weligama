@@ -27,7 +27,16 @@ export function articleJsonLd({
     inLanguage: "en",
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified || datePublished ? { dateModified: dateModified ?? datePublished } : {}),
-    author: { "@type": "Organization", name: business.name, url: business.url },
-    publisher: { "@type": "Organization", name: business.name, url: business.url },
+    author: { "@type": "Organization", "@id": `${business.url}/#business`, name: business.name, url: business.url },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${business.url}/#business`,
+      name: business.name,
+      url: business.url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${business.url}/logo/logo-badge.png`,
+      },
+    },
   };
 }

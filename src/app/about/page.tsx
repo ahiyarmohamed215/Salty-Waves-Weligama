@@ -7,7 +7,8 @@ import { WaveDivider } from "@/components/ui/WaveDivider";
 import { ButtonLink } from "@/components/ui/Button";
 import { business } from "@/data/business";
 import { teamMembers } from "@/data/team";
-import { pageMetadata } from "@/lib/seo";
+import { aboutPageJsonLd, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const metadata = pageMetadata({
   title: "About Salty Waves Weligama",
@@ -42,6 +43,8 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={aboutPageJsonLd()} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Home", path: "/" }, { name: "About", path: "/about/" }])} />
       <PageHero
         eyebrow="Our story"
         title="Boards, lessons & good vibes on Weligama Bay"
@@ -141,24 +144,30 @@ export default function AboutPage() {
 
       <WaveDivider bgClass="bg-sand" fillClass="text-sand-50" midClass="text-teal/10" backClass="text-sand-200/70" />
 
-      {/* Meet the crew */}
-      <section className="py-16 sm:py-24">
+      {/* Meet the owners & crew */}
+      <section id="team" className="py-16 sm:py-24">
         <Container>
           <SectionHeading
-            eyebrow="The crew"
-            title="Meet the people on the beach"
-            intro="Say hi to Achi, Tharushi, Sanji and Dila when you walk down Beach Road — we're on the sand every day."
+            eyebrow="Ownership & team"
+            title="Meet the owners & crew on the beach"
+            intro="Founded and owned by Achi and Tharushi, with crew member Sanji and surf instructor Dila — we're on Beach Road every day."
           />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {teamMembers.map((member) => (
               <TiltCard key={member.id} max={7} className="reveal rounded-[2rem]">
-                <article className="flex h-full flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ocean/8">
+                <article
+                  id={member.id}
+                  itemScope
+                  itemType="https://schema.org/Person"
+                  className="flex h-full flex-col rounded-[2rem] bg-white p-6 shadow-soft ring-1 ring-ocean/8"
+                >
                   <div className="relative flex aspect-[4/4] items-center justify-center overflow-hidden rounded-2xl bg-sand text-teal/65">
                     {member.photo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={member.photo}
                         alt={member.photoAlt ?? `${member.name} — ${member.role} at Salty Waves Weligama`}
+                        itemProp="image"
                         loading="eager"
                         className="h-full w-full object-cover object-top"
                       />
@@ -173,9 +182,15 @@ export default function AboutPage() {
                       </div>
                     )}
                   </div>
-                  <p className="mt-5 text-xs font-bold uppercase tracking-wider text-sunset">{member.role}</p>
-                  <h3 className="mt-1 text-xl font-bold text-ocean">{member.name}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{member.bio}</p>
+                  <p itemProp="jobTitle" className="mt-5 text-xs font-bold uppercase tracking-wider text-sunset">
+                    {member.role}
+                  </p>
+                  <h3 itemProp="name" className="mt-1 text-xl font-bold text-ocean">
+                    {member.name}
+                  </h3>
+                  <p itemProp="description" className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">
+                    {member.bio}
+                  </p>
                 </article>
               </TiltCard>
             ))}
