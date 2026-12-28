@@ -97,17 +97,9 @@ export function Footer() {
           SALTY WAVES
         </p>
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+        <div className="mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:justify-between sm:text-sm">
+          <p>© {year} {business.name}. All rights reserved.</p>
           <p>
-            © {year} {business.name}. Locally owned &amp; operated by{" "}
-            <Link href="/about/#team" className="text-white/80 hover:text-white">
-              Achi &amp; Tharushi
-            </Link>
-            .
-          </p>
-          <p>
-            <Link href="/about/#team" className="hover:text-white">Ownership &amp; team</Link>
-            <span aria-hidden="true"> · </span>
             <Link href="/privacy-policy/" className="hover:text-white">Privacy</Link>
             <span aria-hidden="true"> · </span>
             <Link href="/rental-terms/" className="hover:text-white">Rental terms</Link>
