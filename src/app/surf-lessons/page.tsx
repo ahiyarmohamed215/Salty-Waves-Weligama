@@ -13,7 +13,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Surf Lessons & Surf Packages in Weligama",
   description:
-    "Beginner, Group, Intermediate and Private 1-to-1 surf lessons plus multi-day surf packages on Weligama Bay. Board, leash and rash vest included.",
+    "1-hour Beginner, Group, Intermediate and Private 1-to-1 surf lessons plus multi-day surf packages on Weligama Bay. Board, leash and rash vest included.",
   path: "/surf-lessons/",
 });
 
@@ -27,14 +27,14 @@ const timeline = [
   {
     step: "02",
     title: "Sand technique & stance",
-    time: "Next 15 min",
+    time: "First 15 min",
     text: "Dial in paddling posture, pop-up motion and safe falling on the sand — or review wave positioning and turns for intermediate surfers.",
   },
   {
     step: "03",
     title: "Coached water lesson",
-    time: "Remaining lesson",
-    text: "Head out into Weligama's warm sandy-bottom bay with hands-on coaching and tips between rides.",
+    time: "Remaining 45 min",
+    text: "Head out into Weligama's warm sandy-bottom bay for hands-on coaching and tips between rides (1-hour total lesson).",
   },
 ];
 
@@ -75,7 +75,7 @@ export default function SurfLessonsPage() {
           <SectionHeading
             eyebrow="Single surf lessons"
             title="Pick the lesson that fits your level"
-            intro="All lesson times are in Sri Lanka time (Asia/Colombo). Surfboard, leash and rash vest are included with every lesson."
+            intro="Every surf lesson is 1 hour in Sri Lanka time (Asia/Colombo). Surfboard, leash and rash vest are included with every lesson."
           />
 
           <div
@@ -115,7 +115,7 @@ export default function SurfLessonsPage() {
                           featured ? "text-xs font-semibold text-white/75" : "text-xs font-semibold text-ink/60"
                         }
                       >
-                        {session.groupSize}
+                        1 hour · {session.groupSize}
                       </span>
                     </div>
 
@@ -152,7 +152,7 @@ export default function SurfLessonsPage() {
                       }
                     >
                       <Clock className="h-3.5 w-3.5 text-sunset" aria-hidden="true" />
-                      <span>Book any time · 6:30 AM – 6:30 PM daily</span>
+                      <span>1-hour lesson · Book any time 6:30 AM – 6:30 PM daily</span>
                     </div>
 
                     <ButtonLink
@@ -217,7 +217,7 @@ export default function SurfLessonsPage() {
                           : "text-xs font-bold uppercase tracking-[0.2em] text-teal-200"
                       }
                     >
-                      {pkg.days} days · 1 lesson/day
+                      {pkg.days} days · 1-hour lesson/day
                     </p>
                     <h3 className="mt-2 text-3xl font-bold">{pkg.name}</h3>
                     <p className="mt-5 flex items-baseline gap-2">

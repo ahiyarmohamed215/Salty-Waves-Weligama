@@ -25,8 +25,8 @@ export interface ReceiptModel {
 
 /**
  * Pure data builder for the downloadable booking enquiry receipt.
- * Keeps wording aligned with owner-confirmed rules (no lesson hour durations,
- * single WhatsApp contact, clear awaiting-confirmation status).
+ * Keeps wording aligned with owner-confirmed rules (1-hour lessons, compulsory
+ * 15-minute early arrival, single WhatsApp contact, awaiting-confirmation status).
  */
 export function buildReceiptModel(data: EnquiryData, reference: string): ReceiptModel {
   const s = describeSelection(data);
@@ -42,9 +42,7 @@ export function buildReceiptModel(data: EnquiryData, reference: string): Receipt
 
   const subheadline =
     data.service === "lesson"
-      ? isPackage
-        ? `${data.participants} ${data.participants === 1 ? "surfer" : "surfers"} · ${s.durationText}`
-        : `${data.participants} ${data.participants === 1 ? "surfer" : "surfers"}`
+      ? `${data.participants} ${data.participants === 1 ? "surfer" : "surfers"} · ${s.durationText}`
       : `${data.quantity} ${data.quantity === 1 ? "board" : "boards"} · ${s.durationText}`;
 
   const collectionText = `${formatWall({ date: data.date, time: data.time })} (Sri Lanka time)`;
@@ -76,7 +74,7 @@ export function buildReceiptModel(data: EnquiryData, reference: string): Receipt
     if (isPackage) {
       rows.push({
         label: "Package Includes",
-        value: "1 surf lesson/day · 1 hr/day free sun bed · Free fresh cool king coconut or water",
+        value: "1-hour surf lesson/day · 1 hr/day free sun bed · Free fresh cool king coconut or water",
       });
     }
   }

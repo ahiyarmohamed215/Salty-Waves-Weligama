@@ -676,8 +676,8 @@ export function BookingWizard() {
                                 </span>
                                 <span className="mt-1 block text-xs leading-relaxed text-ink/65">
                                   {l.kind === "package"
-                                    ? `${l.days} daily lessons · 1 hr/day free sun bed · Fresh cool king coconut or water`
-                                    : `${l.groupSize} · ${l.level} · Board, leash & rash vest`}
+                                    ? `${l.days} daily 1-hour lessons · 1 hr/day free sun bed · Fresh cool king coconut or water`
+                                    : `1 hour · ${l.groupSize} · ${l.level} · Board, leash & rash vest`}
                                 </span>
                               </div>
                             </div>
@@ -783,8 +783,8 @@ export function BookingWizard() {
                     <p className="mt-1 text-xs leading-relaxed text-ink/65">
                       {service === "lesson"
                         ? selectedLesson?.kind === "package"
-                          ? `${selectedLesson.days} daily lessons · 1 hr/day free sun bed · Fresh cool king coconut or water`
-                          : "Board, leash & rash vest included"
+                          ? `${selectedLesson.days} daily 1-hour lessons · 1 hr/day free sun bed · Fresh cool king coconut or water`
+                          : "1-hour lesson · Board, leash & rash vest included"
                         : `${formatLKR(periodCfg.rate)} / ${periodCfg.unit} per board · Fitted on Weligama Beach`}
                     </p>
                   </div>
@@ -980,14 +980,14 @@ export function BookingWizard() {
                       <span className="font-semibold text-ocean">{returnWall ? formatWall(returnWall) : "—"}</span> ·
                       Open {business.hours.open}–{business.hours.close} (Sri Lanka time)
                     </>
-                  ) : selectedLesson?.kind === "package" ? (
+                  ) : selectedLesson ? (
                     <>
                       {formatLessonDuration(selectedLesson)} · Open daily {business.hours.open}–{business.hours.close}{" "}
                       (Sri Lanka time)
                     </>
                   ) : (
                     <>
-                      Open daily {business.hours.open}–{business.hours.close} (Sri Lanka time)
+                      1-hour lesson · Open daily {business.hours.open}–{business.hours.close} (Sri Lanka time)
                     </>
                   )}
                 </p>
@@ -1295,6 +1295,12 @@ export function BookingWizard() {
                 <div className="flex justify-between gap-3">
                   <dt className="text-white/60">Return</dt>
                   <dd className="text-right font-semibold">{returnWall ? formatWall(returnWall) : "—"}</dd>
+                </div>
+              )}
+              {service === "lesson" && selectedLesson && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/60">Duration</dt>
+                  <dd className="text-right font-semibold">{formatLessonDuration(selectedLesson)}</dd>
                 </div>
               )}
               {service === "lesson" && (

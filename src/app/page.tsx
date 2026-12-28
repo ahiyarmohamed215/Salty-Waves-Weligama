@@ -307,7 +307,7 @@ export default function HomePage() {
                 </div>
                 <ul className="mt-5 flex-1 space-y-2.5 text-sm sm:text-base">
                   {[
-                    "1 coached surf lesson per day (board & rash vest)",
+                    "1-hour coached surf lesson per day (board & rash vest)",
                     "1 hour free sun bed every day + free fresh cool king coconut or water",
                   ].map((h) => (
                     <li key={h} className="flex items-start gap-3">
@@ -350,9 +350,9 @@ export default function HomePage() {
             </div>
             <div className="float-slow absolute bottom-3 right-3 rounded-2xl bg-white/95 p-3.5 shadow-lift backdrop-blur sm:-bottom-6 sm:-right-4 sm:rounded-3xl sm:p-5">
               <p className="flex items-center gap-2 text-xs font-bold text-ocean sm:text-sm">
-                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> Daily lesson times
+                <Clock className="h-4 w-4 text-sunset" aria-hidden="true" /> 1-hour daily lessons
               </p>
-              <p className="mt-0.5 text-[0.7rem] text-ink/65 sm:mt-1 sm:text-xs">Board, leash &amp; rash vest included</p>
+              <p className="mt-0.5 text-[0.7rem] text-ink/65 sm:mt-1 sm:text-xs">Board, leash &amp; rash vest · arrive 15 min early</p>
             </div>
             <div aria-hidden="true" className="absolute -left-4 -top-4 -z-10 hidden h-36 w-36 rounded-[2rem] bg-sunset/20 sm:block" />
           </div>
@@ -373,7 +373,7 @@ export default function HomePage() {
                     <span className="min-w-0">
                       <span className="block truncate font-display text-base font-bold text-ocean sm:text-lg">{l.name}</span>
                       <span className="block text-xs text-ink/60 sm:text-sm">
-                        {l.groupSize} · {l.level}
+                        1 hour · {l.groupSize} · {l.level}
                       </span>
                     </span>
                     <span className="shrink-0 text-right">

@@ -82,11 +82,9 @@ export function buildEnquiryMessage(data: EnquiryData, reference: string): strin
           `• Type: ${isPackage ? "Multi-Day Surf Package" : "Surf Lesson"}`,
           `• ${isPackage ? "Package" : "Lesson"}: ${s.itemLabel}`,
           `• Surfers: ${data.participants} ${data.participants === 1 ? "surfer" : "surfers"}`,
+          `• Duration: ${s.durationText}`,
           ...(isPackage
-            ? [
-                `• Duration: ${s.durationText}`,
-                `• Perks: 1 hr/day free sun bed · Fresh cool king coconut or water`,
-              ]
+            ? [`• Perks: 1 hr/day free sun bed · Fresh cool king coconut or water`]
             : [`• Includes: Board, leash & rash vest`]),
           `• Start: ${collection} (Sri Lanka time)`,
           `• Arrival (Compulsory): Please arrive 15 minutes before lesson time to prepare`,

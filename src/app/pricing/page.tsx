@@ -120,7 +120,7 @@ export default function PricingPage() {
             <SectionHeading
               eyebrow="Surf lessons & packages"
               title="Coached lessons & multi-day packs"
-              intro="Coached surf lessons on Weligama Bay — board, leash and rash vest included with every lesson. Please note: arriving 15 minutes before your lesson time is compulsory to prepare."
+              intro="All surf lessons are 1 hour on Weligama Bay — board, leash and rash vest included. Arriving 15 minutes before your lesson time is compulsory to prepare."
             />
             <ButtonLink href="/surf-lessons/" variant="secondary" size="sm">
               Full lesson details <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -140,7 +140,7 @@ export default function PricingPage() {
                     <div>
                       <p className="font-display text-lg font-bold text-ocean">{l.name}</p>
                       <p className="text-xs text-ink/60">
-                        {l.groupSize} · {l.level}
+                        1 hour · {l.groupSize} · {l.level}
                       </p>
                     </div>
                     <div className="flex items-center gap-3 text-right">
@@ -170,7 +170,7 @@ export default function PricingPage() {
               </p>
               <h3 className="mt-2 text-2xl font-bold sm:text-3xl">Surf Packages</h3>
               <p className="mt-2 text-sm text-white/75">
-                Every package includes 1 surf lesson/day (board &amp; rash vest), 1 hour free sun bed every day of your
+                Every package includes a 1-hour surf lesson/day (board &amp; rash vest), 1 hour free sun bed every day of your
                 package, plus a complimentary fresh cool king coconut or water.
               </p>
               <ul className="mt-5 divide-y divide-white/12">
@@ -179,7 +179,7 @@ export default function PricingPage() {
                     <div>
                       <p className="font-display text-lg font-bold">{pkg.name}</p>
                       <p className="text-xs text-white/65">
-                        {pkg.days} daily lessons · {pkg.days} × 1h free sun bed
+                        {pkg.days} daily 1-hour lessons · {pkg.days} × 1h free sun bed
                       </p>
                     </div>
                     <div className="flex items-center gap-3 text-right">

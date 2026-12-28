@@ -48,7 +48,7 @@ const clauses = [
   },
   {
     title: "5. Surf Lessons & Multi-Day Packages",
-    body: "Surf lessons include board, leash, rash vest and in-water coaching. It is compulsory to arrive at least 15 minutes before your scheduled lesson start time for check-in, signing the agreement, board & rash vest fitting, and beach preparation. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary fresh cool king coconut or water once per package. Please inform your instructor of any relevant medical conditions before entering the water.",
+    body: "All surf lessons are 1 hour long and include board, leash, rash vest and in-water coaching. It is compulsory to arrive at least 15 minutes before your scheduled lesson start time for check-in, signing the agreement, board & rash vest fitting, and beach preparation. Multi-day surf packages include one 1-hour surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary fresh cool king coconut or water once per package. Please inform your instructor of any relevant medical conditions before entering the water.",
   },
   {
     title: "6. Cancellations & Weather",

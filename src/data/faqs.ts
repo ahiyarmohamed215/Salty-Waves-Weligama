@@ -64,7 +64,7 @@ export const faqs: Faq[] = [
   {
     category: "Surf lessons",
     q: "What surf lessons and packages do you offer?",
-    a: "We offer Beginner Lessons (LKR 7,000), Group Lessons (LKR 7,000), Intermediate Lessons (LKR 7,000) and Private 1-to-1 Lessons (LKR 8,000), plus 3-day (LKR 19,000), 5-day (LKR 30,000) and 7-day (LKR 43,000) multi-day surf packages.",
+    a: "All surf lessons are 1 hour long. We offer Beginner Lessons (LKR 7,000), Group Lessons (LKR 7,000), Intermediate Lessons (LKR 7,000) and Private 1-to-1 Lessons (LKR 8,000), plus 3-day (LKR 19,000), 5-day (LKR 30,000) and 7-day (LKR 43,000) multi-day surf packages (one 1-hour lesson per day).",
   },
   {
     category: "Surf lessons",

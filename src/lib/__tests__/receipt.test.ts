@@ -30,7 +30,7 @@ describe("buildReceiptModel", () => {
     expect(model.footerLine2).not.toContain("077 2834");
   });
 
-  it("omits lesson hour durations for single surf lessons", () => {
+  it("includes 1-hour duration and compulsory early arrival for single surf lessons", () => {
     const lessonData: EnquiryData = {
       ...baseRental,
       service: "lesson",
@@ -40,11 +40,8 @@ describe("buildReceiptModel", () => {
     };
     const model = buildReceiptModel(lessonData, "SW-261227-M4P9");
     expect(model.serviceLabel).toBe("Surf Lesson");
-    expect(model.subheadline).toBe("2 surfers");
+    expect(model.subheadline).toBe("2 surfers · 1 hour");
     expect(model.rows.some((r) => r.label === "Arrival (Compulsory)" && r.value.includes("15 minutes"))).toBe(true);
-    const joined = [model.headline, model.subheadline, ...model.rows.map((r) => `${r.label} ${r.value}`)].join(" ");
-    expect(joined.toLowerCase()).not.toContain("hour");
-    expect(joined.toLowerCase()).not.toContain("1.5h");
   });
 
   it("includes multi-day package perks for 3/5/7-day surf packages", () => {

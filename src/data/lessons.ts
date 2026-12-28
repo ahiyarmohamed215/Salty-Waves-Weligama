@@ -34,8 +34,8 @@ export const lessons: LessonSession[] = [
     name: "Group Lesson",
     short: "Learn together — fun shared surf lesson for friends, couples and families.",
     description:
-      "A relaxed shared surf lesson for friends, couples or fellow travellers. Everyone gets a suited board, a beach briefing and coached water time in Weligama Bay.",
-    durationHours: 1.5,
+      "A relaxed 1-hour shared surf lesson for friends, couples or fellow travellers. Everyone gets a suited board, a beach briefing and coached water time in Weligama Bay.",
+    durationHours: 1,
     pricePerPerson: 7000,
     groupSize: "2–6 surfers",
     level: "Beginner",
@@ -50,8 +50,8 @@ export const lessons: LessonSession[] = [
     name: "Intermediate Lesson",
     short: "Step up to unbroken green waves, positioning and smoother turns.",
     description:
-      "A coached surf lesson for surfers already popping up in whitewater who want to paddle out back, read sets, catch clean green faces and refine bottom and top turns.",
-    durationHours: 1.5,
+      "A 1-hour coached surf lesson for surfers already popping up in whitewater who want to paddle out back, read sets, catch clean green faces and refine bottom and top turns.",
+    durationHours: 1,
     pricePerPerson: 7000,
     groupSize: "Small group",
     level: "Intermediate",
@@ -66,8 +66,8 @@ export const lessons: LessonSession[] = [
     name: "Private 1-to-1 Lesson",
     short: "One instructor, one surfer — tailored personal coaching at your pace.",
     description:
-      "Dedicated 1-to-1 coaching tailored entirely to your level, whether you are standing up for the first time or dialing in turns on green waves. Includes board choice from our fleet.",
-    durationHours: 1.5,
+      "Dedicated 1-hour 1-to-1 coaching tailored entirely to your level, whether you are standing up for the first time or dialing in turns on green waves. Includes board choice from our fleet.",
+    durationHours: 1,
     pricePerPerson: 8000,
     groupSize: "1-to-1",
     level: "All levels",
@@ -82,16 +82,16 @@ export const lessons: LessonSession[] = [
     slug: "3-day-surf-package",
     kind: "package",
     name: "3-Day Surf Package",
-    short: "3 daily surf lessons + 1h free sun bed every day + fresh cool king coconut or water.",
+    short: "3 daily 1-hour surf lessons + 1h free sun bed every day + fresh cool king coconut or water.",
     description:
-      "Build real confidence across three consecutive days in Weligama Bay. Includes one coached surf lesson per day with board and rash vest, 1 hour of free sun bed use each day (3 days), plus a complimentary fresh cool king coconut or water.",
-    durationHours: 1.5,
+      "Build real confidence across three consecutive days in Weligama Bay. Includes one 1-hour coached surf lesson per day with board and rash vest, 1 hour of free sun bed use each day (3 days), plus a complimentary fresh cool king coconut or water.",
+    durationHours: 1,
     days: 3,
     pricePerPerson: 19000,
     groupSize: "Per person · 3 days",
     level: "All levels",
     includes: [
-      "1 surf lesson per day (3 lessons total)",
+      "1-hour surf lesson per day (3 lessons total)",
       "Surfboard, leash & rash vest",
       "1 hour free sun bed each day (3 days)",
       "Free fresh cool king coconut or water (once per package)",
@@ -104,16 +104,16 @@ export const lessons: LessonSession[] = [
     slug: "5-day-surf-package",
     kind: "package",
     name: "5-Day Surf Package",
-    short: "5 daily surf lessons + 1h free sun bed every day + fresh cool king coconut or water.",
+    short: "5 daily 1-hour surf lessons + 1h free sun bed every day + fresh cool king coconut or water.",
     description:
-      "Our sweet-spot surf progression week. Five daily coached lessons tailored as you improve, 1 hour of free sun bed relaxation every day (5 days), plus a complimentary fresh cool king coconut or water.",
-    durationHours: 1.5,
+      "Our sweet-spot surf progression week. Five daily 1-hour coached lessons tailored as you improve, 1 hour of free sun bed relaxation every day (5 days), plus a complimentary fresh cool king coconut or water.",
+    durationHours: 1,
     days: 5,
     pricePerPerson: 30000,
     groupSize: "Per person · 5 days",
     level: "All levels",
     includes: [
-      "1 surf lesson per day (5 lessons total)",
+      "1-hour surf lesson per day (5 lessons total)",
       "Surfboard, leash & rash vest",
       "1 hour free sun bed each day (5 days)",
       "Free fresh cool king coconut or water (once per package)",
@@ -127,16 +127,16 @@ export const lessons: LessonSession[] = [
     slug: "7-day-surf-package",
     kind: "package",
     name: "7-Day Surf Package",
-    short: "7 daily surf lessons + 1h free sun bed every day + fresh cool king coconut or water.",
+    short: "7 daily 1-hour surf lessons + 1h free sun bed every day + fresh cool king coconut or water.",
     description:
-      "A full week of daily coaching on Weligama Bay to take you from first pop-ups to comfortable green-wave riding. Includes one surf lesson per day, 1 hour free sun bed every day (7 days), plus a complimentary fresh cool king coconut or water.",
-    durationHours: 1.5,
+      "A full week of daily 1-hour coaching on Weligama Bay to take you from first pop-ups to comfortable green-wave riding. Includes one 1-hour surf lesson per day, 1 hour free sun bed every day (7 days), plus a complimentary fresh cool king coconut or water.",
+    durationHours: 1,
     days: 7,
     pricePerPerson: 43000,
     groupSize: "Per person · 7 days",
     level: "All levels",
     includes: [
-      "1 surf lesson per day (7 lessons total)",
+      "1-hour surf lesson per day (7 lessons total)",
       "Surfboard, leash & rash vest",
       "1 hour free sun bed each day (7 days)",
       "Free fresh cool king coconut or water (once per package)",
@@ -158,8 +158,9 @@ export function getLessonBySlug(slug: string) {
 }
 
 export function formatLessonDuration(session: LessonSession): string {
+  const hrs = session.durationHours === 1 ? "1-hour" : `${session.durationHours}-hour`;
   if (session.days && session.days > 1) {
-    return `${session.days} days (1 lesson/day)`;
+    return `${session.days} days (${hrs} lesson/day)`;
   }
-  return "Single lesson";
+  return session.durationHours === 1 ? "1 hour" : `${session.durationHours} hours`;
 }
