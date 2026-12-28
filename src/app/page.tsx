@@ -593,7 +593,8 @@ export default function HomePage() {
                 src={business.mapsEmbed}
                 title="Map showing Salty Waves on Weligama Beach"
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
                 className="h-64 w-full border-0 sm:h-72"
               />
             </div>

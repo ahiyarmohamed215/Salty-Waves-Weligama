@@ -23,7 +23,8 @@ export const business = {
   },
   geo: { lat: 5.971985, lng: 80.4296625 },
   mapsUrl: "https://maps.app.goo.gl/U84nDUgeU7HQnKqA8?g_st=iwb",
-  mapsEmbed: "https://maps.google.com/maps?cid=8389226341575309402&z=17&output=embed",
+  mapsEmbed:
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15872.530522727817!2d80.4193852441022!3d5.976467940717515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae1156b2ca3c6b5%3A0x6d7a8473d186d876!2sSalty%20Waves%20Weligama!5e0!3m2!1sen!2slk!4v1798455944121!5m2!1sen!2slk",
   // Owner-confirmed daily hours (Asia/Colombo)
   hours: {
     open: "06:30",

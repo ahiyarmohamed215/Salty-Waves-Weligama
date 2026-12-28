@@ -171,7 +171,7 @@ export default function ContactPage() {
                     src={business.mapsEmbed}
                     title={`Map showing the location of ${business.name} on Weligama Beach`}
                     loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     className="block h-72 w-full border-0 sm:h-80"
                     allowFullScreen
                   />
