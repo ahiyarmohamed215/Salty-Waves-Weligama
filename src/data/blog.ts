@@ -40,11 +40,11 @@ export const blogPosts: BlogPost[] = [
         heading: "Hourly or daily hire?",
         paragraphs:
           [
-            "Choose hourly hire (LKR 1,000/hour) if you only plan one quick morning or sunset surf, or if you want to test a different shape before committing. Daily hire (LKR 4,000/day) works best when you plan both a dawn patrol and a late-afternoon surf — and if you want structured coaching over several days, check our multi-day surf packages.",
+            "Choose hourly hire (LKR 1,000/hour) if you only plan one quick morning or sunset surf, or if you want to test a different shape before committing. Daily hire (LKR 5,000/day) works best when you plan both a dawn patrol and a late-afternoon surf — and if you want structured coaching over several days, check our multi-day surf packages.",
           ],
         list: [
           "Hourly (LKR 1,000/hr): ideal for a quick 1–3 hour surf or trying a new board type.",
-          "Daily (LKR 4,000/day): ideal for sunrise + sunset surfs without rushing back between tides.",
+          "Daily (LKR 5,000/day): ideal for sunrise + sunset surfs without rushing back between tides.",
           "Multi-day surf packages: daily coached surf lessons, daily 1h free sun bed, plus a fresh cool king coconut or water.",
         ],
       },

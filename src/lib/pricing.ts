@@ -4,7 +4,7 @@ import { periodConfig, RENTAL_RATES } from "@/data/pricing";
 
 const lkr = new Intl.NumberFormat("en-LK", { maximumFractionDigits: 0 });
 
-/** "LKR 4,000" */
+/** "LKR 5,000" */
 export function formatLKR(amount: number): string {
   return `LKR ${lkr.format(Math.round(amount))}`;
 }
@@ -22,7 +22,7 @@ export function isValidDuration(period: RentalPeriod, duration: number): boolean
 
 /**
  * Flat-rate rental estimate: duration × rate × quantity.
- * Hourly: LKR 1,000/hr · Daily: LKR 4,000/day.
+ * Hourly: LKR 1,000/hr · Daily: LKR 5,000/day.
  * Rates are never silently converted between hourly and daily.
  */
 export function rentalEstimate(

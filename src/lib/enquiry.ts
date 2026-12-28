@@ -89,6 +89,7 @@ export function buildEnquiryMessage(data: EnquiryData, reference: string): strin
               ]
             : [`• Includes: Board, leash & rash vest`]),
           `• Start: ${collection} (Sri Lanka time)`,
+          `• Arrival (Compulsory): Please arrive 15 minutes before lesson time to prepare`,
         ]
       : [
           `• Type: ${s.itemLabel}`,

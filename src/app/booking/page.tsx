@@ -9,7 +9,7 @@ import { business } from "@/data/business";
 export const metadata = pageMetadata({
   title: "Book a Surfboard Rental, Surf Lesson or Package",
   description:
-    "Quick 2-step booking for surfboard rentals (LKR 1,000/hr · LKR 4,000/day), surf lessons or multi-day surf packages in Weligama.",
+    "Quick 2-step booking for surfboard rentals (LKR 1,000/hr · LKR 5,000/day), surf lessons or multi-day surf packages in Weligama.",
   path: "/booking/",
 });
 

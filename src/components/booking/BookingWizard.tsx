@@ -25,6 +25,7 @@ import {
   formatLessonDuration,
   getLessonById,
   getLessonBySlug,
+  LESSON_EARLY_ARRIVAL_NOTICE,
   singleLessons,
   surfPackages,
 } from "@/data/lessons";
@@ -730,6 +731,18 @@ export function BookingWizard() {
                       </button>
                     </div>
                   </div>
+
+                  {/* Compulsory 15-minute early arrival notice for lessons & packages */}
+                  <div
+                    role="note"
+                    className="flex items-start gap-2.5 rounded-2xl border border-sunset/35 bg-sunset/10 px-4 py-3 text-xs leading-relaxed text-ocean"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
+                    <p>
+                      <strong>Compulsory early arrival:</strong>{" "}
+                      {LESSON_EARLY_ARRIVAL_NOTICE.replace(/^Compulsory:\s*/i, "")}
+                    </p>
+                  </div>
                 </div>
               )}
 
@@ -978,6 +991,19 @@ export function BookingWizard() {
                     </>
                   )}
                 </p>
+
+                {service === "lesson" && (
+                  <div
+                    role="note"
+                    className="mt-3 flex items-start gap-2.5 rounded-xl border border-sunset/35 bg-sunset/10 px-3.5 py-2.5 text-xs leading-relaxed text-ocean"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
+                    <p>
+                      <strong>Arrive 15 minutes early (compulsory):</strong> Please be on the beach 15 minutes before
+                      your lesson start time to sign in, fit your board &amp; rash vest, and prepare.
+                    </p>
+                  </div>
+                )}
               </div>
 
               {/* Guest details */}
@@ -1178,6 +1204,18 @@ export function BookingWizard() {
                       </button>
                     </div>
                   </div>
+
+                  {/* Compulsory 15-minute early arrival notice for lessons & packages */}
+                  <div
+                    role="note"
+                    className="flex items-start gap-2.5 rounded-2xl border border-sunset/35 bg-sunset/10 px-4 py-3 text-xs leading-relaxed text-ocean"
+                  >
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-sunset" aria-hidden="true" />
+                    <p>
+                      <strong>Compulsory early arrival:</strong>{" "}
+                      {LESSON_EARLY_ARRIVAL_NOTICE.replace(/^Compulsory:\s*/i, "")}
+                    </p>
+                  </div>
                 </div>
               )}
 
@@ -1257,6 +1295,12 @@ export function BookingWizard() {
                 <div className="flex justify-between gap-3">
                   <dt className="text-white/60">Return</dt>
                   <dd className="text-right font-semibold">{returnWall ? formatWall(returnWall) : "—"}</dd>
+                </div>
+              )}
+              {service === "lesson" && (
+                <div className="flex justify-between gap-3">
+                  <dt className="text-white/60">Arrival</dt>
+                  <dd className="text-right font-semibold text-amber-200">15 min before lesson (compulsory)</dd>
                 </div>
               )}
               {service === "lesson" && selectedLesson?.kind === "package" && (
@@ -1371,6 +1415,12 @@ export function BookingWizard() {
               <span>Date &amp; time</span>
               <strong className="text-right text-ocean">{date && time ? formatWall({ date, time }) : "—"}</strong>
             </div>
+            {service === "lesson" && (
+              <div className="flex items-center justify-between gap-2 border-t border-ocean/8 py-1.5">
+                <span>Arrival</span>
+                <strong className="text-right text-sunset-600">15 min early (compulsory to prepare)</strong>
+              </div>
+            )}
             <div className="flex items-center justify-between gap-2 border-t border-ocean/8 py-1.5">
               <span>Estimated total</span>
               <strong className="tabular-nums text-sunset">{estimate ? formatLKR(estimate.total) : "TBC"}</strong>

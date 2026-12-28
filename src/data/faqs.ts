@@ -9,7 +9,7 @@ export const faqs: Faq[] = [
   {
     category: "Rental",
     q: "How much does surfboard rental cost?",
-    a: "Board rentals are a simple flat rate across our fleet: LKR 1,000 per hour or LKR 4,000 per day, per board. Every board comes with a leash, and hardboards include wax.",
+    a: "Board rentals are a simple flat rate across our fleet: LKR 1,000 per hour or LKR 5,000 per day, per board. Every board comes with a leash, and hardboards include wax.",
   },
   {
     category: "Rental",
@@ -64,7 +64,12 @@ export const faqs: Faq[] = [
   {
     category: "Surf lessons",
     q: "What surf lessons and packages do you offer?",
-    a: "We offer Beginner Lessons (LKR 6,000), Group Lessons (LKR 6,000), Intermediate Lessons (LKR 6,000) and Private 1-to-1 Lessons (LKR 7,000), plus 3-day (LKR 19,000), 5-day (LKR 30,000) and 7-day (LKR 43,000) multi-day surf packages.",
+    a: "We offer Beginner Lessons (LKR 7,000), Group Lessons (LKR 7,000), Intermediate Lessons (LKR 7,000) and Private 1-to-1 Lessons (LKR 8,000), plus 3-day (LKR 19,000), 5-day (LKR 30,000) and 7-day (LKR 43,000) multi-day surf packages.",
+  },
+  {
+    category: "Surf lessons",
+    q: "How early do I need to arrive for a surf lesson?",
+    a: "It is compulsory to arrive at least 15 minutes before your scheduled lesson time. This gives us time to complete your beach agreement, fit your surfboard and rash vest, and get prepared before entering the water.",
   },
   {
     category: "Surf lessons",

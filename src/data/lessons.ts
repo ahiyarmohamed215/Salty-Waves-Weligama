@@ -3,6 +3,10 @@ import type { LessonSession } from "@/types/booking";
 /**
  * SURF LESSONS & MULTI-DAY PACKAGES — owner-confirmed offerings & LKR prices.
  */
+export const LESSON_EARLY_ARRIVAL_MINUTES = 15;
+export const LESSON_EARLY_ARRIVAL_NOTICE =
+  "Compulsory: please arrive at least 15 minutes before your lesson time to prepare (check-in, board & rash vest fitting, and beach briefing).";
+
 export const lessons: LessonSession[] = [
   // Single surf lessons
   {
@@ -14,7 +18,7 @@ export const lessons: LessonSession[] = [
     description:
       "A focused introduction for complete beginners. Start on the sand with ocean safety, paddling and pop-up technique, then ride Weligama's gentle whitewater.",
     durationHours: 1,
-    pricePerPerson: 6000,
+    pricePerPerson: 7000,
     groupSize: "Small group",
     level: "Complete beginner",
     includes: ["Softboard + leash", "Rash vest", "Beach theory & safety", "In-water coaching"],
@@ -32,7 +36,7 @@ export const lessons: LessonSession[] = [
     description:
       "A relaxed shared surf lesson for friends, couples or fellow travellers. Everyone gets a suited board, a beach briefing and coached water time in Weligama Bay.",
     durationHours: 1.5,
-    pricePerPerson: 6000,
+    pricePerPerson: 7000,
     groupSize: "2–6 surfers",
     level: "Beginner",
     includes: ["Softboard + leash", "Rash vest", "Group beach briefing", "Coached water lesson"],
@@ -48,7 +52,7 @@ export const lessons: LessonSession[] = [
     description:
       "A coached surf lesson for surfers already popping up in whitewater who want to paddle out back, read sets, catch clean green faces and refine bottom and top turns.",
     durationHours: 1.5,
-    pricePerPerson: 6000,
+    pricePerPerson: 7000,
     groupSize: "Small group",
     level: "Intermediate",
     includes: ["Board matched to your level", "Rash vest", "Lineup & wave selection", "Green-wave & turn coaching"],
@@ -64,7 +68,7 @@ export const lessons: LessonSession[] = [
     description:
       "Dedicated 1-to-1 coaching tailored entirely to your level, whether you are standing up for the first time or dialing in turns on green waves. Includes board choice from our fleet.",
     durationHours: 1.5,
-    pricePerPerson: 7000,
+    pricePerPerson: 8000,
     groupSize: "1-to-1",
     level: "All levels",
     includes: ["Any board from the fleet", "Rash vest", "Dedicated 1-to-1 instructor", "Personal wave & stance feedback"],

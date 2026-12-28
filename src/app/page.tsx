@@ -29,7 +29,7 @@ import type { RentalPeriod } from "@/types/board";
 export const metadata: Metadata = {
   title: { absolute: "Surfboard Rental & Surf Lessons Weligama, Sri Lanka | Salty Waves" },
   description:
-    "Surfboard rentals (LKR 1,000/hr or LKR 4,000/day), surf lessons, and multi-day surf packages on Weligama Bay with Salty Waves.",
+    "Surfboard rentals (LKR 1,000/hr or LKR 5,000/day), surf lessons, and multi-day surf packages on Weligama Bay with Salty Waves.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -112,7 +112,7 @@ const beachExperiences = [
 
 const why = [
   { num: "01", title: "Well-kept boards", text: "Boards are rinsed, checked and matched to your level on the beach." },
-  { num: "02", title: "Clear, fair prices", text: "Flat LKR 1,000/hr & LKR 4,000/day board rates and transparent lesson pricing." },
+  { num: "02", title: "Clear, fair prices", text: "Flat LKR 1,000/hr & LKR 5,000/day board rates and transparent lesson pricing." },
   { num: "03", title: "Sun beds & king coconuts", text: "Chill in the shade with ice-cold king coconuts from sunrise to sunset." },
   { num: "04", title: "Friendly local crew", text: "Warm, welcoming local team right on Beach Road — message us anytime." },
 ];
@@ -136,7 +136,7 @@ export default function HomePage() {
                 "Shaded sun beds",
                 "Fresh cool king coconuts",
                 "Board rentals · LKR 1,000/hr",
-                "Full day · LKR 4,000",
+                "Full day · LKR 5,000",
                 "Surf lessons & packages",
                 "Taprobane Island views",
                 "Weligama Bay",

@@ -4,7 +4,7 @@ import { durationLabel, formatLKR, isValidDuration, lessonEstimate, rentalEstima
 describe("pricing calculations", () => {
   it("computes flat hourly and daily board rental rates", () => {
     expect(rentalEstimate("hourly", 1, 1)).toEqual({ rate: 1000, total: 1000 });
-    expect(rentalEstimate("daily", 1, 1)).toEqual({ rate: 4000, total: 4000 });
+    expect(rentalEstimate("daily", 1, 1)).toEqual({ rate: 5000, total: 5000 });
 
     const est = rentalEstimate("hourly", 2, 2);
     expect(est).toEqual({ rate: 1000, total: 4000 });
@@ -12,9 +12,9 @@ describe("pricing calculations", () => {
   });
 
   it("computes multi-day daily rental rates cleanly without silent tier conversions", () => {
-    expect(rentalEstimate("daily", 3, 1)).toEqual({ rate: 4000, total: 12000 });
-    expect(rentalEstimate("daily", 7, 1)).toEqual({ rate: 4000, total: 28000 });
-    expect(rentalEstimate("daily", 2, 2)).toEqual({ rate: 4000, total: 16000 });
+    expect(rentalEstimate("daily", 3, 1)).toEqual({ rate: 5000, total: 15000 });
+    expect(rentalEstimate("daily", 7, 1)).toEqual({ rate: 5000, total: 35000 });
+    expect(rentalEstimate("daily", 2, 2)).toEqual({ rate: 5000, total: 20000 });
   });
 
   it("rejects out-of-range durations and invalid quantities", () => {
@@ -30,10 +30,10 @@ describe("pricing calculations", () => {
   });
 
   it("computes single lesson and multi-day surf package estimates", () => {
-    expect(lessonEstimate("LS-BEGIN", 2)).toEqual({ rate: 6000, total: 12000 });
-    expect(lessonEstimate("LS-GROUP", 3)).toEqual({ rate: 6000, total: 18000 });
-    expect(lessonEstimate("LS-INTER", 1)).toEqual({ rate: 6000, total: 6000 });
-    expect(lessonEstimate("LS-PRIVATE", 1)).toEqual({ rate: 7000, total: 7000 });
+    expect(lessonEstimate("LS-BEGIN", 2)).toEqual({ rate: 7000, total: 14000 });
+    expect(lessonEstimate("LS-GROUP", 3)).toEqual({ rate: 7000, total: 21000 });
+    expect(lessonEstimate("LS-INTER", 1)).toEqual({ rate: 7000, total: 7000 });
+    expect(lessonEstimate("LS-PRIVATE", 1)).toEqual({ rate: 8000, total: 8000 });
     expect(lessonEstimate("PKG-3DAY", 1)).toEqual({ rate: 19000, total: 19000 });
     expect(lessonEstimate("PKG-5DAY", 2)).toEqual({ rate: 30000, total: 60000 });
     expect(lessonEstimate("PKG-7DAY", 1)).toEqual({ rate: 43000, total: 43000 });

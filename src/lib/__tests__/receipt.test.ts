@@ -23,7 +23,7 @@ describe("buildReceiptModel", () => {
     const model = buildReceiptModel(baseRental, "SW-261227-K7Q2");
     expect(model.filename).toBe("salty-waves-enquiry-sw-261227-k7q2.png");
     expect(model.serviceLabel).toBe("Surfboard Rental");
-    expect(model.estimateText).toContain("24,000");
+    expect(model.estimateText).toContain("30,000");
     expect(model.rows.some((r) => r.label === "Expected Return")).toBe(true);
     expect(model.rows.some((r) => r.label === "Special Requests" && r.value === "Two softboards please")).toBe(true);
     expect(model.footerLine2).toContain("+94 74 150 7736");
@@ -41,6 +41,7 @@ describe("buildReceiptModel", () => {
     const model = buildReceiptModel(lessonData, "SW-261227-M4P9");
     expect(model.serviceLabel).toBe("Surf Lesson");
     expect(model.subheadline).toBe("2 surfers");
+    expect(model.rows.some((r) => r.label === "Arrival (Compulsory)" && r.value.includes("15 minutes"))).toBe(true);
     const joined = [model.headline, model.subheadline, ...model.rows.map((r) => `${r.label} ${r.value}`)].join(" ");
     expect(joined.toLowerCase()).not.toContain("hour");
     expect(joined.toLowerCase()).not.toContain("1.5h");

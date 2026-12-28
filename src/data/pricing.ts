@@ -2,12 +2,12 @@ import type { RentalPeriod } from "@/types/board";
 
 /**
  * RENTAL PRICING RULES — single source of truth for pricing page and booking.
- * Owner-confirmed flat rates: LKR 1,000/hour and LKR 4,000/day per board.
+ * Owner-confirmed flat rates: LKR 1,000/hour and LKR 5,000/day per board.
  * No board selection required online — our beach crew matches you with the right board on arrival.
  */
 export const RENTAL_RATES: Record<RentalPeriod, number> = {
   hourly: 1000,
-  daily: 4000,
+  daily: 5000,
 };
 
 export const periodConfig: Record<
@@ -29,15 +29,16 @@ export const packageHighlights: Record<RentalPeriod, string[]> = {
     "Leash included (wax on hardboards)",
   ],
   daily: [
-    "LKR 4,000 per day, per board",
+    "LKR 5,000 per day, per board",
     "Surf sunrise to sunset at your own pace",
     "Leash included (wax on hardboards)",
   ],
 };
 
 export const rentalConditions = [
-  "Flat board rental rates: LKR 1,000 per hour or LKR 4,000 per day, per board, in Sri Lankan Rupees (LKR).",
+  "Flat board rental rates: LKR 1,000 per hour or LKR 5,000 per day, per board, in Sri Lankan Rupees (LKR).",
   "No need to pick a board size online — our crew matches you with the best board for your level and that day's waves.",
+  "Surf lessons: arriving at least 15 minutes before your scheduled lesson time is compulsory for check-in, board & rash vest fitting, and beach preparation.",
   "Availability and bookings are confirmed manually by Salty Waves via WhatsApp or email.",
   "Pay in cash on the beach (LKR, USD, EUR, INR & other major currencies accepted) — no online payment.",
   "Guests sign our short safety & rental agreement on-site before collecting a board or starting a surf lesson.",

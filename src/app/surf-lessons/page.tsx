@@ -1,11 +1,11 @@
-import { ArrowRight, Check, Clock } from "lucide-react";
+import { AlertTriangle, ArrowRight, Check, Clock } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container, SectionHeading } from "@/components/ui/Primitives";
 import { ButtonLink } from "@/components/ui/Button";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { WaveDivider } from "@/components/ui/WaveDivider";
-import { singleLessons, surfPackages } from "@/data/lessons";
+import { LESSON_EARLY_ARRIVAL_NOTICE, singleLessons, surfPackages } from "@/data/lessons";
 import { business } from "@/data/business";
 import { formatLKR } from "@/lib/pricing";
 import { pageMetadata } from "@/lib/seo";
@@ -20,9 +20,9 @@ export const metadata = pageMetadata({
 const timeline = [
   {
     step: "01",
-    title: "Meet on the sand",
-    time: "First 10–15 min",
-    text: "Sign our quick beach safety agreement, get fitted with the right board, leash and rash vest, and cover Weligama Bay tide and safety basics.",
+    title: "Arrive 15 min early (compulsory)",
+    time: "15 min before start",
+    text: "Arrive at least 15 minutes before your booked lesson time to sign our beach agreement, get fitted with the right board, leash and rash vest, and prepare for the water.",
   },
   {
     step: "02",
@@ -77,6 +77,16 @@ export default function SurfLessonsPage() {
             title="Pick the lesson that fits your level"
             intro="All lesson times are in Sri Lanka time (Asia/Colombo). Surfboard, leash and rash vest are included with every lesson."
           />
+
+          <div
+            role="note"
+            className="mt-8 flex items-start gap-3 rounded-2xl border border-sunset/35 bg-sunset/10 p-4 text-sm leading-relaxed text-ocean sm:items-center sm:p-5"
+          >
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-sunset sm:mt-0" aria-hidden="true" />
+            <p>
+              <strong>Compulsory 15-minute early arrival:</strong> {LESSON_EARLY_ARRIVAL_NOTICE.replace(/^Compulsory:\s*/i, "")}
+            </p>
+          </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             {singleLessons.map((session) => {
@@ -298,7 +308,7 @@ export default function SurfLessonsPage() {
               <p className="font-bold text-ocean">Surf, chill on a sun bed &amp; sip a fresh king coconut</p>
               <p className="mt-1">
                 Join sunrise or sunset lessons, unwind in the shade after your surf, or rent any board straight from our
-                rack for <strong>LKR 1,000/hour</strong> or <strong>LKR 4,000/day</strong> ({business.hours.display}).
+                rack for <strong>LKR 1,000/hour</strong> or <strong>LKR 5,000/day</strong> ({business.hours.display}).
               </p>
               <ButtonLink href="/booking/?service=rental" variant="secondary" size="sm" className="mt-4">
                 Book a board rental <ArrowRight className="h-4 w-4" aria-hidden="true" />

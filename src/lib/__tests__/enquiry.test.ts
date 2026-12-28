@@ -56,10 +56,10 @@ describe("enquiry formatting & validation", () => {
     expect(msg).toContain("• Type: Surfboard Rental (Daily)");
     expect(msg).toContain("• Boards: 1 board");
     expect(msg).toContain("• Duration: 3 days");
-    expect(msg).toContain("*LKR 12,000*");
+    expect(msg).toContain("*LKR 15,000*");
   });
 
-  it("formats single surf lesson enquiries without lesson hour durations", () => {
+  it("formats single surf lesson enquiries without lesson hour durations and includes compulsory early arrival", () => {
     const msg = buildEnquiryMessage(
       { ...sampleRental, service: "lesson", sessionId: "LS-BEGIN", participants: 2, notes: "" },
       "SW-261215-ABCD",
@@ -67,8 +67,9 @@ describe("enquiry formatting & validation", () => {
     expect(msg).toContain("• Type: Surf Lesson");
     expect(msg).toContain("• Lesson: Beginner Lesson");
     expect(msg).toContain("• Surfers: 2 surfers");
+    expect(msg).toContain("15 minutes before lesson time");
     expect(msg).not.toContain("1 hour");
-    expect(msg).toContain("*LKR 12,000*");
+    expect(msg).toContain("*LKR 14,000*");
     expect(msg).toContain("• Notes: None");
   });
 

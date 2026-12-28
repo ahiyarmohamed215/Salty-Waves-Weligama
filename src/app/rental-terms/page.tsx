@@ -36,7 +36,7 @@ const clauses = [
   },
   {
     title: "2. Pricing & Payment",
-    body: "Board rentals are LKR 1,000 per hour or LKR 4,000 per day per board. Surf lessons are LKR 6,000 per person for Beginner, Group and Intermediate lessons, and LKR 7,000 for Private 1-to-1 lessons. Multi-day surf packages are LKR 19,000 (3 days), LKR 30,000 (5 days) and LKR 43,000 (7 days). No online payment is collected — pay in cash at our beach spot (LKR, USD, EUR, INR, or other major foreign currencies accepted).",
+    body: "Board rentals are LKR 1,000 per hour or LKR 5,000 per day per board. Surf lessons are LKR 7,000 per person for Beginner, Group and Intermediate lessons, and LKR 8,000 for Private 1-to-1 lessons. Multi-day surf packages are LKR 19,000 (3 days), LKR 30,000 (5 days) and LKR 43,000 (7 days). No online payment is collected — pay in cash at our beach spot (LKR, USD, EUR, INR, or other major foreign currencies accepted).",
   },
   {
     title: "3. On-Site Customer Agreement & Identification",
@@ -48,7 +48,7 @@ const clauses = [
   },
   {
     title: "5. Surf Lessons & Multi-Day Packages",
-    body: "Surf lessons include board, leash, rash vest and in-water coaching. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary fresh cool king coconut or water once per package. Please inform your instructor of any relevant medical conditions before entering the water.",
+    body: "Surf lessons include board, leash, rash vest and in-water coaching. It is compulsory to arrive at least 15 minutes before your scheduled lesson start time for check-in, signing the agreement, board & rash vest fitting, and beach preparation. Multi-day surf packages include 1 surf lesson per day, 1 hour of free sun bed use each day of the package, plus a complimentary fresh cool king coconut or water once per package. Please inform your instructor of any relevant medical conditions before entering the water.",
   },
   {
     title: "6. Cancellations & Weather",

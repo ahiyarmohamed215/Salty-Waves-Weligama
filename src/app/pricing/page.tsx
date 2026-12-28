@@ -15,7 +15,7 @@ import type { RentalPeriod } from "@/types/board";
 export const metadata = pageMetadata({
   title: "Surfboard Rental, Lesson & Package Prices Weligama (LKR)",
   description:
-    "Simple LKR pricing at Salty Waves Weligama: LKR 1,000/hour and LKR 4,000/day board rentals, surf lessons from LKR 6,000, and multi-day surf packages.",
+    "Simple LKR pricing at Salty Waves Weligama: LKR 1,000/hour and LKR 5,000/day board rentals, surf lessons from LKR 7,000, and multi-day surf packages.",
   path: "/pricing/",
 });
 
@@ -120,7 +120,7 @@ export default function PricingPage() {
             <SectionHeading
               eyebrow="Surf lessons & packages"
               title="Coached lessons & multi-day packs"
-              intro="Coached surf lessons on Weligama Bay — board, leash and rash vest included with every lesson."
+              intro="Coached surf lessons on Weligama Bay — board, leash and rash vest included with every lesson. Please note: arriving 15 minutes before your lesson time is compulsory to prepare."
             />
             <ButtonLink href="/surf-lessons/" variant="secondary" size="sm">
               Full lesson details <ArrowRight className="h-4 w-4" aria-hidden="true" />

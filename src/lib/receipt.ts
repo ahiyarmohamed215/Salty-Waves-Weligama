@@ -68,11 +68,17 @@ export function buildReceiptModel(data: EnquiryData, reference: string): Receipt
       label: "Expected Return",
       value: `${formatWall(s.returnWall)} (${s.durationText})`,
     });
-  } else if (isPackage) {
+  } else {
     rows.push({
-      label: "Package Includes",
-      value: "1 surf lesson/day · 1 hr/day free sun bed · Free fresh cool king coconut or water",
+      label: "Arrival (Compulsory)",
+      value: "Arrive 15 minutes before your lesson time to prepare (check-in, board & rash vest fitting)",
     });
+    if (isPackage) {
+      rows.push({
+        label: "Package Includes",
+        value: "1 surf lesson/day · 1 hr/day free sun bed · Free fresh cool king coconut or water",
+      });
+    }
   }
 
   rows.push(
