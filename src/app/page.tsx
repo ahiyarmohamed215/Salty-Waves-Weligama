@@ -21,7 +21,6 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { singleLessons, surfPackages } from "@/data/lessons";
 import { faqs } from "@/data/faqs";
 import { business } from "@/data/business";
-import { teamMembers } from "@/data/team";
 import { packageHighlights, periodConfig, RENTAL_RATES } from "@/data/pricing";
 import { formatLKR } from "@/lib/pricing";
 import type { RentalPeriod } from "@/types/board";
@@ -535,61 +534,7 @@ export default function HomePage() {
         </Container>
       </section>
 
-      <WaveDivider bgClass="bg-ocean-950" fillClass="text-sand" midClass="text-teal/35" backClass="text-teal-400/20" />
-
-      {/* Ownership & Team — Locally founded & run on Weligama Beach */}
-      <section id="team" className="bg-sand py-16 sm:py-24 lg:py-28">
-        <Container>
-          <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
-            <SectionHeading
-              eyebrow="Ownership & team"
-              title="Locally owned & run on Weligama Beach"
-              intro="Founded and operated by Achi and Tharushi alongside our crew Sanji and surf instructor Dila — real local faces welcoming you on Beach Road every day."
-            />
-            <ButtonLink href="/about/#team" variant="light" size="sm" className="shrink-0">
-              Our story &amp; team <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-4">
-            {teamMembers.map((member) => (
-              <TiltCard key={member.id} max={7} className="reveal rounded-[1.75rem] sm:rounded-[2rem]">
-                <article
-                  itemScope
-                  itemType="https://schema.org/Person"
-                  className="flex h-full flex-col rounded-[1.75rem] bg-white p-4 shadow-soft ring-1 ring-ocean/8 sm:rounded-[2rem] sm:p-5"
-                >
-                  <div className="relative aspect-square overflow-hidden rounded-2xl bg-sand">
-                    {member.photo && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={member.photo}
-                        alt={member.photoAlt ?? `${member.name} — ${member.role} at Salty Waves Weligama`}
-                        itemProp="image"
-                        loading="eager"
-                        width={400}
-                        height={400}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    )}
-                  </div>
-                  <p itemProp="jobTitle" className="mt-4 text-[0.68rem] font-bold uppercase tracking-wider text-sunset sm:text-xs">
-                    {member.role}
-                  </p>
-                  <h3 itemProp="name" className="mt-1 text-lg font-bold text-ocean sm:text-xl">
-                    {member.name}
-                  </h3>
-                  <p itemProp="description" className="mt-1.5 flex-1 text-xs leading-relaxed text-ink/70 sm:text-sm">
-                    {member.bio}
-                  </p>
-                </article>
-              </TiltCard>
-            ))}
-          </div>
-        </Container>
-      </section>
-
-      <WaveDivider bgClass="bg-sand" fillClass="text-sand-50" midClass="text-teal/10" backClass="text-sand-200/70" />
+      <WaveDivider bgClass="bg-ocean-950" fillClass="text-sand-50" midClass="text-teal/35" backClass="text-teal-400/20" />
 
       {/* Reviews — Live Elfsight All-in-One Reviews (Google Maps + Tripadvisor) */}
       <section className="py-16 sm:py-24 lg:py-28">
