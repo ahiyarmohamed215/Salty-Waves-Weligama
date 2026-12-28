@@ -59,7 +59,7 @@ export const faqs: Faq[] = [
   {
     category: "Damage",
     q: "What if I damage the board, fins or leash?",
-    a: "Please check the board and fins with our crew before heading out. Per our signed Customer Agreement, a broken fin (Red Fin) is LKR 5,000, a broken leash is LKR 8,000, small damages like holes/dings are charged fairly, and a new board replacement can cost up to USD $600.",
+    a: "Please check the board and fins with our crew before heading out. Per our signed Customer Agreement, a broken fin (Red Fin) is LKR 8,000, a broken leash is LKR 12,000, small damages like holes/dings are charged fairly, and a new board replacement can cost up to USD $600.",
   },
   {
     category: "Surf lessons",

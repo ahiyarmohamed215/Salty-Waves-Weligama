@@ -13,15 +13,15 @@ export const metadata = pageMetadata({
 });
 
 const damageRates = [
-  { item: "Broken Fin (Red Fin)", charge: "LKR 5,000", note: "Rs. 5,000 per broken fin" },
-  { item: "Broken Leash", charge: "LKR 8,000", note: "Rs. 8,000 per broken leash" },
+  { item: "Broken Fin (Red Fin)", charge: "LKR 8,000", note: "Rs. 8,000/= per broken fin" },
+  { item: "Broken Leash", charge: "LKR 12,000", note: "Rs. 12,000/= per broken leash" },
   { item: "Small Board Damages", charge: "Fair repair cost", note: "Holes, cracks or dings in the board" },
   { item: "Lost / Snapped Board", charge: "Up to USD $600", note: "New board replacement value" },
 ];
 
 const agreementConditions = [
-  "If the customer breaks the fins, a fee of LKR 5,000 (Rs. 5,000 — Red Fin) applies.",
-  "If the customer breaks the leash, a fee of LKR 8,000 (Rs. 8,000) applies.",
+  "If the customer breaks the fins, a fee of LKR 8,000 (Rs. 8,000/= — Red Fin) applies.",
+  "If the customer breaks the leash, a fee of LKR 12,000 (Rs. 12,000/=) applies.",
   "The customer is also responsible for small damages such as holes or dings in the board.",
   "Salty Waves Surf School is not liable for any personal injury.",
   "A new replacement surfboard can cost up to USD $600.",
